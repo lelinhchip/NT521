@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# APPT outputs
+/experiments/week_1_2/runs/
+!/experiments/week_1_2/results/*_training.log
+.DS_Store

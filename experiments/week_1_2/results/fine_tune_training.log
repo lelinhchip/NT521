@@ -1,0 +1,4 @@
+{"step": 1, "batch_loss": 0.6924357414245605, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.5299148559570312}
+Completed 25/52 training batches
+Completed 50/52 training batches
+{"epoch": 1, "train_bce": 0.6820270697371663, "validation": {"n": 177, "accuracy": 0.5932203389830508, "precision": 0.58, "recall": 0.3625, "f1": 0.4461538461538462, "roc_auc": 0.6719072164948454, "confusion_matrix": [[76, 21], [51, 29]], "bce": 0.6635634883985682}, "train_seconds": 617.426, "validation_seconds": 31.03}

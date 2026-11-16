@@ -1,0 +1,76 @@
+{
+  "checkpoint": "experiments/week_1_2/runs/fine-tune/best.pt",
+  "metadata": {
+    "mode": "fine-tune",
+    "head": {
+      "splicingMethod": "cat",
+      "no_pretrain": false,
+      "freeze_bert": false,
+      "no_lstm": false,
+      "hidden_size": 256,
+      "num_layers": 2,
+      "dropout": 0.5,
+      "num_classes": 1
+    },
+    "encoder": ".cache\\appt\\bert-base-uncased",
+    "encoder_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "encoder_weights_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "encoding": "head-tail, padded to max_length",
+    "max_length": 64,
+    "seed": 42,
+    "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960",
+    "epoch": 1
+  },
+  "device": "cpu",
+  "batch_size": 16,
+  "positive_label": 0,
+  "positive_class": "overfitting",
+  "score": "P(correct)",
+  "threshold": 0.5,
+  "tie_label": 1,
+  "validation": {
+    "seconds": 31.773,
+    "bce": 0.6635634883985682,
+    "n": 177,
+    "accuracy": 0.5932203389830508,
+    "precision": 0.5984251968503937,
+    "recall": 0.7835051546391752,
+    "f1": 0.6785714285714286,
+    "roc_auc": 0.6719072164948454,
+    "confusion_matrix": [
+      [
+        76,
+        21
+      ],
+      [
+        51,
+        29
+      ]
+    ]
+  },
+  "test": {
+    "seconds": 28.095,
+    "bce": 0.6830871061416669,
+    "n": 177,
+    "accuracy": 0.5819209039548022,
+    "precision": 0.5982905982905983,
+    "recall": 0.7216494845360825,
+    "f1": 0.6542056074766355,
+    "roc_auc": 0.5707474226804123,
+    "confusion_matrix": [
+      [
+        70,
+        27
+      ],
+      [
+        47,
+        33
+      ]
+    ]
+  },
+  "original_training_validation_positive_label": 1,
+  "eligible_checkpoint_epochs": [
+    1
+  ],
+  "test_scores_match_original_exactly": true
+}

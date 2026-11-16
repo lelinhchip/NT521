@@ -1,0 +1,59 @@
+{
+  "mode": "fine-tune",
+  "head": {
+    "splicingMethod": "cat",
+    "no_pretrain": false,
+    "freeze_bert": false,
+    "no_lstm": false,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "num_classes": 1
+  },
+  "encoder": ".cache\\appt\\bert-base-uncased",
+  "encoder_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "encoder_weights_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+  "encoding": "head-tail, padded to max_length",
+  "max_length": 64,
+  "seed": 42,
+  "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960",
+  "started_utc": "2026-11-15T10:16:18.631122+00:00",
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "host_platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.11",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4",
+  "cuda_available": false,
+  "cuda_version": null,
+  "torch_threads": 8,
+  "model_load_seconds": 1.336,
+  "parameters": 114733825,
+  "trainable_parameters": 114733825,
+  "trainable_encoder_parameters": 109482240,
+  "forward": {
+    "ids": [
+      "small-00537",
+      "small-00001"
+    ],
+    "labels": [
+      0,
+      1
+    ],
+    "input_shape": [
+      2,
+      64
+    ],
+    "logits_shape": [
+      2
+    ],
+    "logits": [
+      -0.01219397783279419,
+      -0.01165737397968769
+    ],
+    "seconds": 1.024
+  },
+  "total_seconds": 2.451,
+  "peak_cuda_allocated_mib": null,
+  "peak_cuda_reserved_mib": null
+}

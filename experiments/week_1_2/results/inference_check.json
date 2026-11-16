@@ -1,0 +1,76 @@
+{
+  "fold": "small-grouped-seed42-v1",
+  "offline": true,
+  "sample_id": "small-00009",
+  "true_label": 1,
+  "threshold": 0.5,
+  "score_class": "correct",
+  "checks": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "experiments\\week_1_2\\infer.py",
+        "--checkpoint",
+        "experiments\\week_1_2\\runs\\fine-tune\\best.pt",
+        "--id",
+        "small-00009"
+      ],
+      "checkpoint_sha256": "8d048f9b9cc518fa7fe57b003acddec2f61729ad871e062e3059c4dc3eaaa1de",
+      "test_predictions_file": "experiments/week_1_2/results/fine_tune_test_predictions.json",
+      "test_reference": {
+        "id": "small-00009",
+        "label": 1,
+        "prediction": 0,
+        "score": 0.49913591146469116
+      },
+      "cli": {
+        "id": "small-00009",
+        "true_label": 1,
+        "mode": "fine-tune",
+        "checkpoint": "experiments/week_1_2/runs/fine-tune/best.pt",
+        "checkpoint_loaded": true,
+        "checkpoint_epoch": 1,
+        "score_correct": 0.49913591146469116,
+        "score_overfitting": 0.5008640885353088,
+        "predicted_label": 0,
+        "predicted_class": "overfitting",
+        "threshold": 0.5,
+        "device": "cpu"
+      },
+      "absolute_score_difference": 0.0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "experiments\\week_1_2\\infer.py",
+        "--checkpoint",
+        "experiments\\week_1_2\\runs\\frozen\\best.pt",
+        "--id",
+        "small-00009"
+      ],
+      "checkpoint_sha256": "691aee6ddcc3ca357f14a1c15a941f7954df087a5663857c365bcc74660f052d",
+      "test_predictions_file": "experiments/week_1_2/results/frozen_test_predictions.json",
+      "test_reference": {
+        "id": "small-00009",
+        "label": 1,
+        "prediction": 0,
+        "score": 0.4690645635128021
+      },
+      "cli": {
+        "id": "small-00009",
+        "true_label": 1,
+        "mode": "frozen",
+        "checkpoint": "experiments/week_1_2/runs/frozen/best.pt",
+        "checkpoint_loaded": true,
+        "checkpoint_epoch": 1,
+        "score_correct": 0.4690645635128021,
+        "score_overfitting": 0.5309354364871979,
+        "predicted_label": 0,
+        "predicted_class": "overfitting",
+        "threshold": 0.5,
+        "device": "cpu"
+      },
+      "absolute_score_difference": 0.0
+    }
+  ]
+}

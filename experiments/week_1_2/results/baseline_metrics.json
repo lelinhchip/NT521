@@ -1,0 +1,76 @@
+{
+  "model": "tfidf_logistic_regression_numpy",
+  "python": "3.10.11",
+  "numpy": "1.26.4",
+  "dataset": "dataset/Small/data_code.pkl",
+  "source_sha256": "67aa5e8c3810269ed244ba3c5463de2b6ec6634f3c6cf7efb167dd46255ace31",
+  "fold": "small-grouped-seed42-v1",
+  "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960",
+  "seed": 42,
+  "train_n": 829,
+  "vocabulary_size": 35330,
+  "token_pattern": "[A-Za-z_$][\\w$]*|\\d+|[^\\s]",
+  "ngram_range": [
+    1,
+    2
+  ],
+  "document": "role-prefixed before/after n-grams, case-sensitive",
+  "tf": "raw counts",
+  "idf": "log((1 + train_n) / (1 + train_df)) + 1",
+  "norm": "l2 per sample",
+  "regularization": "L2: 1 / train_n, intercept exempt",
+  "optimizer": "accelerated batch gradient descent",
+  "iterations": 248,
+  "max_steps": 2000,
+  "converged": true,
+  "gradient_norm": 9.727125040513298e-08,
+  "tolerance": 1e-07,
+  "threshold": 0.5,
+  "score": "P(correct)",
+  "positive_label": 0,
+  "positive_class": "overfitting",
+  "confusion_labels": [
+    0,
+    1
+  ],
+  "fit_seconds": 1.401,
+  "elapsed_seconds": 1.484,
+  "metrics": {
+    "val": {
+      "n": 177,
+      "accuracy": 0.7005649717514124,
+      "precision": 0.7291666666666666,
+      "recall": 0.7216494845360825,
+      "f1": 0.7253886010362695,
+      "roc_auc": 0.7622422680412371,
+      "confusion_matrix": [
+        [
+          70,
+          27
+        ],
+        [
+          26,
+          54
+        ]
+      ]
+    },
+    "test": {
+      "n": 177,
+      "accuracy": 0.5932203389830508,
+      "precision": 0.6506024096385542,
+      "recall": 0.5567010309278351,
+      "f1": 0.6,
+      "roc_auc": 0.6121134020618557,
+      "confusion_matrix": [
+        [
+          54,
+          43
+        ],
+        [
+          29,
+          51
+        ]
+      ]
+    }
+  }
+}

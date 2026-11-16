@@ -1,0 +1,81 @@
+{
+  "fold": "small-grouped-seed42-v1",
+  "seed": 42,
+  "test_count": 177,
+  "positive_label": 0,
+  "positive_class": "overfitting",
+  "score_class": "correct",
+  "correct_score_threshold": 0.5,
+  "confusion_matrix_order": [
+    0,
+    1
+  ],
+  "models": {
+    "tfidf_logistic": {
+      "predictions": "baseline_predictions.csv",
+      "status": "Đã kiểm tra",
+      "metrics": {
+        "n": 177,
+        "accuracy": 0.5932203389830508,
+        "precision": 0.6506024096385542,
+        "recall": 0.5567010309278351,
+        "f1": 0.6,
+        "roc_auc": 0.6121134020618557,
+        "confusion_matrix": [
+          [
+            54,
+            43
+          ],
+          [
+            29,
+            51
+          ]
+        ]
+      }
+    },
+    "appt_frozen": {
+      "predictions": "frozen_test_predictions.json",
+      "status": "Đã kiểm tra",
+      "metrics": {
+        "n": 177,
+        "accuracy": 0.5480225988700564,
+        "precision": 0.5480225988700564,
+        "recall": 1.0,
+        "f1": 0.708029197080292,
+        "roc_auc": 0.5431701030927835,
+        "confusion_matrix": [
+          [
+            97,
+            0
+          ],
+          [
+            80,
+            0
+          ]
+        ]
+      }
+    },
+    "appt_fine_tune": {
+      "predictions": "fine_tune_test_predictions.json",
+      "status": "Đã kiểm tra",
+      "metrics": {
+        "n": 177,
+        "accuracy": 0.5819209039548022,
+        "precision": 0.5982905982905983,
+        "recall": 0.7216494845360825,
+        "f1": 0.6542056074766355,
+        "roc_auc": 0.5707474226804123,
+        "confusion_matrix": [
+          [
+            70,
+            27
+          ],
+          [
+            47,
+            33
+          ]
+        ]
+      }
+    }
+  }
+}

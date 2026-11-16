@@ -1,0 +1,129 @@
+{
+  "mode": "frozen",
+  "head": {
+    "splicingMethod": "cat",
+    "no_pretrain": false,
+    "freeze_bert": true,
+    "no_lstm": false,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "num_classes": 1
+  },
+  "encoder": ".cache\\appt\\bert-base-uncased",
+  "encoder_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "encoder_weights_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+  "encoding": "head-tail, padded to max_length",
+  "max_length": 64,
+  "seed": 42,
+  "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960",
+  "started_utc": "2026-11-15T10:28:29.219388+00:00",
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "host_platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.11",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4",
+  "cuda_available": false,
+  "cuda_version": null,
+  "torch_threads": 8,
+  "model_load_seconds": 1.009,
+  "parameters": 114733825,
+  "trainable_parameters": 5251585,
+  "trainable_encoder_parameters": 0,
+  "forward": {
+    "ids": [
+      "small-00537",
+      "small-00001"
+    ],
+    "labels": [
+      0,
+      1
+    ],
+    "input_shape": [
+      2,
+      64
+    ],
+    "logits_shape": [
+      2
+    ],
+    "logits": [
+      -0.01219397783279419,
+      -0.01165737397968769
+    ],
+    "seconds": 0.937
+  },
+  "scope": "full split",
+  "split_counts": {
+    "train": 829,
+    "val": 177,
+    "test": 177
+  },
+  "split_positive_counts": {
+    "train": 375,
+    "val": 80,
+    "test": 80
+  },
+  "batch_size": 16,
+  "epochs_requested": 1,
+  "train_limit": null,
+  "eval_limit": null,
+  "optimizer": "AdamW",
+  "learning_rate": 5e-05,
+  "gradient_clip_norm": 1.0,
+  "frozen_bert_eval_mode": true,
+  "checkpoint_rule": "maximum validation F1; minimum validation BCE; earliest epoch",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_bce": 0.6869733679424005,
+      "validation": {
+        "n": 177,
+        "accuracy": 0.5480225988700564,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.639561855670103,
+        "confusion_matrix": [
+          [
+            97,
+            0
+          ],
+          [
+            80,
+            0
+          ]
+        ],
+        "bce": 0.6761522515345428
+      },
+      "train_seconds": 164.148,
+      "validation_seconds": 29.058
+    }
+  ],
+  "tokenization_seconds": 0.34,
+  "training_validation_checkpoint_seconds": 194.001,
+  "peak_cuda_allocated_mib": null,
+  "peak_cuda_reserved_mib": null,
+  "selected_epoch": 1,
+  "test": {
+    "n": 177,
+    "accuracy": 0.5480225988700564,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5431701030927835,
+    "confusion_matrix": [
+      [
+        97,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "bce": 0.6861186256516452
+  },
+  "test_seconds": 22.763,
+  "total_seconds": 221.254
+}

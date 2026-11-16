@@ -1,0 +1,40 @@
+# APPT · Chạy thử mô hình tuần 1 và 2
+
+Máy chạy dùng Windows, Intel Core Ultra 7 255H và đồ họa Intel tích hợp. Runtime dùng Python 3.10.11, PyTorch 2.8.0+cpu, Transformers 4.55.4 và 8 luồng PyTorch. Thiết bị thực tế là `cpu`. VRAM đỉnh không áp dụng và được ghi `null` trong log vì máy chạy chưa có nguồn CUDA.
+
+Dùng BERT-base uncased tại revision `86b5e0934494bd15c9632b12f734a8a67f723594` và đối chiếu SHA-256 của `model.safetensors` trước khi chạy. [Trọng số BERT gốc](https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/model.safetensors)
+
+## Tuần 1
+
+Forward qua batch gồm hai cặp train `small-00537` và `small-00001`, lần lượt có nhãn `0 = overfitting` và `1 = correct`. Tensor mã trước và sau sửa cùng có kích thước `[2, 64]`. Đầu ra kích thước `[2]` có giá trị hữu hạn `[-0.01219398, -0.01165737]` và mất 1,024 giây. [Log forward](results/forward_summary.json)
+
+## Tuần 2
+
+Hai cấu hình dùng fold `small-grouped-seed42-v1` với seed 42 và 829/177/177 mẫu train/validation/test. Cả hai chạy đúng một epoch, batch 16, tối đa 64 token mỗi vế, cắt đầu–đuôi, concat, BiLSTM hai lớp, AdamW với LR `5e-5` và giới hạn chuẩn gradient `1.0`. [Manifest](split.json)
+
+Trong log batch đầu, fine-tune có gradient encoder và classifier, còn bản đóng băng có gradient classifier và 0 tham số encoder được huấn luyện. Encoder đóng băng chạy ở chế độ đánh giá để tắt dropout. [Log fine-tune](results/fine_tune_training.log) · [Log đóng băng BERT](results/frozen_training.log)
+
+Log huấn luyện gốc tính F1 cho lớp `correct`. Báo cáo kiểm tra lại dùng F1 của lớp `overfitting` trên toàn bộ validation và test. Mỗi lượt có đúng một ứng viên nên epoch 1 vẫn được chọn. `pilot.py` hiện chọn checkpoint bằng validation F1 của lớp `overfitting` cao nhất, rồi validation BCE thấp nhất và epoch sớm nhất. Chương trình chấm test sau khi tải lại checkpoint đã chọn.
+
+| Cấu hình | Train (giây) | Validation (giây) | Test (giây) | Tổng (giây) | Validation F1 overfitting | Test accuracy | Test F1 overfitting | Test ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Fine-tune](results/fine_tune_checkpoint_validation.json) | 617,426 | 31,030 | 30,343 | 686,523 | 0,6786 | 0,5819 | 0,6542 | 0,5707 |
+| [Đóng băng BERT](results/frozen_checkpoint_validation.json) | 164,148 | 29,058 | 22,763 | 221,254 | 0,7080 | 0,5480 | 0,7080 | 0,5432 |
+
+Thời gian trong bảng lấy từ lần chạy gốc. Lần kiểm tra lại xác nhận 177 ID validation và 177 ID test đúng manifest cho mỗi cấu hình. Mọi điểm test trùng chính xác với lần chấm test gốc. [Số đo fine-tune gốc](results/fine_tune_summary.json) · [Số đo đóng băng BERT gốc](results/frozen_summary.json)
+
+Điểm ghi trong các file dự đoán là `P(correct)`. Nhãn dự đoán bằng `1` nếu điểm từ 0,5 trở lên và bằng `0` nếu điểm dưới 0,5. Bản đóng băng xếp toàn bộ 177 mẫu test vào lớp `0` tại ngưỡng này.
+
+Sau khi chạy lệnh huấn luyện, checkpoint nằm trong thư mục lần chạy theo cấu trúc `fine-tune/best.pt` và `frozen/best.pt`. [Fine-tune validation](results/fine_tune_validation_predictions.json) · [Fine-tune test](results/fine_tune_test_predictions.json) · [Đóng băng BERT validation](results/frozen_validation_predictions.json) · [Đóng băng BERT test](results/frozen_test_predictions.json)
+
+Để kiểm tra lại dự đoán trên dữ liệu đã khóa, chạy từ thư mục gốc của repo và giữ biến `$apptRun` từ bước huấn luyện.
+
+```powershell
+$apptCheck = Join-Path 'experiments/week_1_2/runs' ('recheck-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+foreach ($mode in @('fine-tune', 'frozen')) {
+    .venv/Scripts/python.exe experiments/week_1_2/rescore.py `
+        --checkpoint "$apptRun/$mode/best.pt" --output-dir "$apptCheck/$mode"
+}
+```
+
+[Lệnh tái lập trên Windows](README.md#chạy-lại-trên-windows)
