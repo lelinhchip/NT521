@@ -29,7 +29,7 @@ Chạy từ thư mục gốc của repo với môi trường Python đã cài tr
 
 Ca kiểm thử có ma trận `[[2, 3], [1, 1]]` cho lớp `overfitting` precision `2/3`, recall `2/5` và F1 `0,50`. Bài kiểm tra còn kiểm tra thứ hạng ROC-AUC, điểm trùng, ngưỡng đúng `0.5`, một lớp duy nhất và đầu vào sai. [Kiểm thử metric](test_metrics.py)
 
-## Kết quả trên 177 mẫu test
+## Kết quả CPU trên 177 mẫu test
 
 | Cấu hình | Precision `overfitting` | Recall `overfitting` | F1 `overfitting` | Ma trận nhầm lẫn |
 |---|---:|---:|---:|---|
@@ -38,3 +38,14 @@ Ca kiểm thử có ma trận `[[2, 3], [1, 1]]` cho lớp `overfitting` precisi
 | APPT fine-tune BERT | 59,83% | 72,16% | 65,42% | `[[70, 27], [47, 33]]` |
 
 Trên fold này, bản đóng băng xếp toàn bộ 177 mẫu vào lớp `overfitting`, gồm 80 bản vá đúng. Baseline fit 829 mẫu, thu được 35.330 đặc trưng và hội tụ sau 248 bước tối ưu. Các số liệu của ba cấu hình đã được tính lại từ dự đoán có đủ 177 ID test. [Bảng JSON](results/comparison_metrics.json) · [Log baseline](results/baseline_metrics.json) · [Dự đoán baseline](results/baseline_predictions.csv) · [Dự đoán đóng băng](results/frozen_test_predictions.json) · [Dự đoán fine-tune](results/fine_tune_test_predictions.json)
+
+## Kết quả GPU Tesla T4 trên cùng 177 mẫu test
+
+| Cấu hình | Precision `overfitting` | Recall `overfitting` | F1 `overfitting` | Accuracy | ROC-AUC | Ma trận nhầm lẫn |
+|---|---:|---:|---:|---:|---:|---|
+| APPT đóng băng BERT | 54,80% | 100,00% | 70,80% | 54,80% | 0,5470 | `[[97, 0], [80, 0]]` |
+| APPT fine-tune BERT | 57,85% | 72,16% | 64,22% | 55,93% | 0,5687 | `[[70, 27], [51, 29]]` |
+
+Đã tính lại các metric từ [dự đoán frozen](../../frozen/test_predictions.json) và [dự đoán fine-tune](../../fine-tune/test_predictions.json), kiểm tra đủ 177 ID, nhãn gốc và ngưỡng 0,5. Hai tệp `used_ids.json` trong [frozen](../../frozen/used_ids.json) và [fine-tune](../../fine-tune/used_ids.json) khớp chính xác train/validation/test của manifest. Cả hai lượt GPU chọn epoch 1; validation F1 overfitting lần lượt là 0,7080 và 0,7124. Các số liệu khớp `summary.json` tương ứng.
+
+Lượt GPU ngày 17/11/2026 là lượt riêng với môi trường khác CPU, giữ nguyên seed, split và siêu tham số chung. Không thay thế kết quả CPU 65,42% bằng kết quả GPU 64,22% trong cùng một lượt. Pilot một epoch trên một split chưa đủ để kết luận fine-tune cải thiện APPT; frozen vẫn dự đoán toàn bộ test là overfitting. [Thiết bị, thời gian và VRAM](MODEL.md#lượt-gpu-tesla-t4)
