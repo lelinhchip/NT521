@@ -1,4 +1,4 @@
-"""Run a NumPy-only TF-IDF + L2 logistic baseline on the locked APPT Small fold."""
+"""Chạy mô hình đối chứng TF-IDF + hồi quy logistic L2 bằng NumPy trên bộ chia APPT Small đã khóa."""
 
 import argparse
 import csv
@@ -25,7 +25,7 @@ TOLERANCE = 1e-7
 
 
 def terms(example):
-    """Count code unigrams and bigrams separately on each side of a patch."""
+    """Đếm unigram và bigram của mã nguồn riêng cho từng vế trước và sau khi vá."""
     counts = Counter()
     for role, text in enumerate((example.buggy, example.fixed)):
         tokens = TOKEN_PATTERN.findall(text)
@@ -36,7 +36,7 @@ def terms(example):
 
 @dataclass(frozen=True)
 class SparseFeatures:
-    """Store only nonzero values and their coordinates for the optimizer."""
+    """Chỉ lưu các giá trị khác 0 và tọa độ tương ứng cho bộ tối ưu."""
 
     row_indices: np.ndarray
     col_indices: np.ndarray
@@ -78,9 +78,9 @@ def sigmoid(logits):
 
 
 def fit(features, labels):
-    """Minimize mean logistic loss plus an L2 penalty on the feature weights."""
+    """Tối thiểu hóa hàm mất mát logistic trung bình cùng thành phần phạt L2 trên trọng số đặc trưng."""
     l2 = 1 / len(labels)
-    # Each input has L2 norm at most one. With the intercept, this bounds the logistic curvature by 0.5.
+    # Mỗi đầu vào có chuẩn L2 không quá 1. Khi tính cả hệ số chặn, độ cong của hàm logistic được chặn trên bởi 0,5.
     smoothness = 0.5 + l2
     step = 1 / smoothness
     momentum = (np.sqrt(smoothness) - np.sqrt(l2)) / (np.sqrt(smoothness) + np.sqrt(l2))

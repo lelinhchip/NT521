@@ -1,4 +1,4 @@
-"""Train the two APPT configurations against the frozen week-2 split."""
+"""Huấn luyện hai cấu hình APPT trên bộ chia tuần 2 đã khóa."""
 
 import argparse
 import hashlib

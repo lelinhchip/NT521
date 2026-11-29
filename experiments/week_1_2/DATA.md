@@ -1,10 +1,10 @@
-# Tuần 1–2 · Dữ liệu và split APPT
+# Tuần 1–2 · Dữ liệu và cách chia tập APPT
 
 ## Kiểm kê dữ liệu
 
 Trong Small, 0 mẫu thiếu đoạn trước vá, 0 mẫu thiếu đoạn sau vá và 0 mẫu thiếu nhãn hợp lệ. Có 6 dòng lặp lại một cặp trước/sau giống hệt trên tổng số 1.183 dòng.
 
-| Tệp pickle gốc | Số mẫu | Nhãn `0` | Nhãn `1` | Đoạn buggy phân biệt | Cặp buggy/fixed phân biệt | Buggy giống fixed |
+| Tệp pickle gốc | Số mẫu | Nhãn `0` | Nhãn `1` | Đoạn trước vá phân biệt | Cặp trước/sau vá phân biệt | Trước vá giống sau vá |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`dataset/Small/data_code.pkl`](../../dataset/Small/data_code.pkl) | 1.183 | 648 | 535 | 917 | 1.177 | 1 |
 | [`dataset/Large/data_code_large.pkl`](https://github.com/iSEngLab/APPT/blob/7a254a223d1b999117ee6c204aca8089f6f88a75/dataset/Large/data_code_large.pkl) | 9.939 | 4.821 | 5.118 | 9.420 | 9.629 | 1.027 |
@@ -14,7 +14,7 @@ Các cột về trùng lặp dùng so sánh chuỗi nguyên bản. Mỗi tệp c
 - SHA-256 của Small `67aa5e8c3810269ed244ba3c5463de2b6ec6634f3c6cf7efb167dd46255ace31`
 - SHA-256 của Large `8b2c92f2822f886d00e41930d93dbeef757ad0b1cef5bce514251bbe58242d5e`
 
-### Xác minh nhãn Small
+### Xác minh nhãn bộ Small
 
 | Lớp | Số mẫu | Nhãn gốc trong pickle | Nhãn sau chuyển đổi của APPT gốc | Nhãn trong thực nghiệm của nhóm |
 | --- | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ if (false) {
 
 Sau chuẩn hóa khoảng trắng, Small có 1.170 cặp phân biệt. Một cặp chuẩn hóa trùng nhau có nhãn khác nhau (`small-00487` và `small-00729`). Hai dòng giữ nguyên nhãn gốc và cùng ở tập train. Dòng `small-00745` có hai đoạn giống hệt nhau và cũng ở train, với nhãn `0`.
 
-## Split khóa cho pilot
+## Bộ chia cố định cho lượt chạy thử
 
 Mỗi fold Small do upstream phát hành bao phủ đủ 1.183 dòng gốc. Cả năm fold đều chia sẻ cặp buggy/fixed giống hệt nhau giữa train và test. Tách validation ra khỏi train của một fold vẫn có thể để lại các cặp hoặc đoạn trùng với test. [Các tệp train/test do APPT phát hành](https://github.com/iSEngLab/APPT/tree/7a254a223d1b999117ee6c204aca8089f6f88a75/dataset/Small)
 
@@ -113,3 +113,5 @@ python experiments/week_1_2/data.py --export-csv experiments/week_1_2/fold0.csv
 ```
 
 Tệp CSV xuất từ manifest đã kiểm tra có các cột `sample_id`, `split`, `label` và dùng tên đầy đủ `validation` cho tập `val`. [Danh sách fold0 dạng CSV](fold0.csv)
+
+> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.

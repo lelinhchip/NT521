@@ -1,4 +1,4 @@
-"""Verify the exported full-run evidence and produce reproducible analysis tables."""
+"""Kiểm chứng minh chứng lượt chạy đầy đủ và tạo các bảng phân tích có thể tái lập."""
 import argparse
 import csv
 import hashlib
@@ -57,7 +57,7 @@ def main():
         if wrong:
             cases.append({"id":i,"true_label":y,"wrong_models":";".join(wrong),"fine_score":float(t["score"]),"frozen_score":float(z["score"]),"baseline_score":float(b["score"])})
     strata=Counter((x["true_label"],x["wrong_models"]) for x in cases)
-    # Select up to 12 representative rows across observed error patterns. No model selection on test.
+    # Chọn tối đa 12 mẫu đại diện theo nhóm lỗi quan sát được; không chọn mô hình dựa trên tập kiểm thử.
     buckets={}
     for x in cases:
         buckets.setdefault((x["true_label"],x["wrong_models"]),[]).append(x)

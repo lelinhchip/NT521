@@ -1,4 +1,4 @@
-"""Run both APPT configurations with the same locked split on a Kaggle GPU."""
+"""Chạy hai cấu hình APPT trên cùng bộ chia đã khóa bằng GPU Kaggle."""
 import argparse
 import json
 import os

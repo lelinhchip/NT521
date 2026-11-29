@@ -1,4 +1,4 @@
-"""Audit locked APPT data and truncation without changing any sample."""
+"""Kiểm tra dữ liệu APPT đã khóa và tỷ lệ cắt token mà không sửa bất kỳ mẫu nào."""
 import argparse
 import json
 from collections import Counter, defaultdict

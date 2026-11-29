@@ -1,4 +1,4 @@
-"""Classify a buggy/patched code pair using an APPT pilot checkpoint."""
+"""Phân loại một cặp mã nguồn trước và sau khi vá bằng checkpoint chạy thử APPT."""
 
 import argparse
 import json

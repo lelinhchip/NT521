@@ -39,7 +39,7 @@ foreach ($mode in @('fine-tune', 'frozen')) {
 
 [Lệnh tái lập trên Windows](README.md#chạy-lại-trên-windows)
 
-## Lượt GPU Tesla T4
+## Lượt chạy thử GPU Tesla T4
 
 Hai lượt ngày 17/11/2026 dùng Linux, Tesla T4, Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 và Transformers 4.55.4. Seed 42, split 829/177/177, BERT revision, batch 16, max length 64 và siêu tham số chung giữ như pilot CPU. Mỗi lượt chạy một epoch, chọn checkpoint theo validation F1 overfitting, rồi chấm test. [Frozen summary](../../frozen/summary.json) · [Fine-tune summary](../../fine-tune/summary.json)
 
@@ -50,4 +50,6 @@ Hai lượt ngày 17/11/2026 dùng Linux, Tesla T4, Python 3.13.16, PyTorch 2.11
 
 Tổng thời gian bao gồm các bước tải mô hình, tokenize và lưu/tải checkpoint nên không bằng tổng ba cột train/validation/test. VRAM được lấy từ bộ đếm đỉnh PyTorch của lượt huấn luyện, trước khi tải lại checkpoint để chấm test. [Bảng CSV làm tròn hai chữ số](../../appt_gpu_comparison.csv)
 
-Repo lưu `summary.json`, `used_ids.json` và `test_predictions.json` của mỗi lượt GPU ở thư mục gốc `frozen/` và `fine-tune/`. Các tệp này cho phép kiểm tra split và tính lại metric. Checkpoint `best.pt` không được đóng gói trong repo; cần chạy lại các lệnh huấn luyện trong README để tạo checkpoint. Bằng chứng tải checkpoint và CLI đã lưu trong `results/inference_check.json` thuộc lượt CPU; checkpoint GPU chưa được kiểm tra tải lại độc lập trong lần rà soát ngày 18/11/2026.
+Repo lưu `summary.json`, `used_ids.json` và `test_predictions.json` của mỗi lượt chạy thử GPU ở thư mục gốc `frozen/` và `fine-tune/`. Các tệp này cho phép kiểm tra split và tính lại metric. Checkpoint `best.pt` không được đóng gói trong repo; cần chạy lại các lệnh huấn luyện trong README để tạo checkpoint. Bằng chứng tải checkpoint và CLI đã lưu trong `results/inference_check.json` thuộc lượt CPU; checkpoint GPU chạy thử chưa được kiểm tra tải lại độc lập trong lần rà soát ngày 18/11/2026. Điều này không áp dụng cho checkpoint chính thức tuần 3–4, đã được tải lại và kiểm chứng độc lập ngày 29/11/2026.
+
+> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.
