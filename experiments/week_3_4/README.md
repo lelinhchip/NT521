@@ -37,3 +37,6 @@ Set-Location F:/NT521-w3-w4
 & F:/APPT/.venv/Scripts/python.exe -m experiments.week_3_4.demo --checkpoint F:/APPT/experiments/week_1_2/runs/fine-tune/best.pt --ids small-00009 small-00010
 ```
 Omit --ids to enter interactive ID selection. The checkpoint must be trusted. Labels: 0=overfitting, 1=correct. Score is P(correct); it is not a formal proof of patch correctness.
+
+## Final handoff (2026-11-29)
+See [HANDOFF_20261129.md](HANDOFF_20261129.md) for verified local GPU-trained checkpoint backup and CPU demo. The earlier pending-backup status has been resolved.
