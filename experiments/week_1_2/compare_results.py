@@ -1,4 +1,4 @@
-"""Verify held-out predictions and report metrics for APPT Small."""
+"""Kiểm chứng dự đoán trên tập kiểm thử giữ riêng và báo cáo chỉ số APPT Small."""
 
 import argparse
 import csv

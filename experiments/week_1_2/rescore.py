@@ -1,4 +1,4 @@
-"""Re-evaluate a saved APPT checkpoint on the locked validation and test IDs."""
+"""Đánh giá lại checkpoint APPT đã lưu trên các ID xác thực và kiểm thử đã khóa."""
 
 import argparse
 import hashlib

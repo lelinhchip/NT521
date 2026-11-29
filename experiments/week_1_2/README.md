@@ -1,4 +1,4 @@
-# Hướng dẫn thực nghiệm APPT
+# Hướng dẫn chạy thử APPT (tuần 1–2)
 
 ## Chạy lại trên Windows
 
@@ -33,7 +33,7 @@ Trên máy có GPU NVIDIA, cài bản PyTorch CUDA tương ứng với driver r�
 
 Trong cấu hình đóng băng, BERT không cập nhật trọng số và chạy ở chế độ `eval()` trong lúc huấn luyện LSTM và đầu phân loại. Pilot giữ nhãn gốc `1 = correct` và dùng validation riêng để chọn checkpoint. Khi đối chiếu với tài liệu gốc, kiểm tra cả quy ước nhãn và giao thức chia dữ liệu. [Mã huấn luyện upstream](https://github.com/iSEngLab/APPT/blob/7a254a223d1b999117ee6c204aca8089f6f88a75/code/train.py) · [Bài báo APPT](https://arxiv.org/abs/2301.12453)
 
-## Suy luận từ checkpoint
+## Dự đoán từ checkpoint
 
 Sau khi chạy hai lệnh huấn luyện ở trên, giữ biến `$apptRun` trỏ tới thư mục lần chạy đó. CLI dùng `best.pt` do `pilot.py` tạo. Định dạng này chứa trọng số và tokenizer nên CLI có thể tải trực tiếp khi máy không truy cập mạng.
 
@@ -44,3 +44,5 @@ $apptId = (Get-Content experiments/week_1_2/split.json -Raw | ConvertFrom-Json).
 ```
 
 CLI xuất xác nhận `checkpoint_loaded`, đường dẫn, epoch, ID, nhãn thật, nhãn dự đoán và điểm của hai lớp. `score_correct` là điểm sigmoid của lớp `correct`. Tại ngưỡng `0.5`, điểm `score_correct` từ ngưỡng trở lên cho nhãn `1` (correct), điểm thấp hơn cho nhãn `0` (overfitting). [Đối chiếu CLI với dự đoán test](results/inference_check.json)
+
+> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.

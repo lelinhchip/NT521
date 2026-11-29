@@ -1,4 +1,4 @@
-"""Interactive terminal demo using a trusted APPT checkpoint and held-out examples."""
+"""Demo tương tác trong terminal bằng checkpoint APPT đáng tin cậy và các mẫu kiểm thử giữ riêng."""
 import argparse
 import json
 from pathlib import Path

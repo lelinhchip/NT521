@@ -13,7 +13,7 @@ class Model(torch.nn.Module):
             model_config = RobertaConfig.from_pretrained('bert-base-uncased')
             self.bert = RobertaModel(model_config.model_path)
         else:
-            # bert 预训练模型
+            # Mô hình BERT tiền huấn luyện.
             self.bert = AutoModel.from_pretrained(config.model_path)
 
         if config.freeze_bert:
@@ -21,17 +21,17 @@ class Model(torch.nn.Module):
                 p.requires_grad=False
         else:
             for param in self.bert.parameters():
-                param.requires_grad = True  # 使参数可更新
-        # lstm 模型
+                param.requires_grad = True  # Cho phép cập nhật tham số khi huấn luyện.
+        # Mô hình LSTM.
         input_time = {'cat': 2, 'add': 1, 'sub': 1, 'mul': 1, 'mix': 5}
         self.lstm = nn.LSTM(input_size=config.input_size * input_time[self.splicingMethod], hidden_size=config.hidden_size, num_layers=config.num_layers, batch_first=True,
                             dropout=config.dropout, bias=True, bidirectional=True)
         self.lstm.flatten_parameters()
-        # dropout
+        # Dropout giúp hạn chế quá khớp.
         self.dropout = nn.Dropout(config.dropout)
-        # linear 全连接层：双向LSTM要*2
+        # Lớp tuyến tính kết nối đầy đủ: BiLSTM có hai chiều nên nhân 2.
         self.fc = nn.Linear(config.hidden_size * 2,
-                            config.num_classes)  # 自定义全连接层 ，输入数（输入的最后一个维度），输出数（多分类数量），bert模型输出的最后一个维度是1024，这里的输入要和bert最后的输出统一
+                            config.num_classes)  # Lớp phân loại tuyến tính: đầu vào có kích thước hidden_size * 2 của BiLSTM; đầu ra tương ứng số lớp theo cấu hình.
 
     def add(self, text1, text2):
         return torch.add(text1, text2)
@@ -60,11 +60,11 @@ class Model(torch.nn.Module):
 
     def forward(self, input_ids_1, attention_mask_1, input_ids_2, attention_mask_2):
 
-        # 输入bert，得到词向量向量
+        # Đưa mã nguồn vào BERT để thu biểu diễn vector.
         output1 = self.bert(input_ids_1, attention_mask=attention_mask_1)[0]
         output2 = self.bert(input_ids_2, attention_mask=attention_mask_2)[0]
 
-        # 将两个向量进行拼接，格式为[t1,t2,t1-t2,t1*t2]
+        # Kết hợp hai vector theo chế độ cấu hình, ví dụ [t1,t2,t1-t2,t1*t2].
         if self.splicingMethod == 'cat':
             output = torch.cat((output1, output2), dim=2)
         elif self.splicingMethod == 'add':
@@ -79,14 +79,14 @@ class Model(torch.nn.Module):
         if self.config.no_lstm:
             out = output
         else:
-            # 将词向量输入lstm
+            # Đưa biểu diễn vector vào LSTM.
             out, _ = self.lstm(output)
 
-        # 将lstm输入进行dropout，其输入输出shape相同
+        # Dropout cho biểu diễn LSTM giữ nguyên kích thước tensor.
 #        out = self.dropout(out)
 
-        # 全连接
-        out = out[:, -1, :]  # 只要序列中最后一个token对应的输出，（因为lstm会记录前边token的信息）
+        # Lớp kết nối đầy đủ.
+        out = out[:, -1, :]  # Lấy đầu ra tại vị trí cuối chuỗi; LSTM tích lũy thông tin từ các vị trí trước.
         out = self.fc(out).squeeze(-1)
 
         return out

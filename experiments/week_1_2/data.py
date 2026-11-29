@@ -1,4 +1,4 @@
-"""Load the pinned APPT Small dataset and reproduce the Week 1–2 split."""
+"""Nạp bộ dữ liệu APPT Small đã cố định phiên bản và tái tạo bộ chia tuần 1–2."""
 
 import argparse
 import csv
@@ -49,7 +49,7 @@ def _group_roots(buggy, fixed):
 
 
 def load_examples() -> dict[str, Example]:
-    """Read original sample text and labels after checking the pinned pickle hash."""
+    """Đọc nội dung và nhãn gốc của mẫu sau khi kiểm tra mã băm file pickle đã cố định."""
     payload = (ROOT / SOURCE).read_bytes()
     if hashlib.sha256(payload).hexdigest() != SOURCE_SHA256:
         raise ValueError(f"Unexpected SHA-256 for {SOURCE}; use the pinned dataset version")
@@ -124,7 +124,7 @@ def _metadata():
 
 
 def load_split(examples: dict[str, Example] | None = None) -> dict[str, list[str]]:
-    """Validate the committed IDs and return them by train, val, and test partition."""
+    """Kiểm tra ID đã lưu trong Git và trả về theo tập huấn luyện, xác thực và kiểm thử."""
     examples = load_examples() if examples is None else examples
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if any(manifest.get(key) != value for key, value in _metadata().items()):

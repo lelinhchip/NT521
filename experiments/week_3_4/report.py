@@ -1,4 +1,4 @@
-"""Recompute metrics from actual held-out predictions and export error cases."""
+"""Tính lại chỉ số từ dự đoán thực tế trên tập kiểm thử và xuất các trường hợp sai."""
 import argparse
 import csv
 import json

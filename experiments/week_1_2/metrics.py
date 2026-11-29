@@ -1,4 +1,4 @@
-"""Binary APPT metrics for correct and overfitting patches."""
+"""Chỉ số đánh giá phân loại nhị phân bản vá Correct và Overfitting."""
 
 from itertools import groupby
 from math import isfinite
@@ -6,10 +6,10 @@ from operator import itemgetter
 
 
 def evaluate(labels, scores, threshold=0.5, *, positive_label=1):
-    """Evaluate P(correct) with a positive class of 0 (overfitting) or 1 (correct).
+    """Đánh giá P(correct) với lớp dương là 0 (Overfitting) hoặc 1 (Correct).
 
-    The confusion matrix always uses label order [0, 1] for true rows and predicted
-    columns. A score equal to the threshold is assigned to label 1.
+    Ma trận nhầm lẫn luôn dùng thứ tự nhãn [0, 1] cho hàng nhãn thật và cột
+    nhãn dự đoán. Điểm bằng ngưỡng được gán nhãn 1.
     """
     labels = list(labels)
     scores = [float(score) for score in scores]
@@ -28,7 +28,7 @@ def evaluate(labels, scores, threshold=0.5, *, positive_label=1):
     for label, score in zip(labels, scores):
         confusion[int(label)][int(score >= threshold)] += 1
     (tn, fp), (fn, tp) = confusion
-    # Complementing both labels and the score ranking leaves binary AUROC unchanged.
+    # Đảo cả nhãn và thứ tự điểm không làm thay đổi AUROC nhị phân.
     roc_auc = _roc_auc(labels, scores, tp + fn, tn + fp)
     if positive_label == 0:
         tn, fp, fn, tp = tp, fn, fp, tn

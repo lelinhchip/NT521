@@ -1,4 +1,4 @@
-"""Export dependency-free SVG plots from verified metrics and predictions."""
+"""Xuất biểu đồ SVG từ chỉ số và dự đoán đã kiểm chứng, không cần thư viện phụ thuộc."""
 import argparse
 import json
 from pathlib import Path

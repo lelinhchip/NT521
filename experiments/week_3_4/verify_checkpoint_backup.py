@@ -1,4 +1,4 @@
-"""Verify an exported Kaggle checkpoint archive; keep weights outside the Git repo."""
+"""Kiểm chứng ZIP checkpoint xuất từ Kaggle; lưu trọng số bên ngoài repository Git."""
 import argparse
 import hashlib
 import json
@@ -65,7 +65,7 @@ def main():
         for key,value in (("mode",mode),("epoch",summary["selected_epoch"]),("max_length",summary["max_length"]),("seed",summary["seed"]),("split_manifest_sha256",summary["split_manifest_sha256"])):
             require(meta.get(key)==value,f"{mode}: checkpoint metadata mismatch {key}")
         require((sum(p.numel() for p in model.bert.parameters() if p.requires_grad)==0)==(mode=="frozen"),"Encoder freeze mismatch.")
-        # Verify original demo plus two held-out overfitting examples.
+        # Kiểm chứng demo gốc và thêm hai mẫu Overfitting thuộc tập kiểm thử.
         ids=list(DEMO_IDS)+sorted(i for i in test if examples[i].label==0)[:2]
         pairs=[(examples[i].buggy,examples[i].fixed) for i in ids]
         scores=predict_pairs(model,tok,pairs,meta["max_length"],"cpu")

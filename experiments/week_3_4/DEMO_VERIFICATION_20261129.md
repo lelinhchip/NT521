@@ -1,18 +1,24 @@
-# GPU demo verification — 2026-11-29
+# Kiểm chứng demo GPU — 29/11/2026
 
-Run: appt-results-20261129-041839; training commit a5bfab83e4e103cc4500de7fce969ef453c680ce.
+Lượt chạy: `appt-results-20261129-041839`; commit huấn luyện: `a5bfab83e4e103cc4500de7fce969ef453c680ce`.
 
-The user supplied a screenshot of the Kaggle verification cell showing both "fine-tune DEMO VERIFIED" and "frozen DEMO VERIFIED". The cell loads the saved best.pt for each mode, predicts the two held-out IDs, and checks prediction equality and absolute score difference < 1e-4 against test_predictions.json. The screen shows CUDA, epochs 1 and 6, respectively.
+Ảnh minh chứng do người dùng cung cấp cho thấy cell kiểm chứng Kaggle báo cả hai dòng `fine-tune DEMO VERIFIED` và `frozen DEMO VERIFIED`. Cell tải checkpoint `best.pt` của từng chế độ, dự đoán hai ID thuộc tập kiểm thử và đối chiếu nhãn dự đoán cũng như sai lệch tuyệt đối của xác suất (nhỏ hơn 1e-4) với `test_predictions.json`. Ảnh hiển thị thiết bị CUDA và checkpoint lần lượt ở epoch 1, 6.
 
-| ID | Label | Mode | Prediction | Screenshot P(correct) | Saved prediction P(correct) |
+| ID | Nhãn thật | Chế độ | Nhãn dự đoán | P(Correct) trong ảnh | P(Correct) đã lưu |
 |---|---:|---|---:|---:|---:|
 | small-00009 | 1 | fine-tune | 0 | 0.4545265734195709 | 0.4545265734195709 |
 | small-00010 | 1 | fine-tune | 0 | 0.45445379614830017 | 0.4544537365436554 |
 | small-00009 | 1 | frozen | 1 | 0.9101747274398804 | 0.9101747274398804 |
 | small-00010 | 1 | frozen | 1 | 0.9641672372817993 | 0.9641671180725098 |
 
-The screenshot values are manually transcribed, not exported demo JSON. The saved scores were read directly from the verified prediction files. All differences are within the specified tolerance. The demo verifies repeatability of these predictions, not general correctness. Both examples have ground-truth label 1.
+Các giá trị trong ảnh được chép lại thủ công, không phải dữ liệu JSON xuất trực tiếp. Các giá trị đã lưu lấy từ file dự đoán được kiểm chứng. Tất cả sai lệch nằm trong ngưỡng cho phép. Demo xác nhận tính nhất quán của dự đoán, không chứng minh mô hình luôn phân loại đúng. Cả hai mẫu có nhãn thật 1 (Correct).
 
-Evidence: [fine-tune predictions](results/kaggle_20261129_041839/fine-tune/test_predictions.json), [frozen predictions](results/kaggle_20261129_041839/frozen/test_predictions.json), [demo script](demo.py), [Kaggle notebook](https://www.kaggle.com/code/katelynn1906/nt521/edit).
+## Minh chứng
 
-Pending: durable backup of both GPU checkpoints and exported demo JSON. The downloaded evidence ZIP excluded .pt files; the live Kaggle session is not durable storage. No checkpoint binary has been independently inspected on Windows. Do not upload large weights to GitHub.
+- [Dự đoán Fine-tune](results/kaggle_20261129_041839/fine-tune/test_predictions.json).
+- [Dự đoán Frozen](results/kaggle_20261129_041839/frozen/test_predictions.json).
+- [Mã demo](demo.py) · [Notebook Kaggle](https://www.kaggle.com/code/katelynn1906/nt521/edit).
+
+## Cập nhật sau khi sao lưu
+
+Tại thời điểm kiểm chứng bằng ảnh, ZIP minh chứng chưa chứa trọng số. Sau đó, hai checkpoint và JSON demo đã được tải về Windows và kiểm chứng độc lập trên CPU (4 mẫu mỗi mô hình). Xem [JSON demo Fine-tune](results/kaggle_20261129_041839/fine-tune/demo.json), [JSON demo Frozen](results/kaggle_20261129_041839/frozen/demo.json) và [báo cáo kiểm chứng checkpoint](results/kaggle_20261129_041839/recomputed/checkpoint_verification.json). Không đưa trọng số lên GitHub.
