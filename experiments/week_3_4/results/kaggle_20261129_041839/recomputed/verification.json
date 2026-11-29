@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "dataset": "APPT Small",
+  "split_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960",
+  "test_rows": 177,
+  "epochs_verified_per_mode": 10,
+  "metrics_match": true,
+  "checkpoint_selection_verified": true,
+  "gradient_logs_verified": true,
+  "checkpoint_binary_in_archive": false,
+  "error_union": 128,
+  "representative_errors": 12,
+  "error_patterns": [
+    {
+      "label": 0,
+      "wrong_models": "baseline",
+      "count": 18
+    },
+    {
+      "label": 0,
+      "wrong_models": "baseline;frozen",
+      "count": 25
+    },
+    {
+      "label": 0,
+      "wrong_models": "frozen",
+      "count": 5
+    },
+    {
+      "label": 1,
+      "wrong_models": "baseline;fine-tune",
+      "count": 11
+    },
+    {
+      "label": 1,
+      "wrong_models": "baseline;fine-tune;frozen",
+      "count": 18
+    },
+    {
+      "label": 1,
+      "wrong_models": "fine-tune",
+      "count": 30
+    },
+    {
+      "label": 1,
+      "wrong_models": "fine-tune;frozen",
+      "count": 21
+    }
+  ],
+  "score_ranges": {
+    "baseline": [
+      0.16310904040744859,
+      0.7783984511249196
+    ],
+    "fine-tune": [
+      0.45438283681869507,
+      0.4546719193458557
+    ],
+    "frozen": [
+      0.055438652634620667,
+      0.9641671180725098
+    ]
+  }
+}

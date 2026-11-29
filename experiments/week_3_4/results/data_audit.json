@@ -1,0 +1,201 @@
+{
+  "n": 1183,
+  "labels": {
+    "1": 535,
+    "0": 648
+  },
+  "exact_duplicate_rows": 6,
+  "normalized_duplicate_rows": 13,
+  "conflicting_labels": [
+    [
+      "small-00487",
+      "small-00729"
+    ]
+  ],
+  "normalized_duplicate_groups": [
+    [
+      "small-00009",
+      "small-00387"
+    ],
+    [
+      "small-00365",
+      "small-00483"
+    ],
+    [
+      "small-00388",
+      "small-00491"
+    ],
+    [
+      "small-00398",
+      "small-00495"
+    ],
+    [
+      "small-00404",
+      "small-00509"
+    ],
+    [
+      "small-00406",
+      "small-00504"
+    ],
+    [
+      "small-00459",
+      "small-00502"
+    ],
+    [
+      "small-00487",
+      "small-00729"
+    ],
+    [
+      "small-00567",
+      "small-00682"
+    ],
+    [
+      "small-00577",
+      "small-00719",
+      "small-00971"
+    ],
+    [
+      "small-00589",
+      "small-01115"
+    ],
+    [
+      "small-00683",
+      "small-00858"
+    ]
+  ],
+  "identical_before_after": [
+    "small-00745"
+  ],
+  "cross_split_normalized_snippet_overlap": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "limitation": "No bug/project IDs; semantic or same-bug leakage not ruled out.",
+  "truncation": {
+    "train": {
+      "n": 829,
+      "max_before": 3839,
+      "max_after": 4970,
+      "limits": {
+        "64": {
+          "before": 606,
+          "after": 590,
+          "either": 664,
+          "fraction": 0.8009650180940893
+        },
+        "128": {
+          "before": 184,
+          "after": 171,
+          "either": 236,
+          "fraction": 0.28468033775633295
+        },
+        "256": {
+          "before": 54,
+          "after": 36,
+          "either": 62,
+          "fraction": 0.07478890229191798
+        },
+        "512": {
+          "before": 10,
+          "after": 6,
+          "either": 13,
+          "fraction": 0.015681544028950542
+        }
+      }
+    },
+    "val": {
+      "n": 177,
+      "max_before": 1272,
+      "max_after": 1819,
+      "limits": {
+        "64": {
+          "before": 115,
+          "after": 120,
+          "either": 137,
+          "fraction": 0.7740112994350282
+        },
+        "128": {
+          "before": 36,
+          "after": 26,
+          "either": 40,
+          "fraction": 0.22598870056497175
+        },
+        "256": {
+          "before": 13,
+          "after": 9,
+          "either": 14,
+          "fraction": 0.07909604519774012
+        },
+        "512": {
+          "before": 4,
+          "after": 3,
+          "either": 4,
+          "fraction": 0.022598870056497175
+        }
+      }
+    },
+    "test": {
+      "n": 177,
+      "max_before": 476,
+      "max_after": 484,
+      "limits": {
+        "64": {
+          "before": 123,
+          "after": 123,
+          "either": 143,
+          "fraction": 0.807909604519774
+        },
+        "128": {
+          "before": 26,
+          "after": 26,
+          "either": 34,
+          "fraction": 0.192090395480226
+        },
+        "256": {
+          "before": 7,
+          "after": 5,
+          "either": 10,
+          "fraction": 0.05649717514124294
+        },
+        "512": {
+          "before": 0,
+          "after": 0,
+          "either": 0,
+          "fraction": 0.0
+        }
+      }
+    },
+    "all": {
+      "n": 1183,
+      "max_before": 3839,
+      "max_after": 4970,
+      "limits": {
+        "64": {
+          "before": 844,
+          "after": 833,
+          "either": 944,
+          "fraction": 0.797971259509721
+        },
+        "128": {
+          "before": 246,
+          "after": 223,
+          "either": 310,
+          "fraction": 0.26204564666103125
+        },
+        "256": {
+          "before": 74,
+          "after": 50,
+          "either": 86,
+          "fraction": 0.07269653423499578
+        },
+        "512": {
+          "before": 14,
+          "after": 9,
+          "either": 17,
+          "fraction": 0.014370245139475908
+        }
+      }
+    }
+  }
+}

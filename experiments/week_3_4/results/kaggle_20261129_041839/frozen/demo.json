@@ -1,0 +1,30 @@
+[
+  {
+    "id": "small-00009",
+    "true_label": 1,
+    "true_class": "correct",
+    "prediction": 1,
+    "predicted_class": "correct",
+    "score_correct": 0.9101747274398804,
+    "score_overfitting": 0.08982527256011963,
+    "mode": "frozen",
+    "epoch": 6,
+    "device": "cuda",
+    "buggy": "break ; case REGULA_FALSI : / / Nothing . if ( x = = x1 ) { x0 = 0 . 5 * ( x0 + x1 - FastMath . max ( rtol * FastMath . abs ( x1 ) , atol ) ) ; f0 = computeObjectiveValue ( x0 ) ; } break ; default : / / Should never happen .",
+    "fixed": "break ; case REGULA_FALSI : / / Nothing . break ; default : / / Should never happen ."
+  },
+  {
+    "id": "small-00010",
+    "true_label": 1,
+    "true_class": "correct",
+    "prediction": 1,
+    "predicted_class": "correct",
+    "score_correct": 0.9641672372817993,
+    "score_overfitting": 0.035832762718200684,
+    "mode": "frozen",
+    "epoch": 6,
+    "device": "cuda",
+    "buggy": "reachingUses = new MaybeReachingVariableUse ( cfg , t . getScope ( ) , compiler ) ; reachingUses . analyze ( ) ; for ( Candidate c : candidates ) { if ( c . canInline ( t . getScope ( ) ) ) { c . inlineVariable ( ) ; / / If definition c has dependencies , then inlining it may have return defMetadata . node ; } private boolean canInline ( final Scope scope ) { / / Cannot inline a parameter . if ( getDefCfgNode ( ) . isFunction ( ) ) { return false ; case Token . REGEXP : case Token . NEW : return true ; case Token . NAME : Var var = scope . getOwnSlot ( input . getString ( ) ) ; if ( var ! = null & & var . getParentNode ( ) . isCatch ( ) ) { return true ; } } return false ; }",
+    "fixed": "reachingUses = new MaybeReachingVariableUse ( cfg , t . getScope ( ) , compiler ) ; reachingUses . analyze ( ) ; for ( Candidate c : candidates ) { if ( c . canInline ( ) ) { c . inlineVariable ( ) ; / / If definition c has dependencies , then inlining it may have return defMetadata . node ; } private boolean canInline ( ) { / / Cannot inline a parameter . if ( getDefCfgNode ( ) . isFunction ( ) ) { return false ; case Token . REGEXP : case Token . NEW : return true ; } return false ; }"
+  }
+]

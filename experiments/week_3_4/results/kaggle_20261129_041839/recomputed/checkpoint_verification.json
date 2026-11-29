@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "f873975f227a07cc8d4662d3b8f06ddd1be57e7a52504dc004a6115003562292",
+  "run": "kaggle_20261129_041839",
+  "archive_members": [
+    "fine-tune/best.pt",
+    "fine-tune/demo.json",
+    "frozen/best.pt",
+    "frozen/demo.json"
+  ],
+  "checkpoint_files": {
+    "fine-tune": {
+      "sha256": "bc3c3737ec582f81e0f133e3e1903ca811209a47beaf1415b4be686e447ed5da",
+      "bytes": 459488107,
+      "selected_epoch": 1,
+      "exported_demo_verified": true,
+      "cpu_checks": [
+        {
+          "id": "small-00009",
+          "label": 1,
+          "prediction": 0,
+          "cpu_score_correct": 0.4545265734195709,
+          "saved_gpu_score_correct": 0.4545265734195709,
+          "absolute_difference": 0.0
+        },
+        {
+          "id": "small-00010",
+          "label": 1,
+          "prediction": 0,
+          "cpu_score_correct": 0.4544537365436554,
+          "saved_gpu_score_correct": 0.4544537365436554,
+          "absolute_difference": 0.0
+        },
+        {
+          "id": "small-00536",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.4544290602207184,
+          "saved_gpu_score_correct": 0.4544290602207184,
+          "absolute_difference": 0.0
+        },
+        {
+          "id": "small-00538",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.45444127917289734,
+          "saved_gpu_score_correct": 0.45444127917289734,
+          "absolute_difference": 0.0
+        }
+      ]
+    },
+    "frozen": {
+      "sha256": "0b78fcfe736b5cc4d37cf69aab0596f48a625ce572504941e99c9365efc2134c",
+      "bytes": 459488107,
+      "selected_epoch": 6,
+      "exported_demo_verified": true,
+      "cpu_checks": [
+        {
+          "id": "small-00009",
+          "label": 1,
+          "prediction": 1,
+          "cpu_score_correct": 0.9101746082305908,
+          "saved_gpu_score_correct": 0.9101747274398804,
+          "absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "id": "small-00010",
+          "label": 1,
+          "prediction": 1,
+          "cpu_score_correct": 0.9641672372817993,
+          "saved_gpu_score_correct": 0.9641671180725098,
+          "absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "id": "small-00536",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.173822283744812,
+          "saved_gpu_score_correct": 0.17382276058197021,
+          "absolute_difference": 4.76837158203125e-07
+        },
+        {
+          "id": "small-00538",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.06514199078083038,
+          "saved_gpu_score_correct": 0.06514198333024979,
+          "absolute_difference": 7.450580596923828e-09
+        }
+      ]
+    }
+  },
+  "status": "PASS"
+}

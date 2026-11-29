@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "n": 177,
+    "accuracy": 0.5932203389830508,
+    "precision": 0.6506024096385542,
+    "recall": 0.5567010309278351,
+    "f1": 0.6,
+    "roc_auc": 0.6121134020618557,
+    "confusion_matrix": [
+      [
+        54,
+        43
+      ],
+      [
+        29,
+        51
+      ]
+    ]
+  },
+  "fine-tune": {
+    "n": 177,
+    "accuracy": 0.559322033898305,
+    "precision": 0.5785123966942148,
+    "recall": 0.7216494845360825,
+    "f1": 0.6422018348623854,
+    "roc_auc": 0.5686855670103093,
+    "confusion_matrix": [
+      [
+        70,
+        27
+      ],
+      [
+        51,
+        29
+      ]
+    ],
+    "run": {
+      "device_name": "Tesla T4",
+      "epochs_requested": 1,
+      "selected_epoch": 1,
+      "max_length": 64,
+      "batch_size": 16,
+      "seed": 42,
+      "peak_cuda_allocated_mib": 2743.81,
+      "total_seconds": 26.061,
+      "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960"
+    }
+  },
+  "frozen": {
+    "n": 177,
+    "accuracy": 0.5480225988700564,
+    "precision": 0.5480225988700564,
+    "recall": 1.0,
+    "f1": 0.708029197080292,
+    "roc_auc": 0.5470360824742269,
+    "confusion_matrix": [
+      [
+        97,
+        0
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "run": {
+      "device_name": "Tesla T4",
+      "epochs_requested": 1,
+      "selected_epoch": 1,
+      "max_length": 64,
+      "batch_size": 16,
+      "seed": 42,
+      "peak_cuda_allocated_mib": 706.12,
+      "total_seconds": 21.077,
+      "split_manifest_sha256": "788ed42ee4a18c85e18b906dc58a09f8e34821b58b5650b3a769078fd8399960"
+    }
+  }
+}
