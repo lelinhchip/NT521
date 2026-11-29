@@ -1,0 +1,103 @@
+COMMAND: /usr/bin/python3 -u experiments/week_1_2/pilot.py --mode fine-tune --device cuda --epochs 10 --batch-size 4 --max-length 512 --seed 42 --learning-rate 5e-5 --output-dir /kaggle/working/appt-results-20261129-041839/fine-tune
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795925930.763928     269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"step": 1, "batch_loss": 0.6933090090751648, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.6234068870544434}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 1, "train_bce": 0.6896957548737382, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.6184278350515464, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.688528039361124}, "train_seconds": 173.921, "validation_seconds": 11.437}
+{"step": 1, "batch_loss": 0.7100197076797485, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.5442303419113159}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 2, "train_bce": 0.6930009585381705, "validation": {"n": 177, "accuracy": 0.4519774011299435, "precision": 0.0, "recall": 0.0, "f1": 0.0, "roc_auc": 0.4571520618556701, "confusion_matrix": [[0, 97], [0, 80]], "bce": 0.6998185272944175}, "train_seconds": 176.0, "validation_seconds": 11.326}
+{"step": 1, "batch_loss": 0.697433590888977, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.45156535506248474}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 3, "train_bce": 0.689750277377728, "validation": {"n": 177, "accuracy": 0.4519774011299435, "precision": 0.0, "recall": 0.0, "f1": 0.0, "roc_auc": 0.6958762886597938, "confusion_matrix": [[0, 97], [0, 80]], "bce": 0.6958837980604441}, "train_seconds": 176.017, "validation_seconds": 11.556}
+{"step": 1, "batch_loss": 0.6676651239395142, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.8541194200515747}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 4, "train_bce": 0.6849365291175566, "validation": {"n": 177, "accuracy": 0.4519774011299435, "precision": 0.0, "recall": 0.0, "f1": 0.0, "roc_auc": 0.5869201030927835, "confusion_matrix": [[0, 97], [0, 80]], "bce": 0.7185745165172943}, "train_seconds": 175.967, "validation_seconds": 11.303}
+{"step": 1, "batch_loss": 0.7113294005393982, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.4823494851589203}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 5, "train_bce": 0.6939073070542229, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.399548969072165, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.6885393150782181}, "train_seconds": 175.927, "validation_seconds": 11.294}
+{"step": 1, "batch_loss": 0.6600214242935181, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.6181930303573608}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 6, "train_bce": 0.6924117666964652, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.6623067010309278, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.6894303897006363}, "train_seconds": 175.806, "validation_seconds": 11.266}
+{"step": 1, "batch_loss": 0.7019647359848022, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.4162811040878296}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 7, "train_bce": 0.6905936810881151, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.4607603092783505, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.6892786861139503}, "train_seconds": 175.714, "validation_seconds": 11.277}
+{"step": 1, "batch_loss": 0.7285751104354858, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.4806402623653412}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 8, "train_bce": 0.6904793251552973, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.6068943298969072, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.6888159988290172}, "train_seconds": 175.864, "validation_seconds": 11.273}
+{"step": 1, "batch_loss": 0.6134907007217407, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 1.1273328065872192}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 9, "train_bce": 0.6899053659312544, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.6460051546391753, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.6898585450177812}, "train_seconds": 175.84, "validation_seconds": 11.3}
+{"step": 1, "batch_loss": 0.7127465009689331, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.4666564464569092}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 10, "train_bce": 0.6908865307870043, "validation": {"n": 177, "accuracy": 0.5480225988700564, "precision": 0.5480225988700564, "recall": 1.0, "f1": 0.708029197080292, "roc_auc": 0.40515463917525774, "confusion_matrix": [[97, 0], [80, 0]], "bce": 0.689740672286621}, "train_seconds": 175.889, "validation_seconds": 11.286}

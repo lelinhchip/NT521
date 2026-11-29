@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-29T04:18:41.048167+00:00",
+  "commit": "a5bfab83e4e103cc4500de7fce969ef453c680ce",
+  "fold": "small-grouped-seed42-v1",
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 4,
+  "max_length": 512,
+  "learning_rate": 5e-05,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpus": [
+    {
+      "name": "Tesla T4",
+      "memory_mib": 14911.69
+    },
+    {
+      "name": "Tesla T4",
+      "memory_mib": 14911.69
+    }
+  ],
+  "device": "cuda:0 (single GPU per run)"
+}
