@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-12-17T07:48:42.835793+00:00",
+  "commit": "d8329ffbd0d2f88ff0ce1b4bebaee7e67d0ec9b1",
+  "fold": "small-grouped-seed42-v1",
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 4,
+  "max_length": 512,
+  "learning_rate": 5e-05,
+  "sequence_pooling": "packed_last",
+  "checkpoint_metric": "macro-f1",
+  "validation_only": true,
+  "source_fix_manifest": {
+    "base_commit": "d8329ffbd0d2f88ff0ce1b4bebaee7e67d0ec9b1",
+    "payload_sha256": "4b1e04867ae328c75da0d585a08a89c950a392d6229caae18d843fe50594993e",
+    "files": {
+      "README.md": "1a9234889e8795527134c1b6048654e7974a18d560a5f49d89441b10b1d37140",
+      "code/Model.py": "0146a2069025604737058d35da3f62083b33441634f9ada25e82715189b8f453",
+      "experiments/finetune_fix/README.md": "413d59f80dffed5f59e91b84dfc400e092d74f5d2e6ee52817d28b6a98d49daf",
+      "experiments/finetune_fix/evaluate.py": "e49ceb4f75e6a301e1de15f46adc3e98715fe6f47947f9f06e7199e0ee88a4b4",
+      "experiments/finetune_fix/overfit_check.py": "4fed4c32b6b617bb6ceedf145d294c87a0df53ca995f6b2b3c922f61fac3d4ea",
+      "experiments/finetune_fix/results/cpu_train16_max128.json": "0a85359767f5bb38428f503d15668a4cb9351bb936e9651aa4314fe2e4cc8235",
+      "experiments/finetune_fix/results/verification.json": "7a510947859be254c80e4e232bd0e3586ff759dd8c0fc74bddeecde9e8e6bf51",
+      "experiments/finetune_fix/test_regressions.py": "a5e085585257ba77a0c7a673ffc0f64a333f7723bdb8ae1ad5f0add211a04b32",
+      "experiments/week_1_2/metrics.py": "95deee8a567094d0aa3369030a27a18f55e322359c7b35877c9e0be20857de9a",
+      "experiments/week_1_2/pilot.py": "ebc89052e346a5571f42837bd06ba8dba900f63d6b9d928e13badcada3feeb9e",
+      "experiments/week_3_4/run_kaggle.py": "dda4abba8e645965853405bfdd51c3efd04da31911a01cada7f4fac8242dcbd0"
+    }
+  },
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpus": [
+    {
+      "name": "Tesla T4",
+      "memory_mib": 14911.69
+    },
+    {
+      "name": "Tesla T4",
+      "memory_mib": 14911.69
+    }
+  ],
+  "device": "cuda:0 (single GPU per run)"
+}

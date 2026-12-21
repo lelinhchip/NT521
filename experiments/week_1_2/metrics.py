@@ -58,3 +58,26 @@ def _roc_auc(labels, scores, positives, negatives):
         credit += tied_positives * (lower_negatives + 0.5 * tied_negatives)
         lower_negatives += tied_negatives
     return credit / (positives * negatives)
+
+
+def diagnostics(labels, scores):
+    """Chỉ số hai lớp để phát hiện mô hình chỉ dự đoán một nhãn."""
+    labels, scores = list(labels), list(scores)
+    zero = evaluate(labels, scores, positive_label=0)
+    one = evaluate(labels, scores, positive_label=1)
+    counts = {str(label): sum(int(s >= 0.5) == label for s in scores) for label in (0, 1)}
+    return {
+        "macro_f1": (zero["f1"] + one["f1"]) / 2,
+        "balanced_accuracy": (zero["recall"] + one["recall"]) / 2,
+        "prediction_counts": counts,
+        "single_class_prediction": min(counts.values()) == 0,
+        "score_min": min(scores), "score_max": max(scores),
+    }
+
+
+def checkpoint_key(metrics, epoch, rule):
+    if rule == 'overfitting-f1':
+        return metrics['f1'], -metrics['bce'], -epoch
+    if rule == 'macro-f1':
+        return metrics['macro_f1'], -metrics['bce'], -epoch
+    raise ValueError('Unknown checkpoint rule')

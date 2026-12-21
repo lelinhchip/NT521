@@ -1,0 +1,11 @@
+COMMAND: /usr/bin/python3 -m unittest -v experiments.week_1_2.test_metrics
+test_missing_predictions_and_single_class (experiments.week_1_2.test_metrics.MetricsTest.test_missing_predictions_and_single_class) ... ok
+test_overfitting_known_answer_with_threshold_tie (experiments.week_1_2.test_metrics.MetricsTest.test_overfitting_known_answer_with_threshold_tie) ... ok
+test_perfect_and_reversed_rankings (experiments.week_1_2.test_metrics.MetricsTest.test_perfect_and_reversed_rankings) ... ok
+test_rejects_invalid_inputs (experiments.week_1_2.test_metrics.MetricsTest.test_rejects_invalid_inputs) ... ok
+test_threshold_and_auc_ties (experiments.week_1_2.test_metrics.MetricsTest.test_threshold_and_auc_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

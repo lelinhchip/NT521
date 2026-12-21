@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-15T10:56:21.157768+00:00",
+  "unit_tests": 11,
+  "notebook_code_cells_parse": true,
+  "tiny_encoder_pipeline_validation_only_excludes_test": true,
+  "tiny_encoder_pipeline_frozen_test_export": true,
+  "historical_result_files_modified": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "4.55.4",
+  "full_gpu_run_completed": false,
+  "pretrained_train16_check": "cpu_train16_max128.json; TRAIN memorization only, not generalization"
+}

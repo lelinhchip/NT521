@@ -1,0 +1,143 @@
+{
+  "scope": "TRAIN ONLY: memorization diagnostic, not generalization",
+  "ids": [
+    "small-00001",
+    "small-00002",
+    "small-00003",
+    "small-00004",
+    "small-00005",
+    "small-00006",
+    "small-00007",
+    "small-00008",
+    "small-00537",
+    "small-00540",
+    "small-00541",
+    "small-00542",
+    "small-00543",
+    "small-00544",
+    "small-00545",
+    "small-00547"
+  ],
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "max_length": 512,
+  "batch_size": 4,
+  "initial": {
+    "n": 16,
+    "accuracy": 0.625,
+    "precision": 0.5833333333333334,
+    "recall": 0.875,
+    "f1": 0.7,
+    "roc_auc": 0.53125,
+    "confusion_matrix": [
+      [
+        7,
+        1
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "macro_f1": 0.6,
+    "balanced_accuracy": 0.625,
+    "prediction_counts": {
+      "0": 12,
+      "1": 4
+    },
+    "single_class_prediction": false,
+    "score_min": 0.49002426862716675,
+    "score_max": 0.5068981647491455,
+    "bce": 0.6921597719192505
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "n": 16,
+      "accuracy": 0.9375,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "macro_f1": 0.9372549019607843,
+      "balanced_accuracy": 0.9375,
+      "prediction_counts": {
+        "0": 9,
+        "1": 7
+      },
+      "single_class_prediction": false,
+      "score_min": 0.42841222882270813,
+      "score_max": 0.5759220719337463,
+      "bce": 0.6173117756843567
+    },
+    {
+      "epoch": 2,
+      "n": 16,
+      "accuracy": 0.875,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "macro_f1": 0.873015873015873,
+      "balanced_accuracy": 0.875,
+      "prediction_counts": {
+        "0": 10,
+        "1": 6
+      },
+      "single_class_prediction": false,
+      "score_min": 0.3247022330760956,
+      "score_max": 0.6213392615318298,
+      "bce": 0.5173278301954269
+    },
+    {
+      "epoch": 3,
+      "n": 16,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "macro_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "prediction_counts": {
+        "0": 8,
+        "1": 8
+      },
+      "single_class_prediction": false,
+      "score_min": 0.22279883921146393,
+      "score_max": 0.7202627062797546,
+      "bce": 0.35100382566452026
+    }
+  ],
+  "status": "PASS"
+}

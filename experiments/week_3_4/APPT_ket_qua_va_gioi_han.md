@@ -1,3 +1,5 @@
+> Phân tích dưới đây thuộc lượt chạy cũ ngày 29/11/2026 (128 mẫu sai ít nhất một mô hình). Lượt sau sửa có 115 mẫu sai và kết quả test mới tại [RESULTS_20261217.md](../finetune_fix/RESULTS_20261217.md).
+
 # APPT – Kết quả thực nghiệm và giới hạn
 
 ## 1. Kết quả trên tập kiểm thử

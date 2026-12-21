@@ -1,0 +1,25 @@
+{
+  "archive_name": "appt-finetune-fix-20261217-074726-791595.zip",
+  "archive_bytes": 850454530,
+  "archive_sha256": "57aa79391c04c8d218baffc242f0124270384599494fe9bb28f657b39f4b10f5",
+  "kaggle_version": 2,
+  "script_version_id": 384042151,
+  "kaggle_url": "https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151",
+  "local_archive_path": "C:\\Users\\ADMIN\\Downloads\\appt-finetune-fix-20261217-074726-791595.zip",
+  "checkpoints": {
+    "fine-tune": {
+      "path": "F:\\APPT-checkpoint-backups\\kaggle_20261217_074726_791595\\fine-tune\\best.pt",
+      "bytes": 459488299,
+      "sha256": "e3a243cae172482918100594d5be85f58ff2c2d04a7b178bd7b4811ccc8d54e7",
+      "zip_member": "full/fine-tune/best.pt"
+    },
+    "frozen": {
+      "path": "F:\\APPT-checkpoint-backups\\kaggle_20261217_074726_791595\\frozen\\best.pt",
+      "bytes": 459488299,
+      "sha256": "efff0d8294fc442031b4f0d38320b7f1a07a4972d68b7789fc88fc6c8c7ee9b3",
+      "zip_member": "full/frozen/best.pt"
+    }
+  },
+  "checkpoint_zip_crc": "passed while extracting both members",
+  "text_zip_crc": "passed while extracting all non-checkpoint members"
+}

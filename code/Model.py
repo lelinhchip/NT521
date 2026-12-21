@@ -1,4 +1,5 @@
 from torch import nn
+from torch.nn.utils.rnn import pack_padded_sequence
 from transformers import AutoModel, RobertaConfig, RobertaModel
 import torch
 
@@ -7,6 +8,10 @@ class Model(torch.nn.Module):
         super(Model, self).__init__()
         self.splicingMethod = config.splicingMethod
         self.config = config
+        # Thiếu trường này nghĩa là checkpoint lịch sử: giữ nguyên phép suy luận.
+        self.sequence_pooling = getattr(config, 'sequence_pooling', 'legacy_last')
+        if self.sequence_pooling not in ('legacy_last', 'packed_last'):
+            raise ValueError('Unknown sequence_pooling')
         if encoder is not None:
             self.bert = encoder
         elif config.no_pretrain:
@@ -64,6 +69,12 @@ class Model(torch.nn.Module):
         output1 = self.bert(input_ids_1, attention_mask=attention_mask_1)[0]
         output2 = self.bert(input_ids_2, attention_mask=attention_mask_2)[0]
 
+        if self.sequence_pooling == 'packed_last':
+            # attention_mask chỉ tác động trong BERT. Phải loại riêng các vector
+            # padding trước khi ghép hai chuỗi và đưa qua BiLSTM.
+            output1 = output1 * attention_mask_1.unsqueeze(-1).to(output1.dtype)
+            output2 = output2 * attention_mask_2.unsqueeze(-1).to(output2.dtype)
+
         # Kết hợp hai vector theo chế độ cấu hình, ví dụ [t1,t2,t1-t2,t1*t2].
         if self.splicingMethod == 'cat':
             output = torch.cat((output1, output2), dim=2)
@@ -75,6 +86,21 @@ class Model(torch.nn.Module):
             output = self.multiplication(output1, output2)
         elif self.splicingMethod == 'mix':
             output = self.cat_features(output1, output2)
+
+        if self.sequence_pooling == 'packed_last':
+            if self.config.no_lstm:
+                raise ValueError('packed_last requires the BiLSTM stack')
+            pair_mask = attention_mask_1.bool() | attention_mask_2.bool()
+            lengths = pair_mask.sum(dim=1)
+            expected = torch.arange(pair_mask.size(1), device=pair_mask.device)[None, :] < lengths[:, None]
+            if not torch.equal(pair_mask, expected) or (lengths == 0).any():
+                raise ValueError('packed_last requires non-empty, right-padded sequences')
+            packed = pack_padded_sequence(output, lengths.cpu(), batch_first=True, enforce_sorted=False)
+            _, (hidden, _) = self.lstm(packed)
+            # Hai trạng thái cuối của lớp trên cùng; output[:, -1] không tương
+            # đương h_n đối với BiLSTM, ngay cả khi không có padding.
+            representation = torch.cat((hidden[-2], hidden[-1]), dim=-1)
+            return self.fc(representation).squeeze(-1)
 
         if self.config.no_lstm:
             out = output

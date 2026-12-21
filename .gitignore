@@ -223,3 +223,12 @@ __marimo__/
 /experiments/week_1_2/runs/
 !/experiments/week_1_2/results/*_training.log
 .DS_Store
+
+# APPT fine-tune fix: keep weights and archives outside Git
+*.pt
+*.pth
+*.safetensors
+*.zip
+.appt_fix_manifest.json
+!/experiments/finetune_fix/results/**/*.log
+/experiments/finetune_fix/local_runs/

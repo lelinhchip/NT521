@@ -25,10 +25,10 @@ from Model import Model
 
 if __package__:
     from .data import MANIFEST, load_examples, load_split
-    from .metrics import evaluate
+    from .metrics import evaluate, diagnostics, checkpoint_key
 else:
     from data import MANIFEST, load_examples, load_split
-    from metrics import evaluate
+    from metrics import evaluate, diagnostics, checkpoint_key
 
 
 BASE_MODEL = "google-bert/bert-base-uncased"
@@ -166,7 +166,7 @@ def collect_scores(model, loader, loss_function, device):
 
 def score(model, loader, loss_function, device):
     labels, scores, bce = collect_scores(model, loader, loss_function, device)
-    return {**evaluate(labels, scores, positive_label=0), "bce": bce}, scores
+    return {**evaluate(labels, scores, positive_label=0), **diagnostics(labels, scores), "bce": bce}, scores
 
 
 def prediction_rows(rows, scores):
@@ -263,6 +263,7 @@ def run(args):
         "num_layers": 2,
         "dropout": 0.5,
         "num_classes": 1,
+        "sequence_pooling": args.sequence_pooling,
     }
     model = create_appt(encoder, head).to(device)
     del encoder
@@ -277,6 +278,8 @@ def run(args):
         "max_length": args.max_length,
         "seed": args.seed,
         "split_manifest_sha256": hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
+        "code_fix_manifest_sha256": hashlib.sha256((Path(__file__).resolve().parents[2] / ".appt_fix_manifest.json").read_bytes()).hexdigest()
+                                    if (Path(__file__).resolve().parents[2] / ".appt_fix_manifest.json").exists() else None,
     }
     summary = {
         **metadata,
@@ -332,14 +335,14 @@ def run(args):
         "gradient_clip_norm": 1.0,
         "frozen_bert_eval_mode": frozen,
         "metrics_positive_label": 0,
-        "checkpoint_rule": "maximum validation overfitting F1; minimum validation BCE; earliest epoch",
+        "checkpoint_rule": f"maximum validation {args.checkpoint_metric}; minimum validation BCE; earliest epoch",
         "epochs": [],
     })
     write_json(args.output_dir / "used_ids.json", {name: [row.id for row in members] for name, members in rows.items()})
     encoding_started = perf_counter()
     train_loader = make_loader(rows["train"], tokenizer, args.max_length, args.batch_size, seed=args.seed)
     val_loader = make_loader(rows["val"], tokenizer, args.max_length, args.batch_size)
-    test_loader = make_loader(rows["test"], tokenizer, args.max_length, args.batch_size)
+    test_loader = None if args.validation_only else make_loader(rows["test"], tokenizer, args.max_length, args.batch_size)
     summary["tokenization_seconds"] = round(perf_counter() - encoding_started, 3)
 
     loss_function = nn.BCEWithLogitsLoss()
@@ -355,20 +358,32 @@ def run(args):
         sync(device)
         train_seconds = perf_counter() - epoch_started
         validation_started = perf_counter()
-        validation, _ = score(model, val_loader, loss_function, device)
+        validation, validation_scores = score(model, val_loader, loss_function, device)
         sync(device)
         result = {"epoch": epoch, "train_bce": train_bce, "validation": validation,
                   "train_seconds": round(train_seconds, 3),
                   "validation_seconds": round(perf_counter() - validation_started, 3)}
         summary["epochs"].append(result)
-        key = (validation["f1"], -validation["bce"], -epoch)
+        key = checkpoint_key(validation, epoch, args.checkpoint_metric)
         if best is None or key > best:
             best = key
+            summary["selected_epoch"] = epoch
+            summary["selected_validation"] = validation
             save_checkpoint(checkpoint_path, model, tokenizer, {**metadata, "epoch": epoch})
+            write_json(args.output_dir / "validation_predictions.json", prediction_rows(rows["val"], validation_scores))
+        if validation["single_class_prediction"]:
+            print(f"WARNING: epoch {epoch} predicts only one class on validation", flush=True)
         print(json.dumps(result, allow_nan=False), flush=True)
         write_json(args.output_dir / "progress.json", {**summary, **vram(device)})
     summary["training_validation_checkpoint_seconds"] = round(perf_counter() - training_started, 3)
     summary.update(vram(device))
+
+    if args.validation_only:
+        summary["test_evaluated"] = False
+        summary["total_seconds"] = round(perf_counter() - start, 3)
+        write_json(args.output_dir / "summary.json", summary)
+        (args.output_dir / "progress.json").unlink()
+        return
 
     del model, optimizer
     if device.type == "cuda":
@@ -379,6 +394,7 @@ def run(args):
     sync(device)
     summary["selected_epoch"] = checkpoint_metadata["epoch"]
     summary["test"] = test
+    summary["test_evaluated"] = True
     summary["test_seconds"] = round(perf_counter() - test_started, 3)
     summary["total_seconds"] = round(perf_counter() - start, 3)
     write_json(args.output_dir / "test_predictions.json", prediction_rows(rows["test"], scores))
@@ -395,6 +411,9 @@ def main():
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--max-length", type=int, default=128)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
+    parser.add_argument("--sequence-pooling", choices=("legacy_last", "packed_last"), default="packed_last")
+    parser.add_argument("--checkpoint-metric", choices=("overfitting-f1", "macro-f1"), default="macro-f1")
+    parser.add_argument("--validation-only", action="store_true", help="Select checkpoint on validation without scoring test.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--torch-threads", type=int, default=8)
     parser.add_argument("--train-limit", type=int)

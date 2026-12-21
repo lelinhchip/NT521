@@ -1,0 +1,103 @@
+COMMAND: /usr/bin/python3 -u experiments/week_1_2/pilot.py --mode fine-tune --device cuda --epochs 10 --batch-size 4 --max-length 512 --seed 42 --learning-rate 5e-05 --sequence-pooling packed_last --checkpoint-metric macro-f1 --validation-only --output-dir /kaggle/working/appt-finetune-fix-20261217-074726-791595/full/fine-tune
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797493731.137967     153 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"step": 1, "batch_loss": 0.699682354927063, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 1.7936819791793823}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 1, "train_bce": 0.6475563476399144, "validation": {"n": 177, "accuracy": 0.6440677966101694, "precision": 0.673469387755102, "recall": 0.6804123711340206, "f1": 0.676923076923077, "roc_auc": 0.6563144329896907, "confusion_matrix": [[66, 31], [32, 48]], "macro_f1": 0.6403483309143687, "balanced_accuracy": 0.6402061855670103, "prediction_counts": {"0": 98, "1": 79}, "single_class_prediction": false, "score_min": 0.15886084735393524, "score_max": 0.7351092100143433, "bce": 0.660423146129328}, "train_seconds": 174.736, "validation_seconds": 12.351}
+{"step": 1, "batch_loss": 0.43154072761535645, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 1.98187255859375}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 2, "train_bce": 0.6104485045296147, "validation": {"n": 177, "accuracy": 0.6440677966101694, "precision": 0.7833333333333333, "recall": 0.4845360824742268, "f1": 0.5987261146496815, "roc_auc": 0.7222938144329897, "confusion_matrix": [[47, 50], [13, 67]], "macro_f1": 0.6394645801674803, "balanced_accuracy": 0.6610180412371134, "prediction_counts": {"0": 60, "1": 117}, "single_class_prediction": false, "score_min": 0.1559474915266037, "score_max": 0.9111087322235107, "bce": 0.7121920206789243}, "train_seconds": 176.044, "validation_seconds": 12.187}
+{"step": 1, "batch_loss": 0.42556560039520264, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.582260012626648}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 3, "train_bce": 0.5717403594633639, "validation": {"n": 177, "accuracy": 0.6666666666666666, "precision": 0.7065217391304348, "recall": 0.6701030927835051, "f1": 0.6878306878306878, "roc_auc": 0.6967783505154639, "confusion_matrix": [[65, 32], [27, 53]], "macro_f1": 0.6651274651274651, "balanced_accuracy": 0.6663015463917525, "prediction_counts": {"0": 92, "1": 85}, "single_class_prediction": false, "score_min": 0.17489337921142578, "score_max": 0.878910481929779, "bce": 0.6507858613790092}, "train_seconds": 176.416, "validation_seconds": 12.087}
+{"step": 1, "batch_loss": 0.1971232295036316, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.8232681751251221}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 4, "train_bce": 0.5251562769274228, "validation": {"n": 177, "accuracy": 0.655367231638418, "precision": 0.6636363636363637, "recall": 0.7525773195876289, "f1": 0.7053140096618358, "roc_auc": 0.6963917525773196, "confusion_matrix": [[73, 24], [37, 43]], "macro_f1": 0.645174011633639, "balanced_accuracy": 0.6450386597938145, "prediction_counts": {"0": 110, "1": 67}, "single_class_prediction": false, "score_min": 0.11292970180511475, "score_max": 0.9528013467788696, "bce": 0.7590311425553877}, "train_seconds": 176.132, "validation_seconds": 11.999}
+{"step": 1, "batch_loss": 1.390043020248413, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 2.592947244644165}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 5, "train_bce": 0.5528852383103963, "validation": {"n": 177, "accuracy": 0.5706214689265536, "precision": 0.5606936416184971, "recall": 1.0, "f1": 0.7185185185185186, "roc_auc": 0.6307345360824742, "confusion_matrix": [[97, 0], [76, 4]], "macro_f1": 0.4068783068783069, "balanced_accuracy": 0.525, "prediction_counts": {"0": 173, "1": 4}, "single_class_prediction": false, "score_min": 0.09193206578493118, "score_max": 0.946956217288971, "bce": 0.8316625858430808}, "train_seconds": 175.885, "validation_seconds": 11.746}
+{"step": 1, "batch_loss": 0.981599748134613, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 1.5622565746307373}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 6, "train_bce": 0.6511106395462598, "validation": {"n": 177, "accuracy": 0.6214689265536724, "precision": 0.65, "recall": 0.6701030927835051, "f1": 0.6598984771573604, "roc_auc": 0.6438144329896908, "confusion_matrix": [[65, 32], [35, 45]], "macro_f1": 0.6165734424003362, "balanced_accuracy": 0.6163015463917525, "prediction_counts": {"0": 100, "1": 77}, "single_class_prediction": false, "score_min": 0.34883204102516174, "score_max": 0.9527816772460938, "bce": 0.6927836175355534}, "train_seconds": 175.516, "validation_seconds": 11.667}
+{"step": 1, "batch_loss": 0.5728559494018555, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.530278205871582}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 7, "train_bce": 0.6383539707511124, "validation": {"n": 177, "accuracy": 0.6271186440677966, "precision": 0.6448598130841121, "recall": 0.711340206185567, "f1": 0.6764705882352942, "roc_auc": 0.6397551546391752, "confusion_matrix": [[69, 28], [38, 42]], "macro_f1": 0.6182352941176471, "balanced_accuracy": 0.6181701030927835, "prediction_counts": {"0": 107, "1": 70}, "single_class_prediction": false, "score_min": 0.24737882614135742, "score_max": 0.9460666179656982, "bce": 0.6741469606841352}, "train_seconds": 175.496, "validation_seconds": 11.716}
+{"step": 1, "batch_loss": 0.5970447063446045, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.6282334923744202}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 8, "train_bce": 0.6311272013892023, "validation": {"n": 177, "accuracy": 0.6271186440677966, "precision": 0.6448598130841121, "recall": 0.711340206185567, "f1": 0.6764705882352942, "roc_auc": 0.643298969072165, "confusion_matrix": [[69, 28], [38, 42]], "macro_f1": 0.6182352941176471, "balanced_accuracy": 0.6181701030927835, "prediction_counts": {"0": 107, "1": 70}, "single_class_prediction": false, "score_min": 0.2934173047542572, "score_max": 0.9650331735610962, "bce": 0.6888970301649665}, "train_seconds": 175.573, "validation_seconds": 11.675}
+{"step": 1, "batch_loss": 1.049226999282837, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 2.63156795501709}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 9, "train_bce": 0.630310756674506, "validation": {"n": 177, "accuracy": 0.615819209039548, "precision": 0.6330275229357798, "recall": 0.711340206185567, "f1": 0.6699029126213593, "roc_auc": 0.6333762886597938, "confusion_matrix": [[69, 28], [40, 40]], "macro_f1": 0.6052217265809499, "balanced_accuracy": 0.6056701030927836, "prediction_counts": {"0": 109, "1": 68}, "single_class_prediction": false, "score_min": 0.24049051105976105, "score_max": 0.9669663310050964, "bce": 0.6999055871182243}, "train_seconds": 175.537, "validation_seconds": 11.726}
+{"step": 1, "batch_loss": 0.2574586570262909, "encoder_gradient_present": true, "classifier_gradient_present": true, "gradient_norm_before_clip": 0.8214113116264343}
+Completed 25/208 training batches
+Completed 50/208 training batches
+Completed 75/208 training batches
+Completed 100/208 training batches
+Completed 125/208 training batches
+Completed 150/208 training batches
+Completed 175/208 training batches
+Completed 200/208 training batches
+{"epoch": 10, "train_bce": 0.6258832563716914, "validation": {"n": 177, "accuracy": 0.6214689265536724, "precision": 0.6388888888888888, "recall": 0.711340206185567, "f1": 0.6731707317073171, "roc_auc": 0.6369201030927835, "confusion_matrix": [[69, 28], [39, 41]], "macro_f1": 0.6117531510885579, "balanced_accuracy": 0.6119201030927834, "prediction_counts": {"0": 108, "1": 69}, "single_class_prediction": false, "score_min": 0.29424190521240234, "score_max": 0.9716566205024719, "bce": 0.711532500167351}, "train_seconds": 175.573, "validation_seconds": 11.657}

@@ -1,0 +1,87 @@
+{
+  "scope": "checkpoint reload and four-sample functional consistency per model; not a new benchmark",
+  "python": "3.10.11",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4",
+  "device": "cpu",
+  "tolerance": 0.0001,
+  "models": {
+    "fine-tune": {
+      "sha256": "e3a243cae172482918100594d5be85f58ff2c2d04a7b178bd7b4811ccc8d54e7",
+      "selected_epoch": 3,
+      "checks": [
+        {
+          "id": "small-00536",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.17766447365283966,
+          "saved_gpu_score_correct": 0.17766442894935608,
+          "absolute_difference": 4.470348358154297e-08
+        },
+        {
+          "id": "small-00538",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.2378520518541336,
+          "saved_gpu_score_correct": 0.2378520518541336,
+          "absolute_difference": 0.0
+        },
+        {
+          "id": "small-00009",
+          "label": 1,
+          "prediction": 0,
+          "cpu_score_correct": 0.4361986219882965,
+          "saved_gpu_score_correct": 0.43619856238365173,
+          "absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "id": "small-00010",
+          "label": 1,
+          "prediction": 1,
+          "cpu_score_correct": 0.8787443041801453,
+          "saved_gpu_score_correct": 0.8787443041801453,
+          "absolute_difference": 0.0
+        }
+      ]
+    },
+    "frozen": {
+      "sha256": "efff0d8294fc442031b4f0d38320b7f1a07a4972d68b7789fc88fc6c8c7ee9b3",
+      "selected_epoch": 10,
+      "checks": [
+        {
+          "id": "small-00536",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.0030109272338449955,
+          "saved_gpu_score_correct": 0.003010941669344902,
+          "absolute_difference": 1.4435499906539917e-08
+        },
+        {
+          "id": "small-00538",
+          "label": 0,
+          "prediction": 0,
+          "cpu_score_correct": 0.0005795111646875739,
+          "saved_gpu_score_correct": 0.0005795109318569303,
+          "absolute_difference": 2.3283064365386963e-10
+        },
+        {
+          "id": "small-00009",
+          "label": 1,
+          "prediction": 1,
+          "cpu_score_correct": 0.997416615486145,
+          "saved_gpu_score_correct": 0.997416615486145,
+          "absolute_difference": 0.0
+        },
+        {
+          "id": "small-00010",
+          "label": 1,
+          "prediction": 1,
+          "cpu_score_correct": 0.9281763434410095,
+          "saved_gpu_score_correct": 0.9281753897666931,
+          "absolute_difference": 9.5367431640625e-07
+        }
+      ]
+    }
+  },
+  "status": "PASS"
+}

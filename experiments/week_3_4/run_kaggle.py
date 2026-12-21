@@ -33,6 +33,10 @@ def main():
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-length", type=int, default=512)
+    parser.add_argument("--learning-rate", type=float, default=5e-5)
+    parser.add_argument("--sequence-pooling", choices=("legacy_last", "packed_last"), default="packed_last")
+    parser.add_argument("--checkpoint-metric", choices=("overfitting-f1", "macro-f1"), default="macro-f1")
+    parser.add_argument("--validation-only", action="store_true")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or not 4 <= args.max_length <= 512:
         parser.error("Invalid training configuration.")
@@ -46,7 +50,11 @@ def main():
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "commit": revision, "fold": "small-grouped-seed42-v1", "seed": 42,
         "epochs": args.epochs, "batch_size": args.batch_size,
-        "max_length": args.max_length, "learning_rate": 5e-5,
+        "max_length": args.max_length, "learning_rate": args.learning_rate,
+        "sequence_pooling": args.sequence_pooling, "checkpoint_metric": args.checkpoint_metric,
+        "validation_only": args.validation_only,
+        "source_fix_manifest": json.loads((ROOT / ".appt_fix_manifest.json").read_text())
+                               if (ROOT / ".appt_fix_manifest.json").exists() else None,
         "torch": str(torch.__version__), "cuda": torch.version.cuda,
         "gpus": [{"name": torch.cuda.get_device_name(i),
                   "memory_mib": round(torch.cuda.get_device_properties(i).total_memory / 2**20, 2)}
@@ -58,13 +66,19 @@ def main():
     py = sys.executable
     run_logged([py, "-m", "experiments.week_1_2.data"], out / "split_check.log")
     run_logged([py, "-m", "unittest", "-v", "experiments.week_1_2.test_metrics"], out / "metric_tests.log")
-    run_logged([py, "-m", "experiments.week_1_2.baseline", "--output-dir", str(out/"baseline")], out/"baseline.log")
+    if not args.validation_only:
+        run_logged([py, "-m", "experiments.week_1_2.baseline", "--output-dir", str(out/"baseline")], out/"baseline.log")
     for mode in ("fine-tune", "frozen"):
         run_logged([py, "-u", "experiments/week_1_2/pilot.py", "--mode", mode,
                     "--device", "cuda", "--epochs", str(args.epochs),
                     "--batch-size", str(args.batch_size), "--max-length", str(args.max_length),
-                    "--seed", "42", "--learning-rate", "5e-5", "--output-dir", str(out/mode)],
+                    "--seed", "42", "--learning-rate", str(args.learning_rate),
+                    "--sequence-pooling", args.sequence_pooling, "--checkpoint-metric", args.checkpoint_metric,
+                    *( ["--validation-only"] if args.validation_only else [] ), "--output-dir", str(out/mode)],
                    out/(mode+".log"))
+    if args.validation_only:
+        print(f"Validation complete: inspect {out}; test has not been scored.")
+        return
     run_logged([py, "-m", "experiments.week_3_4.report",
                 "--fine", str(out/"fine-tune"/"test_predictions.json"),
                 "--frozen", str(out/"frozen"/"test_predictions.json"),

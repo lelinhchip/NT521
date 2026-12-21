@@ -1,0 +1,21 @@
+COMMAND: /usr/bin/python3 -m experiments.week_1_2.data
+{
+  "train": {
+    "rows": 829,
+    "incorrect_0": 454,
+    "correct_1": 375,
+    "groups": 593
+  },
+  "val": {
+    "rows": 177,
+    "incorrect_0": 97,
+    "correct_1": 80,
+    "groups": 126
+  },
+  "test": {
+    "rows": 177,
+    "incorrect_0": 97,
+    "correct_1": 80,
+    "groups": 127
+  }
+}
