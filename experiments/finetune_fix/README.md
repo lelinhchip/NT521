@@ -1,6 +1,6 @@
 # Thực nghiệm APPT Small · 17/12/2026
 
-[Trang chính](../../README.md) · [Báo cáo test](RESULTS_20261217.md) · [Demo Streamlit](../../demo_streamlit/README.md) · [Kaggle phiên bản 2](https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151)
+[Trang chính](../../README.md) · [Báo cáo test](RESULTS_20261217.md) · [Phân tích 12 mẫu sai](error_analysis/README.md) · [Demo Streamlit](../../demo_streamlit/README.md) · [Kaggle phiên bản 2](https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151)
 
 Nhóm dùng `packed_last` để bỏ phần đệm ở BiLSTM và chọn checkpoint theo macro-F1 trên validation. Nếu bằng điểm, ưu tiên BCE thấp hơn rồi epoch sớm hơn. Fine-tune chọn epoch 3, Frozen chọn epoch 10. Hai thay đổi được áp dụng cùng lúc nên chưa tách được đóng góp của từng thay đổi.
 

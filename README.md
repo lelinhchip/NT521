@@ -2,7 +2,7 @@
 
 APPT so sánh mã trước và sau khi sửa để phát hiện bản vá **Overfitting** — bản vá vượt qua kiểm thử nhưng vẫn chưa sửa đúng lỗi.
 
-**[Cài đặt Streamlit](demo_streamlit/README.md)** · [Báo cáo thực nghiệm](experiments/finetune_fix/RESULTS_20261217.md) · [Tái lập trên Kaggle](experiments/finetune_fix/README.md) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md)
+**[Cài đặt Streamlit](demo_streamlit/README.md)** · [Báo cáo thực nghiệm](experiments/finetune_fix/RESULTS_20261217.md) · [Phân tích 12 mẫu sai](experiments/finetune_fix/error_analysis/README.md) · [Tái lập trên Kaggle](experiments/finetune_fix/README.md) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md)
 
 ## Kết quả trên APPT Small · 17/12/2026
 
