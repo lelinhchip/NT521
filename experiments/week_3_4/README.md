@@ -1,20 +1,21 @@
-# APPT — Hướng dẫn và bàn giao tuần 3–4
+# APPT · Lượt chạy ngày 29/11/2026
 
-Đã hoàn thành thực nghiệm chính thức và nghiệm thu checkpoint ngày 29/11/2026. Xem [kết quả chính thức](RESULTS_20261129.md) và [hồ sơ bàn giao](HANDOFF_20261129.md) trước khi chạy lại.
+> Lưu trữ trước khi sửa Fine-tune. Dùng [bảng ngày 17/12](../finetune_fix/RESULTS_20261217.md) và [demo Streamlit](../../demo_streamlit/README.md) cho báo cáo hiện tại.
 
-## 1. Các công việc đã kiểm chứng
+[Báo cáo 29/11](RESULTS_20261129.md) · [Bàn giao tuần 1–4](HANDOFF_20261129.md) · [Phân tích 12 mẫu sai](APPT_ket_qua_va_gioi_han.md)
 
-- [Kiểm tra dữ liệu](results/data_audit.json): 1.183 bản vá, 6 dòng trùng nguyên bản, 13 dòng trùng sau chuẩn hóa khoảng trắng; không có đoạn mã chuẩn hóa giao nhau giữa ba tập. Chưa loại trừ được rò rỉ dữ liệu ở cấp bug hoặc dự án.
-- Số cặp bị cắt ít nhất một vế ở giới hạn 64/128/256/512 token lần lượt là 944/310/86/17.
-- Lượt chạy thử (pilot) một epoch: [bảng kết quả](results/pilot_gpu_verified/comparison.csv), [mẫu sai](results/pilot_gpu_verified/error_cases.csv), [ma trận nhầm lẫn](results/pilot_gpu_verified/confusion.vi.svg), [ROC](results/pilot_gpu_verified/roc.vi.svg). Baseline chạy CPU; hai phiên bản APPT dùng kết quả Tesla T4 trước đó.
-- [Demo CPU pilot](results/demo_cpu_pilot.json) thuộc checkpoint fine-tune CPU một epoch, không phải kết quả chính thức.
-- Môi trường Kaggle: Python 3.13.16, PyTorch 2.11.0+cu130, Transformers 4.55.4, NumPy 2.1.3, Tokenizers 0.21.4; hai GPU Tesla T4. Lượt kiểm tra nhỏ với 16 mẫu huấn luyện, 8 xác thực và 8 kiểm thử, 512 token, batch 4, một epoch đã thành công.
-- Lượt chính thức: cả Fine-tune và Frozen chạy đủ 10 epoch, checkpoint lần lượt ở epoch 1 và 6. [Bảng kết quả chính thức](results/kaggle_20261129_041839/recomputed/comparison.csv).
-- Hai checkpoint đã được tải về máy Windows, sao lưu ngoài Git và kiểm chứng độc lập trên CPU. [Minh chứng](results/kaggle_20261129_041839/recomputed/checkpoint_verification.json).
+## Kết quả trước khi sửa Fine-tune
 
-## 2. Huấn luyện lại trên Kaggle (chỉ khi cần)
+Cả hai cấu hình chạy 10 epoch trên Tesla T4. Nhóm chọn Fine-tune ở epoch 1 và Frozen ở epoch 6. Fine-tune dự đoán cả 177 bản vá là Overfitting. [Bảng kết quả](results/kaggle_20261129_041839/recomputed/comparison.csv) · [Kiểm chứng checkpoint](results/kaggle_20261129_041839/recomputed/checkpoint_verification.json)
 
-Không cần huấn luyện lại để sử dụng checkpoint đã lưu. Nếu muốn tái lập, bật GPU, Internet và dùng môi trường Python có sẵn trên Kaggle (không cài NumPy 1.26.4 cho Python 3.13). Sau khi xác minh CUDA và repository đã clone, chạy:
+- [Kiểm tra dữ liệu](results/data_audit.json) ghi nhận 6 cặp trùng nguyên bản và 13 cặp trùng sau chuẩn hóa. Có 17 mẫu bị cắt ở giới hạn 512 token.
+- [Kết quả thử một epoch](results/pilot_gpu_verified/comparison.csv) và [demo CPU](results/demo_cpu_pilot.json) thuộc giai đoạn chạy thử.
+- [Quy trình kiểm tra trên Windows](HANDOFF_20261129.md) · [Đối chiếu demo GPU và CPU](DEMO_VERIFICATION_20261129.md)
+
+<details>
+<summary>Chạy lại cấu hình cũ trên Kaggle và xuất biểu đồ</summary>
+
+Bật GPU và Internet, trỏ `repo` đến bản clone. Hai tham số `legacy_last` và `overfitting-f1` giữ cấu hình ngày 29/11 khi dùng mã hiện tại.
 
 ```python
 import sys, subprocess
@@ -22,12 +23,10 @@ from datetime import datetime
 from pathlib import Path
 repo = Path("/kaggle/working/NT521-w34")
 run_dir = "/kaggle/working/appt-results-" + datetime.now().strftime("%Y%m%d-%H%M%S")
-subprocess.run([sys.executable,"-u","-m","experiments.week_3_4.run_kaggle","--output",run_dir,"--epochs","10","--batch-size","4","--max-length","512"],cwd=repo,check=True)
+subprocess.run([sys.executable,"-u","-m","experiments.week_3_4.run_kaggle","--output",run_dir,"--epochs","10","--batch-size","4","--max-length","512","--sequence-pooling","legacy_last","--checkpoint-metric","overfitting-f1"],cwd=repo,check=True)
 ```
 
-Không ghi đè thư mục lượt chạy cũ. Nếu thiếu VRAM (OOM), ghi nhận lỗi, giảm batch size cho cả hai phiên bản và chạy trong thư mục mới. Chương trình chọn checkpoint dựa vào F1 trên tập xác thực, sau đó BCE thấp hơn và epoch sớm hơn; không chọn theo tập kiểm thử. Mỗi lượt sử dụng một GPU. Đây là một bộ chia theo nhóm, không phải giao thức 5-fold của bài báo.
-
-## 3. Xuất biểu đồ và demo sau khi huấn luyện
+Dùng cùng phiên Kaggle để xuất biểu đồ và kiểm tra hai mẫu bằng checkpoint vừa tạo.
 
 ```python
 from pathlib import Path
@@ -37,22 +36,11 @@ for mode in ("fine-tune","frozen"):
     subprocess.run([sys.executable,"-m","experiments.week_3_4.demo","--device","cuda","--checkpoint",str(r/mode/"best.pt"),"--ids","small-00009","small-00010","--output",str(r/mode/"demo.json")],cwd=repo,check=True)
 ```
 
-Nếu bản clone Kaggle chưa có `charts.py` hoặc `demo.py`, cập nhật nhánh đang sạch bằng `git pull --ff-only` trước khi chạy. Tải kết quả và trọng số xuống trước khi kết thúc phiên Kaggle. Không đưa file trọng số dung lượng lớn lên GitHub; chỉ commit các chỉ số, log, dự đoán, cấu hình và minh chứng.
+Tải kết quả và trọng số xuống trước khi kết thúc phiên. Lưu `best.pt` ngoài Git.
 
-## 4. Chạy demo checkpoint chính thức trên Windows
+</details>
 
-Trên máy đã được nghiệm thu, dùng môi trường Python có sẵn và checkpoint sao lưu:
-
-```powershell
-Set-Location F:/NT521-w3-w4
-& F:/APPT/.venv/Scripts/python.exe -m experiments.week_3_4.demo --checkpoint F:/APPT-checkpoint-backups/kaggle_20261129_041839/frozen/best.pt --ids small-00009 small-00010 small-00536 small-00538
-```
-
-Thay `frozen` bằng `fine-tune` để chạy phiên bản còn lại. Các thành viên khác cần thay đường dẫn repository, môi trường Python và bản sao checkpoint tương ứng trên máy mình. Bỏ `--ids` để nhập ID tương tác. Chỉ tải checkpoint đáng tin cậy.
-
-Nhãn 0 = Overfitting; nhãn 1 = Correct. Điểm dự đoán là P(Correct), không phải chứng minh hình thức tính đúng đắn của bản vá. Demo kiểm chứng sự nhất quán của dự đoán, không đồng nghĩa mô hình đạt độ chính xác 100%.
-
-## 5. Các file mã nguồn quan trọng
+## Mã nguồn
 
 | File | Chức năng |
 |---|---|
@@ -63,7 +51,3 @@ Nhãn 0 = Overfitting; nhãn 1 = Correct. Điểm dự đoán là P(Correct), kh
 | [demo.py](demo.py) | Suy luận bằng checkpoint đã huấn luyện |
 | [verify_full_run.py](verify_full_run.py) | Kiểm chứng kết quả, xuất lịch sử epoch và mẫu sai đại diện |
 | [verify_checkpoint_backup.py](verify_checkpoint_backup.py) | Kiểm tra ZIP, sao lưu và đối chiếu dự đoán CPU/GPU |
-
-Xem [hồ sơ nghiệm thu cuối](HANDOFF_20261129.md) để biết vị trí sao lưu và giới hạn nghiên cứu.
-
-> Biểu đồ tiếng Việt là bản trình bày từ SVG gốc, chỉ dịch nhãn hiển thị (Sai = Overfitting, Đúng = Correct); dữ liệu, hình học và kết quả gốc không đổi.

@@ -1,61 +1,31 @@
-# NT521 — Nghiên cứu và thực nghiệm APPT
+# NT521 · Dự đoán tính đúng đắn của bản vá Java với APPT
 
-Đồ án dự đoán bản vá phần mềm Correct hay Overfitting từ mã trước và sau sửa, dựa trên bài báo *APPT: Boosting Automated Patch Correctness Prediction via Fine-Tuning Pre-Trained Models*.
+APPT so sánh mã trước và sau khi sửa để phát hiện bản vá **Overfitting** — bản vá vượt qua kiểm thử nhưng vẫn chưa sửa đúng lỗi.
 
-## Kết quả mới nhất: train, validation và test đã hoàn thành
+**[Cài đặt Streamlit](demo_streamlit/README.md)** · [Báo cáo thực nghiệm](experiments/finetune_fix/RESULTS_20261217.md) · [Tái lập trên Kaggle](experiments/finetune_fix/README.md) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md)
 
-Lượt [Kaggle Version 2](https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151), ngày 17/12/2026, chạy trên APPT Small gồm 1.183 mẫu, chia train/validation/test 829/177/177. Hai cấu hình APPT chạy đủ 10 epoch, batch 4, tối đa 512 token, seed 42; chọn checkpoint theo macro-F1 validation. Bản sửa xử lý padding/BiLSTM bằng `packed_last`; đây là phiên bản điều chỉnh của nhóm.
+## Kết quả trên APPT Small · 17/12/2026
 
-| Mô hình | Accuracy test | Precision | Recall | F1 Overfitting | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| TF-IDF + Logistic Regression | 59,32% | 65,06% | 55,67% | 60,00% | 0,6121 |
-| APPT Fine-tune sau sửa | 61,02% | 65,91% | 59,79% | 62,70% | 0,6151 |
-| APPT Frozen sau sửa | 54,80% | 59,34% | 55,67% | 57,45% | 0,6372 |
+Nhóm chia 1.183 mẫu theo mã nguồn (seed 42) thành 829 mẫu train, 177 validation và 177 test. Tiêu chí chọn checkpoint là macro-F1 trên validation.
 
-Lớp dương là Overfitting (nhãn 0); score là P(Correct). Fine-tune chọn epoch 3, Frozen chọn epoch 10 bằng validation. Cả hai dự đoán được hai lớp trên test. Fine-tune hơn baseline 3/177 mẫu đúng, tương ứng 1,69 điểm phần trăm Accuracy. Frozen có ROC-AUC cao nhất nhưng Accuracy/F1 tại ngưỡng 0,5 thấp hơn.
+| Mô hình | Đúng / 177 | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Fine-tune · epoch 3 | **108** | **61,02%** | **65,91%** | **59,79%** | **62,70%** | 0,6151 |
+| Frozen · epoch 10 | 97 | 54,80% | 59,34% | 55,67% | 57,45% | **0,6372** |
+| TF-IDF + Logistic Regression | 105 | 59,32% | 65,06% | 55,67% | 60,00% | 0,6121 |
 
-Đây là kết quả trên một bộ chia đã được dùng trong lượt trước, chưa phải tái lập hiệu năng 5-fold của paper. Nhóm chưa chạy Large hay cross-project. Không dùng kết quả test để chọn lại hyperparameter.
+Precision, Recall và F1 tính cho **Overfitting (0)**. Với ngưỡng `P(Correct) < 0,5`, Fine-tune phát hiện 58/97 bản vá sai và báo nhầm 30/80 bản vá đúng. Fine-tune dự đoán đúng nhiều hơn TF-IDF 3 mẫu trên một bộ chia. Nhóm chưa chạy 5-fold hoặc Large.
 
-## Tài liệu và minh chứng
+[Bảng gốc](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/comparison.csv) · [Ma trận nhầm lẫn và ROC](experiments/finetune_fix/results/kaggle_20261217_074726_791595/charts) · [115 mẫu có ít nhất một dự đoán sai](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/error_cases.csv)
 
-| Nội dung | Đường dẫn |
-|---|---|
-| Báo cáo test sau sửa và giới hạn | [RESULTS_20261217.md](experiments/finetune_fix/RESULTS_20261217.md) |
-| Hướng dẫn dùng lại checkpoint và chạy thí nghiệm | [README bản sửa](experiments/finetune_fix/README.md) |
-| Notebook Kaggle có mã nguồn đã cố định | [NT521_FineTune_Fix_Kaggle.ipynb](experiments/finetune_fix/notebooks/NT521_FineTune_Fix_Kaggle.ipynb) |
-| Kết quả gốc Version 2 | [kaggle_20261217_074726_791595](experiments/finetune_fix/results/kaggle_20261217_074726_791595) |
-| Bảng so sánh test | [comparison.csv](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/comparison.csv) |
-| Tính lại chỉ số và đối chiếu ID/nhãn | [verification.json](experiments/finetune_fix/results/kaggle_20261217_074726_791595/verification.json) |
-| Nạp lại checkpoint và đối chiếu CPU/GPU | [checkpoint_verification_cpu.json](experiments/finetune_fix/results/kaggle_20261217_074726_791595/checkpoint_verification_cpu.json) |
-| 115 mẫu sai ít nhất một mô hình | [error_cases.csv](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/error_cases.csv) |
-| ROC và confusion matrix | [Biểu đồ](experiments/finetune_fix/results/kaggle_20261217_074726_791595/charts) |
-| Vị trí và checksum checkpoint lưu ngoài Git | [checkpoint_backup.json](experiments/finetune_fix/results/kaggle_20261217_074726_791595/checkpoint_backup.json) |
-| Dữ liệu, nhãn và bộ chia cố định | [DATA.md](experiments/week_1_2/DATA.md) |
+## Chạy demo
 
-## Kiểm tra kết quả mà không huấn luyện lại
+Trên Windows đã cài môi trường, mở [Run_APPT.cmd](Run_APPT.cmd) để chạy [demo Streamlit](demo_streamlit/README.md).
 
-Dùng môi trường có PyTorch và Transformers 4.55.4; từ thư mục gốc repo:
+- **Kết quả nghiên cứu** hiển thị điểm đã lưu, ma trận nhầm lẫn và ROC.
+- **Duyệt bản vá** chạy trên CPU với checkpoint ngoài Git. Chọn mẫu A rồi bấm **Phân tích**.
 
-```bash
-python -m unittest -v experiments.finetune_fix.test_regressions experiments.week_1_2.test_metrics
-python -m experiments.finetune_fix.verify_results --run-dir experiments/finetune_fix/results/kaggle_20261217_074726_791595 --output experiments/finetune_fix/local_runs/verification.json
-```
+## Tài liệu
 
-Không cần checkpoint để tính lại chỉ số từ dự đoán. Muốn demo suy luận cần checkpoint đúng SHA-256 và code bản sửa; xem hướng dẫn. Trọng số và ZIP lớn được giữ ngoài Git.
-
-## Lịch sử thực nghiệm
-
-Kết quả một epoch của tuần 1–2 và lượt 10 epoch ngày 29/11 được giữ nguyên để đối chiếu. Fine-tune ở lượt cũ chỉ dự đoán Overfitting; bảng kết quả đó không thay thế kết quả test sau sửa phía trên.
-
-- [Kết quả ngày 29/11](experiments/week_3_4/RESULTS_20261129.md).
-- [Phân tích 12 mẫu sai của lượt cũ](experiments/week_3_4/APPT_ket_qua_va_gioi_han.md).
-- [Bàn giao tuần 1–4](experiments/week_3_4/HANDOFF_20261129.md).
-- [Môi trường và pilot tuần 1–2](experiments/week_1_2/MODEL.md).
-
-## Tài nguyên
-
-- [Bài báo APPT](https://arxiv.org/abs/2301.12453).
-- [Code tác giả tại commit 7a254a2](https://github.com/iSEngLab/APPT/tree/7a254a223d1b999117ee6c204aca8089f6f88a75).
-- [Bảng tiến độ nhóm](https://docs.google.com/spreadsheets/d/10j8YRkCXDZDccRd_3zr-J2GQS7307SxriJtSUp04Pww/edit).
-
-Tên hàm, file, nhãn và khóa JSON giữ nguyên để tương thích với dữ liệu và minh chứng. Tài liệu giải thích sử dụng tiếng Việt.
+- [Bài báo APPT](https://doi.org/10.1109/TSE.2024.3354969) · [Mã gốc](https://github.com/iSEngLab/APPT/tree/7a254a223d1b999117ee6c204aca8089f6f88a75) · [Mô hình của nhóm](code/Model.py) · [Notebook](experiments/finetune_fix/notebooks/NT521_FineTune_Fix_Kaggle.ipynb)
+- [Tiến độ nhóm](https://docs.google.com/spreadsheets/d/10j8YRkCXDZDccRd_3zr-J2GQS7307SxriJtSUp04Pww/edit) · [Chạy thử tuần 1–2](experiments/week_1_2/README.md) · [Kết quả trước khi sửa ngày 29/11](experiments/week_3_4/README.md)

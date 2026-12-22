@@ -1,5 +1,7 @@
 # Giao thức so sánh APPT · Tuần 1–2 (chạy thử)
 
+> Tài liệu tuần 1–2. Xem [kết quả ngày 17/12](../finetune_fix/RESULTS_20261217.md) và [demo hiện tại](../../demo_streamlit/README.md).
+
 Trên cùng một fold APPT Small, fine-tune BERT có cải thiện F1 của lớp `overfitting` so với đóng băng BERT và TF-IDF + Logistic Regression không? Báo cáo thêm precision, recall, ma trận nhầm lẫn và thời gian huấn luyện APPT. Câu hỏi dựa trên thí nghiệm ablation fine-tuning của nhóm tác giả. [Bài báo APPT](https://wssun.github.io/papers/2024-TSE-APPT.pdf)
 
 ## Ba cấu hình
@@ -17,14 +19,13 @@ Trên cùng một fold APPT Small, fine-tune BERT có cải thiện F1 của l�
 3. Lớp dương khi tính metric là `0 = overfitting`. File dự đoán giữ `score = P(correct)` và lớp `1 = correct`. Điểm từ `0.5` trở lên cho nhãn `1`, điểm thấp hơn cho nhãn `0`. Precision dùng `TP/(TP+FP)`, recall dùng `TP/(TP+FN)`, F1 dùng `2TP/(2TP+FP+FN)`. Mẫu số bằng 0 cho kết quả 0. Thứ tự hàng và cột của ma trận đều là `[overfitting, correct]`, với hàng là nhãn thật và cột là nhãn dự đoán.
 4. Tính lại metric từ file dự đoán độc lập của mỗi cấu hình. Kiểm tra ID test trùng khớp manifest, mỗi ID xuất hiện đúng một lần, nhãn thật khớp pickle và nhãn dự đoán đúng với ngưỡng. File thiếu được báo `Chưa có kết quả`.
 
-## Lệnh kiểm tra và chạy lại
+## Kiểm tra dự đoán đã lưu
 
 Chạy từ thư mục gốc của repo với môi trường Python đã cài trong [hướng dẫn bàn giao](README.md#chạy-lại-trên-windows).
 
 ```powershell
 .venv/Scripts/python.exe -m unittest -v experiments.week_1_2.test_metrics
-.venv/Scripts/python.exe -m experiments.week_1_2.baseline --output-dir experiments/week_1_2/results
-.venv/Scripts/python.exe -m experiments.week_1_2.compare_results --output experiments/week_1_2/results/comparison_metrics.json
+.venv/Scripts/python.exe -m experiments.week_1_2.compare_results
 ```
 
 Ca kiểm thử có ma trận `[[2, 3], [1, 1]]` cho lớp `overfitting` precision `2/3`, recall `2/5` và F1 `0,50`. Bài kiểm tra còn kiểm tra thứ hạng ROC-AUC, điểm trùng, ngưỡng đúng `0.5`, một lớp duy nhất và đầu vào sai. [Kiểm thử metric](test_metrics.py)
@@ -46,8 +47,6 @@ Trên fold này, bản đóng băng xếp toàn bộ 177 mẫu vào lớp `overf
 | APPT đóng băng BERT | 54,80% | 100,00% | 70,80% | 54,80% | 0,5470 | `[[97, 0], [80, 0]]` |
 | APPT fine-tune BERT | 57,85% | 72,16% | 64,22% | 55,93% | 0,5687 | `[[70, 27], [51, 29]]` |
 
-Đã tính lại các metric từ [dự đoán frozen](../../frozen/test_predictions.json) và [dự đoán fine-tune](../../fine-tune/test_predictions.json), kiểm tra đủ 177 ID, nhãn gốc và ngưỡng 0,5. Hai tệp `used_ids.json` trong [frozen](../../frozen/used_ids.json) và [fine-tune](../../fine-tune/used_ids.json) khớp chính xác train/validation/test của manifest. Cả hai lượt GPU chọn epoch 1; validation F1 overfitting lần lượt là 0,7080 và 0,7124. Các số liệu khớp `summary.json` tương ứng.
+Đã tính lại các metric từ [dự đoán frozen](results/gpu_20261117/frozen/test_predictions.json) và [dự đoán fine-tune](results/gpu_20261117/fine-tune/test_predictions.json), kiểm tra đủ 177 ID, nhãn gốc và ngưỡng 0,5. Hai tệp `used_ids.json` trong [frozen](results/gpu_20261117/frozen/used_ids.json) và [fine-tune](results/gpu_20261117/fine-tune/used_ids.json) khớp chính xác train/validation/test của manifest. Cả hai lượt GPU chọn epoch 1; validation F1 overfitting lần lượt là 0,7080 và 0,7124. Các số liệu khớp `summary.json` tương ứng.
 
 Lượt GPU ngày 17/11/2026 là lượt riêng với môi trường khác CPU, giữ nguyên seed, split và siêu tham số chung. Không thay thế kết quả CPU 65,42% bằng kết quả GPU 64,22% trong cùng một lượt. Pilot một epoch trên một split chưa đủ để kết luận fine-tune cải thiện APPT; frozen vẫn dự đoán toàn bộ test là overfitting. [Thiết bị, thời gian và VRAM](MODEL.md#lượt-chạy-thử-gpu-tesla-t4)
-
-> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.

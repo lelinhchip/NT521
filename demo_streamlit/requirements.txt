@@ -1,0 +1,6 @@
+-r ../experiments/week_1_2/requirements.txt
+torch==2.8.0
+tokenizers==0.21.4
+streamlit==1.50.0
+pandas==2.2.3
+altair==5.5.0

@@ -1,5 +1,7 @@
 # Kiểm chứng demo GPU — 29/11/2026
 
+> Lưu trữ trước khi sửa Fine-tune. Dùng [bảng ngày 17/12](../finetune_fix/RESULTS_20261217.md) và [demo Streamlit](../../demo_streamlit/README.md) cho báo cáo hiện tại.
+
 Lượt chạy: `appt-results-20261129-041839`; commit huấn luyện: `a5bfab83e4e103cc4500de7fce969ef453c680ce`.
 
 Ảnh minh chứng do người dùng cung cấp cho thấy cell kiểm chứng Kaggle báo cả hai dòng `fine-tune DEMO VERIFIED` và `frozen DEMO VERIFIED`. Cell tải checkpoint `best.pt` của từng chế độ, dự đoán hai ID thuộc tập kiểm thử và đối chiếu nhãn dự đoán cũng như sai lệch tuyệt đối của xác suất (nhỏ hơn 1e-4) với `test_predictions.json`. Ảnh hiển thị thiết bị CUDA và checkpoint lần lượt ở epoch 1, 6.

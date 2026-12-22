@@ -1,5 +1,7 @@
 # Tuần 1–2 · Dữ liệu và cách chia tập APPT
 
+> Tài liệu tuần 1–2. Xem [kết quả ngày 17/12](../finetune_fix/RESULTS_20261217.md) và [demo hiện tại](../../demo_streamlit/README.md).
+
 ## Kiểm kê dữ liệu
 
 Trong Small, 0 mẫu thiếu đoạn trước vá, 0 mẫu thiếu đoạn sau vá và 0 mẫu thiếu nhãn hợp lệ. Có 6 dòng lặp lại một cặp trước/sau giống hệt trên tổng số 1.183 dòng.
@@ -113,5 +115,3 @@ python experiments/week_1_2/data.py --export-csv experiments/week_1_2/fold0.csv
 ```
 
 Tệp CSV xuất từ manifest đã kiểm tra có các cột `sample_id`, `split`, `label` và dùng tên đầy đủ `validation` cho tập `val`. [Danh sách fold0 dạng CSV](fold0.csv)
-
-> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.

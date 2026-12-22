@@ -1,0 +1,50 @@
+# Demo APPT trên CPU
+
+[Trang chính](../README.md) · [Kết quả ngày 17/12](../experiments/finetune_fix/RESULTS_20261217.md)
+
+Mở [Run_APPT.cmd](../Run_APPT.cmd) ở thư mục gốc. Trình duyệt sẽ mở [http://127.0.0.1:8521](http://127.0.0.1:8521). Giữ cửa sổ lệnh mở khi trình bày và nhấn Ctrl+C để dừng.
+
+## Cài trên Windows
+
+Nếu máy đã có môi trường demo, chuyển đến [kịch bản](#kịch-bản-demo). Trên máy mới, mở PowerShell tại thư mục gốc của repo.
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r demo_streamlit/requirements.txt
+```
+
+- **Xem kết quả** bằng cách chạy `.\Run_APPT.cmd` và chọn **Kết quả nghiên cứu**. Tab này tính lại chỉ số từ 177 dự đoán đã lưu của mỗi mô hình.
+- **Dự đoán trực tiếp** cần `fine-tune/best.pt` và `frozen/best.pt` để so sánh. Lấy thư mục `full` từ đầu ra [Kaggle phiên bản 2](https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151) nếu có quyền hoặc dùng bản sao của nhóm. Ứng dụng kiểm tra [SHA-256](../experiments/finetune_fix/results/kaggle_20261217_074726_791595/checkpoint_backup.json) trước khi nạp từng tệp.
+
+```powershell
+# Thay đường dẫn bên dưới bằng thư mục chứa fine-tune và frozen.
+$env:APPT_CHECKPOINT_DIR = 'D:\APPT\full'
+.\Run_APPT.cmd
+```
+
+Trình khởi động ưu tiên `APPT_DEMO_PYTHON`, sau đó tìm `.venv` trong repo và cuối cùng dùng môi trường có sẵn trên máy demo. Khi đổi đường dẫn, dừng máy chủ cũ và chạy lại trong cùng cửa sổ PowerShell.
+
+## Kịch bản demo
+
+| Mẫu | Thao tác | Điểm cần giải thích |
+|---|---|---|
+| A · small-00453 | Chọn **So sánh hai mô hình**, bấm **Phân tích**, rồi mở nhãn thật. | Fine-tune cho 0,5432, Frozen cho 0,0012. Nhãn thật là Correct. |
+| B · small-00809 | Chọn **Fine-tune**, bấm **Phân tích**, bật **Thử điều kiện biên** rồi tắt `line`. | Điểm 0,4382. B vẫn vào nhánh vì `p == n` đúng. Đây là phép thử do người trình bày thiết kế. |
+| B · Bên trong mô hình | Xem token, mask, BERT, BiLSTM và sigmoid. | BiLSTM nhận 122 vị trí × 1.536 đặc trưng. Lớp tuyến tính nhận 512 đặc trưng. |
+| C · small-01009 | Bấm **Phân tích** và mở nhãn thật. | Fine-tune cho 0,8722 nhưng nhãn là Overfitting. Điểm cao vẫn có thể sai. |
+
+Có thể chọn bất kỳ ID test nào hoặc nhập hai đoạn Java. Ứng dụng xử lý mã như văn bản. Nếu một vế dài hơn 512 token, mô hình giữ 256 token đầu và 256 token cuối.
+
+## Kiểm tra
+
+Dùng Python của môi trường demo từ thư mục gốc. Bài kiểm tra CPU so sánh 5 mẫu cho mỗi mô hình với Kaggle, sai số cho phép là 0,0001. Bài kiểm tra giao diện cần máy chủ đang chạy và Microsoft Edge.
+
+```powershell
+.\.venv\Scripts\python.exe demo_streamlit/verify_demo.py
+.\.venv\Scripts\python.exe -m pip install playwright==1.55.0
+.\.venv\Scripts\python.exe demo_streamlit/verify_ui.py
+```
+
+Ảnh kiểm tra được lưu trong `experiments/finetune_fix/local_runs/tv1_ui` và được loại khỏi Git.

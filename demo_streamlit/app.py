@@ -1,0 +1,184 @@
+"""NT521 · APPT. Run via Run_APPT.cmd from the repository."""
+from pathlib import Path
+from html import escape
+import streamlit as st
+
+st.set_page_config(page_title="APPT · Duyệt bản vá",page_icon=":material/difference:",layout="wide",initial_sidebar_state="collapsed")
+from engine import CASES, MODELS, Reviewer, benchmark, test_data, validate_pair
+from analysis_ui import compact_table, dec, inspect_model, label, pct, research
+
+st.html(Path(__file__).with_name("style.css"))
+st.html("""<div class="brand"><div><h1><span class="appt">APPT</span>Trợ lý duyệt bản vá</h1>
+<div class="sub">So sánh mã Java trước và sau khi sửa để chọn thay đổi cần kiểm tra kỹ.</div>
+</div><div class="cpu">NT521 &nbsp; / &nbsp; CPU CỤC BỘ</div></div>""")
+
+@st.cache_resource(show_spinner=False)
+def get_engine():
+    return Reviewer()
+
+@st.cache_resource(show_spinner=False)
+def get_data():
+    return test_data()
+
+@st.cache_resource(show_spinner=False)
+def get_report():
+    return benchmark(get_data())
+
+S=st.session_state
+A,B,C,D,E=CASES
+CUSTOM="custom"
+plans={"compare":"So sánh hai mô hình",**MODELS}
+brief={
+    A:("line && 0 <= p && p < n","line && 0 <= p && p <= n"),
+    B:("line && 0 <= p && p < n","(line && 0 <= p && p < n) || (p == n)"),
+    C:("catch (ClassNotFoundException ex) {\n    throw new SerializationException(...);\n}",
+       "catch (ClassNotFoundException ex) {\n    return object;\n}"),
+    D:("if (orientation == HORIZONTAL) { … }\nelse if (orientation == VERTICAL) { … }",
+       "if (3 == 0) {\n    /* cả hai nhánh vẽ */\n}"),
+    E:("case REGULA_FALSI:\n    if (x == x1) { … }\n    break;","case REGULA_FALSI:\n    break;")
+}
+comments={
+    A:"A giữ điều kiện line và cho phép p bằng độ dài dòng. Hãy so sánh với B trên cùng đoạn gốc.",
+    B:"B cho phép vế p == n tự làm điều kiện đúng, kể cả khi line sai. Thử đổi line trong phép thử bên dưới.",
+    C:"Bản vá trả lại đối tượng ban đầu khi gặp lỗi. Hãy kiểm tra xem bên gọi có yêu cầu một bản sao độc lập không.",
+    D:"Điều kiện 3 == 0 luôn sai nên cả hai nhánh vẽ đều không được chạy.",
+    E:"Bản vá bỏ nhánh xử lý khi x == x1. Cần đối chiếu đặc tả của thuật toán tìm nghiệm trước khi kết luận."
+}
+def case_name(k):
+    if k==CUSTOM: return "Nhập mã Java của bạn"
+    return f"{CASES[k]}  ·  {k}" if k in CASES else k
+
+def clear():
+    S.pop("output",None)
+    S.pop("reveal",None)
+
+def go_to(k):
+    clear()
+    S["case"]=k
+
+def edit_pair(a,b):
+    go_to(CUSTOM)
+    S["before"]=a
+    S["after"]=b
+
+def result_card(r):
+    good=r["prediction"]
+    score=r["score"]
+    action="Tiếp tục duyệt mã và chạy kiểm thử hồi quy." if good else "Ưu tiên kiểm tra điều kiện biên và hành vi bị bỏ qua."
+    st.html(f"""<div class="result">
+    <div class="flex"><h4>{MODELS[r['mode']]} <span class="epoch"> · Epoch {r['epoch']}</span></h4>
+    <span class="flag {'' if good else 'risk'}">{label(good)}</span></div>
+    <div class="flex numbers"><span>P(Correct) &nbsp; <b class="value">{dec(score)}</b></span>
+    <span>1 − P(Correct) &nbsp; {dec(1-score)}</span></div>
+    <div class="meter"><div class="{'' if good else 'low'}" style="width:{100*score:.5f}%"></div></div>
+    <div class="explain">{action}</div></div>""")
+
+def illustrate():
+    if st.toggle("Thử điều kiện biên của A và B",key="compare_boundary"):
+        st.write("Giả sử chỉ xử lý khi đang xem một dòng (line đúng) và 0 ≤ p ≤ n. Giữ p = n = 5 rồi thay đổi line.")
+        line=st.toggle("Đang xử lý một dòng (line)",value=True,key="is_line")
+        p=n=5
+        before=line and 0<=p and p<n
+        v=[line, before, line and 0<=p and p<=n, before or p==n]
+        compact_table(["Mong đợi","Gốc","A","B"],[["Vào nhánh" if b else "Bỏ qua" for b in v]])
+        if not line:
+            st.warning("B vẫn vào nhánh vì p == n đúng dù line sai. A bỏ qua nhánh như mong đợi.")
+        st.caption("Phép thử logic do người trình bày thiết kế. Mô hình chỉ dự đoán nhãn và điểm.")
+
+review,inside,report=st.tabs(["Duyệt bản vá","Bên trong mô hình","Kết quả nghiên cứu"])
+try:
+    data=get_data()
+except Exception as exc:
+    st.error(f"Không thể mở APPT Small. {exc}")
+    st.stop()
+
+with review:
+    s1,s2,s3=st.columns([2.2,1.45,1],vertical_alignment="bottom")
+    case=s1.selectbox("Chọn bản vá hoặc nhập mã",[A,B,C,D,E,CUSTOM]+[k for k in data if k not in CASES],
+                      format_func=case_name,key="case",on_change=clear)
+    plan=s2.selectbox("Chế độ dự đoán",list(plans),format_func=plans.get,key="plan",on_change=clear)
+    run=s3.button("Phân tích",type="primary",icon=":material/play_arrow:",width="stretch")
+    custom=case==CUSTOM
+    if custom:
+        c1,c2=st.columns(2)
+        before=c1.text_area("Trước vá",height=180,key="before",on_change=clear,
+                            placeholder="Nhập đoạn Java ban đầu…")
+        after=c2.text_area("Sau vá",height=180,key="after",on_change=clear,
+                           placeholder="Nhập phiên bản đã sửa…")
+        st.caption("Mã chỉ được xử lý như văn bản trên máy này. Dùng hai đoạn có cùng ngữ cảnh. Không có nhãn tham chiếu cho mã tự nhập.")
+    else:
+        before,after=data[case].buggy,data[case].fixed
+        if case in brief:
+            old,new=brief[case]
+            st.html(f'<div class="codepair"><div><span>Trước vá</span><pre>{escape(old)}</pre></div><div><span class="now">Sau vá</span><pre>{escape(new)}</pre></div></div>')
+            hint=" Biến line cho biết có đang xử lý dòng, p là vị trí và n là độ dài." if case in (A,B) else ""
+            st.caption("Đã rút gọn phần hiển thị."+hint+" Mô hình nhận nguyên văn hai đoạn trong APPT Small.")
+        with st.expander("Đoạn mã thực sự đưa vào mô hình",expanded=case not in brief):
+            l,r=st.columns(2)
+            for col,name,src in ((l,"Trước vá",before),(r,"Sau vá",after)):
+                col.markdown("**"+name+"**")
+                col.code(src,language="java",wrap_lines=True,height=190)
+            st.button("Sửa bản sao",on_click=edit_pair,args=(before,after),icon=":material/edit:")
+    identity=(case,plan,before,after)
+    if run:
+        clear()
+        try:
+            validate_pair(before,after)
+            modes=list(MODELS) if plan=="compare" else [plan]
+            results={}
+            for mode in modes:
+                with st.spinner(f"Đang chạy {MODELS[mode]} trên CPU… Lần đầu cần nạp checkpoint."):
+                    results[mode]=get_engine().predict(mode,before,after)
+            S["output"]=(identity,results)
+        except Exception as error:
+            st.error(f"Chưa thể phân tích. {error}")
+    current,results=S.get("output",(None,{}))
+    if current!=identity:
+        results={}
+    if results:
+        for col,item in zip(st.columns(len(results)),results.values()):
+            with col:
+                result_card(item)
+        st.caption("Suy luận trực tiếp trên CPU · Vạch giữa là ngưỡng 0,5. Điểm dưới ngưỡng sẽ được gắn cờ Overfitting. Điểm cao không bảo đảm bản vá đúng.")
+        if any(z["raw"]>512 for r in results.values() for z in r["tokens"]):
+            st.warning("Đầu vào dài hơn 512 token. Mô hình giữ 256 token đầu và 256 token cuối của mỗi đoạn quá dài.")
+        if not custom and st.toggle("Mở nhãn thật và đối chiếu với Kaggle",key="reveal"):
+            y=data[case].label
+            st.write(f"**Nhãn APPT Small · {label(y)}**  ·  {case}")
+            try:
+                stats=get_report()
+                rows=[]
+                for mode,r in results.items():
+                    saved=stats[mode]["scores"][case]
+                    err=abs(saved-r["score"])
+                    rows.append([MODELS[mode],dec(r["score"],6),dec(saved,6),
+                                "Khớp" if err<=1e-4 and r["prediction"]==int(saved>=.5) else "Kiểm tra lại",
+                                "Đúng" if r["prediction"]==y else ("Bỏ sót" if y==0 else "Báo nhầm")])
+                compact_table(["Mô hình","CPU","Kaggle","Sai số ≤ 0,0001","So với nhãn thật"],rows)
+            except Exception as exc:
+                st.warning(f"Không thể đối chiếu kết quả lưu. {exc}")
+            if case in comments:
+                st.write("**Gợi ý của người duyệt.** "+comments[case])
+    else:
+        st.caption("Bấm Phân tích để chạy checkpoint trên CPU. Nhãn thật được ẩn để bạn tự đánh giá trước.")
+    if case in (A,B):
+        illustrate()
+    if case in CASES:
+        items=list(CASES)
+        left,mid,right=st.columns([1,1,1])
+        if case!=A: left.button("Mẫu trước",on_click=go_to,args=(items[items.index(case)-1],),icon=":material/arrow_back:")
+        mid.button("Nhập mã mới",on_click=edit_pair,args=("",""),icon=":material/code:",width="stretch")
+        if case!=E:
+            nxt=items[items.index(case)+1]
+            right.button("Tiếp theo · "+CASES[nxt][0],on_click=go_to,args=(nxt,),width="stretch")
+    elif custom:
+        st.button("Quay về mẫu A",on_click=go_to,args=(A,))
+    else:
+        st.button("Nhập mã mới",on_click=edit_pair,args=("",""))
+with inside:
+    inspect_model(results)
+with report:
+    try:
+        research(get_report(),data)
+    except Exception as exc:
+        st.error(f"Không đọc được kết quả nghiên cứu. {exc}")

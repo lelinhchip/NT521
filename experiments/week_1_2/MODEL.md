@@ -1,5 +1,7 @@
 # APPT · Chạy thử mô hình tuần 1 và 2
 
+> Tài liệu tuần 1–2. Xem [kết quả ngày 17/12](../finetune_fix/RESULTS_20261217.md) và [demo hiện tại](../../demo_streamlit/README.md).
+
 Lượt CPU dùng Windows, Intel Core Ultra 7 255H và đồ họa Intel tích hợp. Runtime dùng Python 3.10.11, PyTorch 2.8.0+cpu, Transformers 4.55.4 và 8 luồng PyTorch. Thiết bị thực tế là `cpu`. VRAM đỉnh không áp dụng và được ghi `null` trong log của lượt này.
 
 Dùng BERT-base uncased tại revision `86b5e0934494bd15c9632b12f734a8a67f723594` và đối chiếu SHA-256 của `model.safetensors` trước khi chạy. [Trọng số BERT gốc](https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/model.safetensors)
@@ -14,7 +16,7 @@ Hai cấu hình dùng fold `small-grouped-seed42-v1` với seed 42 và 829/177/1
 
 Trong log batch đầu, fine-tune có gradient encoder và classifier, còn bản đóng băng có gradient classifier và 0 tham số encoder được huấn luyện. Encoder đóng băng chạy ở chế độ đánh giá để tắt dropout. [Log fine-tune](results/fine_tune_training.log) · [Log đóng băng BERT](results/frozen_training.log)
 
-Log huấn luyện gốc tính F1 cho lớp `correct`. Báo cáo kiểm tra lại dùng F1 của lớp `overfitting` trên toàn bộ validation và test. Mỗi lượt có đúng một ứng viên nên epoch 1 vẫn được chọn. `pilot.py` hiện chọn checkpoint bằng validation F1 của lớp `overfitting` cao nhất, rồi validation BCE thấp nhất và epoch sớm nhất. Chương trình chấm test sau khi tải lại checkpoint đã chọn.
+Log huấn luyện gốc tính F1 cho lớp `correct`. Báo cáo kiểm tra lại dùng F1 của lớp `overfitting` trên toàn bộ validation và test. Mỗi lượt có đúng một ứng viên nên epoch 1 vẫn được chọn. Lượt thử dùng F1 Overfitting trên validation. Từ ngày 17/12, `pilot.py` mặc định chọn macro-F1 cao nhất trên validation, rồi BCE thấp nhất và epoch sớm nhất. Chương trình chấm test sau khi tải lại checkpoint đã chọn.
 
 | Cấu hình | Train (giây) | Validation (giây) | Test (giây) | Tổng (giây) | Validation F1 overfitting | Test accuracy | Test F1 overfitting | Test ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,15 +43,13 @@ foreach ($mode in @('fine-tune', 'frozen')) {
 
 ## Lượt chạy thử GPU Tesla T4
 
-Hai lượt ngày 17/11/2026 dùng Linux, Tesla T4, Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 và Transformers 4.55.4. Seed 42, split 829/177/177, BERT revision, batch 16, max length 64 và siêu tham số chung giữ như pilot CPU. Mỗi lượt chạy một epoch, chọn checkpoint theo validation F1 overfitting, rồi chấm test. [Frozen summary](../../frozen/summary.json) · [Fine-tune summary](../../fine-tune/summary.json)
+Hai lượt ngày 17/11/2026 dùng Linux, Tesla T4, Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 và Transformers 4.55.4. Seed 42, split 829/177/177, BERT revision, batch 16, max length 64 và siêu tham số chung giữ như pilot CPU. Mỗi lượt chạy một epoch, chọn checkpoint theo validation F1 overfitting, rồi chấm test. [Frozen summary](results/gpu_20261117/frozen/summary.json) · [Fine-tune summary](results/gpu_20261117/fine-tune/summary.json)
 
 | Cấu hình | Train (giây) | Validation (giây) | Test (giây) | Tổng (giây) | VRAM allocated đỉnh (MiB) | VRAM reserved đỉnh (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Đóng băng BERT | 6,757 | 1,286 | 1,279 | 21,077 | 706,12 | 792,00 |
 | Fine-tune BERT | 19,527 | 1,304 | 1,357 | 26,061 | 2743,81 | 3076,00 |
 
-Tổng thời gian bao gồm các bước tải mô hình, tokenize và lưu/tải checkpoint nên không bằng tổng ba cột train/validation/test. VRAM được lấy từ bộ đếm đỉnh PyTorch của lượt huấn luyện, trước khi tải lại checkpoint để chấm test. [Bảng CSV làm tròn hai chữ số](../../appt_gpu_comparison.csv)
+Tổng thời gian bao gồm các bước tải mô hình, tokenize và lưu/tải checkpoint nên không bằng tổng ba cột train/validation/test. VRAM được lấy từ bộ đếm đỉnh PyTorch của lượt huấn luyện, trước khi tải lại checkpoint để chấm test. [Bảng CSV làm tròn hai chữ số](results/gpu_20261117/appt_gpu_comparison.csv)
 
-Repo lưu `summary.json`, `used_ids.json` và `test_predictions.json` của mỗi lượt chạy thử GPU ở thư mục gốc `frozen/` và `fine-tune/`. Các tệp này cho phép kiểm tra split và tính lại metric. Checkpoint `best.pt` không được đóng gói trong repo; cần chạy lại các lệnh huấn luyện trong README để tạo checkpoint. Bằng chứng tải checkpoint và CLI đã lưu trong `results/inference_check.json` thuộc lượt CPU; checkpoint GPU chạy thử chưa được kiểm tra tải lại độc lập trong lần rà soát ngày 18/11/2026. Điều này không áp dụng cho checkpoint chính thức tuần 3–4, đã được tải lại và kiểm chứng độc lập ngày 29/11/2026.
-
-> **Lưu ý:** Tài liệu tuần 1–2 ghi lại dữ liệu và giao thức chạy thử lịch sử. Xem [kết quả thực nghiệm chính thức 10 epoch](../week_3_4/RESULTS_20261129.md) và [hồ sơ nghiệm thu](../week_3_4/HANDOFF_20261129.md) cho trạng thái hiện tại.
+[Thư mục GPU ngày 17/11](results/gpu_20261117) lưu `summary.json`, `used_ids.json` và `test_predictions.json` của mỗi cấu hình. Trọng số nằm ngoài Git. [Kiểm tra CLI](results/inference_check.json) thuộc lượt CPU. Nhóm chưa kiểm tra độc lập việc nạp lại checkpoint GPU của lượt thử này tại thời điểm 18/11. [Biên bản ngày 29/11](../week_3_4/HANDOFF_20261129.md) và [báo cáo ngày 17/12](../finetune_fix/RESULTS_20261217.md) ghi nhận các lượt kiểm tra sau đó.

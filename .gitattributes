@@ -6,3 +6,4 @@
 /experiments/finetune_fix/results/kaggle_20261217_074726_791595/** -text whitespace=cr-at-eol
 # This raw CSV includes Java snippets whose original trailing spaces are data.
 /experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/error_cases.csv -whitespace
+/Run_APPT.cmd text eol=crlf
