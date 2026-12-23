@@ -56,3 +56,17 @@ Thêm `--write` vào lệnh `python -m experiments.large.data` để tạo lại
 ```powershell
 python -m experiments.large.check_folds F:\APPT\dataset\Large --archive .\appt-author-dataset.zip
 ```
+
+## Chạy APPT Frozen và Fine-tune trên Kaggle
+
+[Tải notebook Kaggle](https://raw.githubusercontent.com/lelinhchip/NT521/main/experiments/large/NT521_APPT_Large_Kaggle.ipynb) · [Xem các bước](NT521_APPT_Large_Kaggle.ipynb) · [Mã huấn luyện và đối chiếu](kaggle.py)
+
+1. Nhập tệp `NT521_APPT_Large_Kaggle.ipynb` vào Kaggle, bật Internet và GPU. Khi có hai GPU, mỗi mô hình chạy trên một GPU. Với một GPU, hai mô hình chạy lần lượt.
+2. Giữ `SMOKE = False` và `RUN_TEST = True`, chọn **Run All**. Notebook tự tải mã, dữ liệu và dự đoán CPU tại [commit 76b69dd](https://github.com/lelinhchip/NT521/tree/76b69dd50273a49635a3b073dbd95452ca2d0f62), kiểm tra bộ chia và tải BERT. Để thử nhanh, đổi `SMOKE = True` cho một lượt riêng với 8 mẫu train và 4 validation. Lượt thử không chấm test.
+3. Tải ZIP báo cáo trong `/kaggle/working` cùng hai tệp `frozen/best.pt` và `fine-tune/best.pt` trong thư mục cùng tên với ZIP. Trọng số nằm ngoài ZIP và ngoài Git.
+
+Cả hai mô hình dùng BERT-base-uncased, ghép hai vế theo chiều đặc trưng, BiLSTM với `packed_last`, AdamW, learning rate `5e-5`, batch 4, 512 token mỗi vế, seed 42 và 10 epoch. Frozen cố định BERT. Fine-tune cập nhật toàn bộ mô hình. Chọn checkpoint có macro-F1 validation cao nhất, sau đó ưu tiên BCE thấp hơn và epoch sớm hơn. Có thể đặt `RUN_TEST = False` để dừng ở validation. Nếu chạy lại bước đánh giá trong cùng thư mục, notebook dùng lại dự đoán test đã lưu cho checkpoint đã chọn.
+
+Sau khi chấm test, `comparison.csv` có một hàng cho mỗi mô hình trên mỗi tập validation và test. Các chỉ số dùng thang 0–1. Cột `delta_*_pp` bằng 100 lần hiệu giữa điểm mô hình và điểm TF-IDF CPU. `predictions.csv` có 8.946 dòng dự đoán cho 3 mô hình trên 2 tập. ZIP còn có cấu hình, ID, điểm từng epoch, biểu đồ validation và ma trận nhầm lẫn. Chạy `python -m unittest experiments.large.test_kaggle` để kiểm tra phép đối chiếu bằng dữ liệu tham chiếu.
+
+Điểm Frozen và Fine-tune trên Large chỉ có sau khi hoàn tất lượt huấn luyện đầy đủ. Kết quả CPU ở trên là mốc so sánh.

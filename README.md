@@ -6,7 +6,7 @@ APPT so sánh mã trước và sau sửa để phát hiện bản vá **Overfitt
 
 ## APPT Large công khai · Baseline CPU
 
-Tệp Large trên GitHub và Google Drive của tác giả có **9.939 mẫu**. Bảng 2 của bài báo ghi 49.694 mẫu. [Đối chiếu nguồn và cách chia](experiments/large/README.md) · [Danh sách ID](experiments/large/fold0.csv) · [Dự đoán](experiments/large/results/baseline_predictions.csv)
+Tệp Large trên GitHub và Google Drive của tác giả có **9.939 mẫu**. Bảng 2 của bài báo ghi 49.694 mẫu. [Notebook Kaggle Frozen và Fine-tune](experiments/large/NT521_APPT_Large_Kaggle.ipynb) · [Đối chiếu nguồn và cách chia](experiments/large/README.md) · [Danh sách ID](experiments/large/fold0.csv) · [Dự đoán](experiments/large/results/baseline_predictions.csv)
 
 TF-IDF + Logistic Regression học trên 6.957 mẫu. Với ngưỡng 0,5, mô hình đạt accuracy **92,22%** trên 1.491 mẫu validation và **92,89%** trên 1.491 mẫu test. F1 cho Overfitting trên test là **93,01%**. Kết quả áp dụng cho một bộ chia theo nhóm mã nguồn, seed 42.
 
