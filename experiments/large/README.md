@@ -1,5 +1,11 @@
 # APPT Large công khai · 9.939 mẫu
 
+## Kết quả Kaggle ngày 23/12
+
+Trên 1.491 mẫu test cùng bộ chia, Frozen đạt Accuracy **98,73%** và F1 **98,69%**, Fine-tune đạt **95,31%** và **94,93%**. Checkpoint được chọn trên validation ở epoch 10 và 1 tương ứng.
+
+[Báo cáo, biểu đồ và phân tích lỗi](results/kaggle_20261223_4c78709c/README.md) · [Điểm từng mô hình](results/kaggle_20261223_4c78709c/comparison.csv) · [Nhóm EDA](results/kaggle_20261223_4c78709c/subgroups.csv)
+
 ## Đối chiếu với bài báo
 
 [Bảng 2 của bài báo APPT](https://wssun.github.io/papers/2024-TSE-APPT.pdf#page=7) mô tả bộ Large được lọc từ RepairThemAll và ManySStuBs4J. Hai nguồn dữ liệu tác giả công bố cung cấp cùng một tệp [data_code_large.pkl](../../dataset/Large/data_code_large.pkl).
@@ -69,4 +75,4 @@ Cả hai mô hình dùng BERT-base-uncased, ghép hai vế theo chiều đặc t
 
 Sau khi chấm test, `comparison.csv` có một hàng cho mỗi mô hình trên mỗi tập validation và test. Các chỉ số dùng thang 0–1. Cột `delta_*_pp` bằng 100 lần hiệu giữa điểm mô hình và điểm TF-IDF CPU. `predictions.csv` có 8.946 dòng dự đoán cho 3 mô hình trên 2 tập. ZIP còn có cấu hình, ID, điểm từng epoch, biểu đồ validation và ma trận nhầm lẫn. Chạy `python -m unittest experiments.large.test_kaggle` để kiểm tra phép đối chiếu bằng dữ liệu tham chiếu.
 
-Điểm Frozen và Fine-tune trên Large chỉ có sau khi hoàn tất lượt huấn luyện đầy đủ. Kết quả CPU ở trên là mốc so sánh.
+Chạy `python -m experiments.large.verify_report` từ thư mục gốc để kiểm tra kết quả Kaggle đã lưu. Lượt chạy được báo cáo dùng [commit cb63a1e](https://github.com/lelinhchip/NT521/tree/cb63a1ef53355387e8c52eb9e8cb76bd61e6a32a) và cùng bộ chia, cùng dự đoán TF-IDF gốc.

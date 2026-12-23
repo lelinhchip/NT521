@@ -54,6 +54,10 @@ Trong **Kết quả nghiên cứu → 152 lỗi chung**, chọn **12 mẫu chuy�
 
 [Large công khai](../large/README.md) có 9.939 mẫu, khác quy mô 49.694 trong Bảng 2 của bài báo. Giữ đủ 1.491 mẫu test cho kết quả chính. Sau khi chốt mô hình bằng validation, xem riêng 250 mẫu trái quy tắc, 125 mẫu vượt 512 token và 141 mẫu có hai vế giống nhau. Các tập con có thể giao nhau.
 
+### Đối chiếu sau khi có kết quả Large
+
+Trên 250 mẫu trái quy tắc, Frozen đúng 235 và Fine-tune đúng 234. Hai mô hình lần lượt bỏ sót 7 và 15 mẫu. Trên 125 mẫu vượt 512 token, Frozen đúng 125, Fine-tune đúng 119. [Xem toàn bộ nhóm và ba lỗi chung của Large](../large/results/kaggle_20261223_4c78709c/README.md). Gói EDA và PDF trên trang này giữ nguyên dữ liệu ban đầu.
+
 ## Kiểm chứng trên CPU
 
 Tải và giải nén [gói kiểm chứng](NT521_Du_lieu_va_kiem_chung.zip) vào thư mục riêng. Mở `NT521_152.html` để tra cứu ngoại tuyến. Gói có đặc trưng theo ID, dự đoán, bộ chia, danh sách test Large và hướng dẫn tính lại từ dữ liệu gốc. Tại thư mục giải nén, dùng Python 3.11 trở lên và JDK 21.

@@ -180,12 +180,15 @@ with review:
 with inside:
     inspect_model(results)
 with report:
-    view = st.radio("Bộ kết quả", ["5-fold · 23/12", "152 lỗi chung", "EDA Small – Large",
+    view = st.radio("Bộ kết quả", ["5-fold · 23/12", "Large · 23/12", "152 lỗi chung", "EDA Small – Large",
                                   "177 mẫu · 17/12", "Đối chiếu"],
                     horizontal=True, key="research_view", label_visibility="collapsed")
     try:
         if view == "5-fold · 23/12":
             cross_validation()
+        elif view == "Large · 23/12":
+            from large_ui import large_view
+            large_view()
         elif view in ("152 lỗi chung", "EDA Small – Large"):
             from error_ui import common_errors, dataset_comparison
             if view == "152 lỗi chung":
@@ -196,5 +199,7 @@ with report:
             research(get_report(),data)
         else:
             comparison(get_report())
+            from large_ui import compare_datasets
+            compare_datasets()
     except Exception as exc:
         st.error(f"Không đọc được kết quả nghiên cứu. {exc}")

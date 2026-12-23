@@ -183,13 +183,15 @@ def dataset_comparison():
             tooltip=["Bộ:N", "Nhãn:N", "Số mẫu:Q", "Tổng:Q", alt.Tooltip("Tỷ lệ:Q", format=".2%")])
         st.altair_chart(bars.properties(height=165), use_container_width=True, theme=None)
         st.caption(" · ".join(f"{p['Bộ']} {p['Nhãn']} {pct(p['Tỷ lệ'])}" for p in points))
+    from large_ui import eda_slices
+    eda_slices()
     st.markdown("#### Độ chính xác khi chỉ xét mã sau có ngắn hơn hay không")
     st.write("Mỗi tập train quyết định nhãn đa số cho hai nhóm. Nếu mã ngắn đi, quy tắc chọn "
              "**Correct trên Small** và **Overfitting trên Large**. Nếu không, quy tắc chọn nhãn còn lại.")
     compact_table(["Đánh giá", "Số mẫu", "Chỉ độ dài", "TF-IDF", "TF-IDF đúng khi quy tắc sai"], scores)
     st.caption("118/152 lỗi chung trên Small nằm trong nhóm quy tắc dự đoán sai. Đây là liên hệ thống kê. "
                "Hai cách chia khác nhau nên không thể quy chênh lệch điểm cho kích thước dữ liệu.")
-    st.write("**Large** · 6.957 train, 1.491 validation và 1.491 test. "
+    st.write("**Dữ liệu đối chứng ban đầu** · 6.957 train, 1.491 validation và 1.491 test. "
              "Tập 250 mẫu chỉ dùng để phân tích sau khi chốt mô hình.")
     with ZipFile(BUNDLE) as archive:
         for col, n in zip(st.columns(2), (1491, 250)):

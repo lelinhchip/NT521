@@ -51,13 +51,36 @@ def main():
     for stat in ["Mã sau ngắn hơn", "Hai vế giống nhau", "Vượt 512 token"]:
         app.selectbox(key="eda_stat").set_value(stat).run()
         check("9.939", "63,82%", "83,23%", "92,89%", "215/250", "248/428")
+    check("94,00%", "93,60%", "98,74%")
+    for key in ("fn", "fp", "f1", "recall"):
+        app.selectbox(key="large_metric").set_value(key).run()
+        check()
+    switch("Large · 23/12")
+    check("98,73%", "95,31%", "92,89%", "0,999123")
+    size(3)
+    app.radio(key="lg_part").set_value("val").run()
+    check("98,93%", "96,31%")
+    app.radio(key="lg_part").set_value("test").run()
+    for mode, n in [("Ít nhất một mô hình sai", 164), ("Frozen · FN", 10),
+                    ("Fine-tune · FP", 3), ("Tất cả", 1491)]:
+        app.selectbox(key="lg_mode").set_value(mode).run()
+        size(n)
+    for key, n in [("against_rule", 250), ("trunc", 125), ("same", 141), ("changed", 1350)]:
+        app.selectbox(key="lg_subset").set_value(key).run()
+        size(n)
+    app.selectbox(key="lg_subset").set_value("all").run()
+    app.text_input(key="lg_query").set_value("09937").run()
+    size(1)
+    app.text_input(key="lg_query").set_value("missing").run()
+    check()
+    assert any("Không có mẫu khớp" in m.value for m in app.info)
     switch("177 mẫu · 17/12")
     check("61,02%", "58  ·  TP")
     switch("Đối chiếu")
-    check("69,40%", "61,02%")
+    check("69,40%", "61,02%", "98,73%", "95,31%", "65,00%")
     switch("5-fold · 23/12")
     check("69,40 ± 2,36")
-    print("PASS: 152 shared errors, 12 Java examples, EDA, holdout and CV5")
+    print("PASS: 152 shared errors, 12 Java examples, EDA, Large, holdout and CV5")
 
 
 if __name__ == "__main__":

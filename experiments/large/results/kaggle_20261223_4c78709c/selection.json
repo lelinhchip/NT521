@@ -1,0 +1,10 @@
+{
+  "frozen": {
+    "epoch": 10,
+    "sha256": "bf0132b388e32507b6eeb34bd903e58b302e3e8764a9fed1e3bb766b9861b877"
+  },
+  "fine-tune": {
+    "epoch": 1,
+    "sha256": "8f00a15a940b13c558b95abf1e46259f3945e30e7a79c6f5e774eab4e93453ff"
+  }
+}

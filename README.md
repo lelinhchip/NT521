@@ -4,11 +4,19 @@ APPT so sánh mã trước và sau sửa để phát hiện bản vá **Overfitt
 
 **[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo 5-fold (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [152 lỗi chung và EDA](experiments/error_analysis_cv5/README.md)
 
-## APPT Large công khai · Baseline CPU
+## Large công khai · 23/12/2026
 
-Tệp Large trên GitHub và Google Drive của tác giả có **9.939 mẫu**. Bảng 2 của bài báo ghi 49.694 mẫu. [Notebook Kaggle Frozen và Fine-tune](experiments/large/NT521_APPT_Large_Kaggle.ipynb) · [Đối chiếu nguồn và cách chia](experiments/large/README.md) · [Danh sách ID](experiments/large/fold0.csv) · [Dự đoán](experiments/large/results/baseline_predictions.csv)
+9.939 bản vá, gồm 6.957 train, 1.491 validation và 1.491 test. Chia theo nhóm mã, seed 42. Lớp dương là Overfitting (0). [Bảng 2 của bài báo ghi 49.694 mẫu](experiments/large/README.md).
 
-TF-IDF + Logistic Regression học trên 6.957 mẫu. Với ngưỡng 0,5, mô hình đạt accuracy **92,22%** trên 1.491 mẫu validation và **92,89%** trên 1.491 mẫu test. F1 cho Overfitting trên test là **93,01%**. Kết quả áp dụng cho một bộ chia theo nhóm mã nguồn, seed 42.
+| Mô hình | Đúng / 1.491 | Accuracy | Precision | Recall | F1 | FN | FP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF + LR | 1.385 | 92,89% | 88,90% | 97,51% | 93,01% | 18 | 88 |
+| Frozen · epoch 10 | **1.472** | **98,73%** | 98,75% | **98,62%** | **98,69%** | **10** | 9 |
+| Fine-tune · epoch 1 | 1.421 | 95,31% | **99,54%** | 90,73% | 94,93% | 67 | **3** |
+
+Frozen đúng thêm 87 mẫu so với TF-IDF. Fine-tune báo nhầm ít nhất nhưng bỏ sót 67 bản vá sai. Trong 250 mẫu trái quy tắc độ dài, Frozen đúng 235, Fine-tune đúng 234 và TF-IDF đúng 215.
+
+[Báo cáo Large và 3 ca sai chung](experiments/large/results/kaggle_20261223_4c78709c/README.md) · [Bảng so sánh](experiments/large/results/kaggle_20261223_4c78709c/comparison.csv) · [Dự đoán theo ID](experiments/large/results/kaggle_20261223_4c78709c/test_by_id.csv) · [Notebook Kaggle](experiments/large/NT521_APPT_Large_Kaggle.ipynb) · [Bộ chia](experiments/large/fold0.csv) · [TF-IDF gốc](experiments/large/results/baseline_predictions.csv)
 
 ## Small · 5-fold theo nhóm · 23/12/2026
 
@@ -46,7 +54,7 @@ Bộ chia cũ có 829 mẫu train, 177 validation và 177 test. Demo trực ti�
 
 Trên Windows đã cài môi trường, mở [Run_APPT.cmd](Run_APPT.cmd) để chạy [demo Streamlit](demo_streamlit/README.md).
 
-- **Kết quả nghiên cứu** gồm 5-fold, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu.
+- **Kết quả nghiên cứu** gồm Small 5-fold, Large, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu.
 - **Duyệt bản vá** chạy trên CPU với checkpoint ngoài Git. Chọn mẫu A rồi bấm **Phân tích**.
 
 ## Tài liệu

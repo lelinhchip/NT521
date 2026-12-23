@@ -1,0 +1,27 @@
+{
+  "commit": "cb63a1ef53355387e8c52eb9e8cb76bd61e6a32a",
+  "source_bundle": "754ee483b7be94a8c62ebec981f278278c4156c6d5857cab54d53055656e38c4",
+  "dataset": "large-grouped-seed42-v1",
+  "smoke": false,
+  "seed": 42,
+  "epochs": 10,
+  "length": 512,
+  "batch": 4,
+  "lr": 5e-05,
+  "optimizer": "AdamW",
+  "pooling": "packed_last",
+  "threshold": 0.5,
+  "positive_label": 0,
+  "selection": "max validation macro-F1, min BCE, earliest epoch",
+  "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "bert_files": {
+    "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "source_sha256": "8b2c92f2822f886d00e41930d93dbeef757ad0b1cef5bce514251bbe58242d5e",
+  "split_sha256": "c87955afcf515d15aa90e3da78b764a52ab0b41c6857198924b034ff4b3569fe",
+  "cpu_predictions_sha256": "50816934d190831c6a2d56cf9c1ba3ee39fb5b3902db96ab585344aa12f158c1"
+}
