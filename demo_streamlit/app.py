@@ -7,6 +7,8 @@ st.set_page_config(page_title="APPT · Duyệt bản vá",page_icon=":material/d
 from engine import CASES, MODELS, Reviewer, benchmark, test_data, validate_pair
 from analysis_ui import compact_table, dec, inspect_model, label, pct, research
 
+from cv5_ui import comparison, cross_validation
+
 st.html(Path(__file__).with_name("style.css"))
 st.html("""<div class="brand"><div><h1><span class="appt">APPT</span>Trợ lý duyệt bản vá</h1>
 <div class="sub">So sánh mã Java trước và sau khi sửa để chọn thay đổi cần kiểm tra kỹ.</div>
@@ -178,7 +180,14 @@ with review:
 with inside:
     inspect_model(results)
 with report:
+    view = st.radio("Bộ kết quả", ["5-fold · 23/12", "177 mẫu · 17/12", "Đối chiếu"],
+                    horizontal=True, key="research_view", label_visibility="collapsed")
     try:
-        research(get_report(),data)
+        if view == "5-fold · 23/12":
+            cross_validation()
+        elif view == "177 mẫu · 17/12":
+            research(get_report(),data)
+        else:
+            comparison(get_report())
     except Exception as exc:
         st.error(f"Không đọc được kết quả nghiên cứu. {exc}")

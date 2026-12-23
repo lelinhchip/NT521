@@ -80,7 +80,7 @@ def research(stats, data):
         v=stats[m]["metrics"]
         rows.append([name,str(round(v["accuracy"]*v["n"]))+"/177"]+[pct(v[k]) for k in ("accuracy","precision","recall","f1")]+[dec(v["roc_auc"])])
     compact_table(["Mô hình","Đúng","Accuracy","Precision","Recall","F1","ROC-AUC"],rows,"Fine-tune")
-    st.caption("Fine-tune đúng nhiều hơn TF-IDF 3 mẫu. Frozen có ROC-AUC cao nhất. Kết quả từ một bộ chia của nhóm, chưa tái lập kiểm định chéo 5 phần của bài báo.")
+    st.caption("Fine-tune đúng nhiều hơn TF-IDF 3 mẫu. Frozen có ROC-AUC cao nhất. Đây là bộ chia dùng cho demo trực tiếp. Chọn Đối chiếu để xem thêm kết quả 5-fold.")
     left,right=st.columns([1,1],gap="large")
     with left:
         st.markdown("#### Ma trận nhầm lẫn")

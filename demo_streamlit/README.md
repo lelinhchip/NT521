@@ -1,6 +1,6 @@
 # Demo APPT trên CPU
 
-[Trang chính](../README.md) · [Kết quả ngày 17/12](../experiments/finetune_fix/RESULTS_20261217.md)
+[Trang chính](../README.md) · [Kết quả 5-fold](../experiments/small_cv5/README.md) · [Kết quả ngày 17/12](../experiments/finetune_fix/RESULTS_20261217.md)
 
 Mở [Run_APPT.cmd](../Run_APPT.cmd) ở thư mục gốc. Trình duyệt sẽ mở [http://127.0.0.1:8521](http://127.0.0.1:8521). Giữ cửa sổ lệnh mở khi trình bày và nhấn Ctrl+C để dừng.
 
@@ -15,7 +15,7 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r demo_streamlit/requirements.txt
 ```
 
-- **Xem kết quả** bằng cách chạy `.\Run_APPT.cmd` và chọn **Kết quả nghiên cứu**. Tab này tính lại chỉ số từ 177 dự đoán đã lưu của mỗi mô hình.
+- **Xem kết quả** bằng cách chạy `.\Run_APPT.cmd` và chọn **Kết quả nghiên cứu**. Xem kết quả đã lưu không cần tải checkpoint.
 - **Dự đoán trực tiếp** cần `fine-tune/best.pt` và `frozen/best.pt` để so sánh. Lấy thư mục `full` từ đầu ra [Kaggle phiên bản 2](https://www.kaggle.com/code/katelynn1906/fine-tune-fix?scriptVersionId=384042151) nếu có quyền hoặc dùng bản sao của nhóm. Ứng dụng kiểm tra [SHA-256](../experiments/finetune_fix/results/kaggle_20261217_074726_791595/checkpoint_backup.json) trước khi nạp từng tệp.
 
 ```powershell
@@ -25,6 +25,14 @@ $env:APPT_CHECKPOINT_DIR = 'D:\APPT\full'
 ```
 
 Trình khởi động ưu tiên `APPT_DEMO_PYTHON`, sau đó tìm `.venv` trong repo và cuối cùng dùng môi trường có sẵn trên máy demo. Khi đổi đường dẫn, dừng máy chủ cũ và chạy lại trong cùng cửa sổ PowerShell.
+
+## Kết quả nghiên cứu
+
+- **5-fold · 23/12** hiển thị trung bình ± độ lệch chuẩn, biểu đồ từng fold và số lỗi gộp trên 1.183 mẫu. Chọn chỉ số, mở phần tra cứu để lọc theo mô hình, fold, loại lỗi hoặc ID. Nút tải CSV xuất toàn bộ 3.549 dự đoán.
+- **177 mẫu · 17/12** giữ bảng điểm cũ, ma trận nhầm lẫn, ROC và bộ lọc dự đoán.
+- **Đối chiếu** đặt Accuracy, Recall và F1 của hai thí nghiệm cạnh nhau. Các bộ chia khác nhau nên không dùng chênh lệch này làm mức tăng chất lượng.
+
+**Duyệt bản vá** và **Bên trong mô hình** tiếp tục dùng checkpoint ngày 17/12. Khi mở nhãn thật, app đối chiếu với dự đoán của chính lần chạy đó. Một ID có thể có điểm 5-fold khác vì mô hình đã học trên tập train khác.
 
 ## Kịch bản demo
 

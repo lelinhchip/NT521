@@ -1,0 +1,37 @@
+{
+  "protocol": "nt521-grouped-cv5-v1",
+  "commit": "dd048f3e0cf618c29a652326b9d16631bac2e464",
+  "source_archive_sha256": "2b496a9d171b803ac18bda0a661c16a84b9c7ccdf36090f16d113a2bd9aa8d61",
+  "scripts": {
+    "launch.py": "816cd3f8253640ef21d3ac371f82a9619113616e1b82c69dbd79a20ce4dadcb2",
+    "report.py": "59473dc7485ea75f9aa1fb4b6265d69f142afa1a0e4047c7acb4e8cf9e5debf1",
+    "split.py": "028e95bc47d3c9dc3f4677f72fb883f0789c0312f3126645b5c74be308acdf00",
+    "worker.py": "904771cd2a8f459eb0110913b9a149e09b31b6d7d24796260cc4e768ed1aa84d"
+  },
+  "splits": {
+    "fold-1": "490d06d3f626ac7ddf374453838732c2ef0780237812904d42b3115aadf2a355",
+    "fold-2": "4e93066376aa0b777f48adaefea9420bf60e90b5b38e95fb066fe66bc43144f4",
+    "fold-3": "26f0cd39d9f42341e5387a8c0456c0b422a1a4e0622ded22632483704f1a9b74",
+    "fold-4": "c38049711638f60c3449b1ab3573ce71dd13d70465e80695135b0791f45b24a9",
+    "fold-5": "d32ccf41dcb361edc362ff989853573376e6b65f881d70205e510c8165c809e3"
+  },
+  "seed": 42,
+  "smoke": false,
+  "balanced": true,
+  "batch": 4,
+  "epochs": 10,
+  "lr": 5e-05,
+  "length": 512,
+  "optimizer": "AdamW",
+  "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "bert_files": {
+    "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "selection": "max validation macro-F1, min BCE, earliest",
+  "threshold": 0.5,
+  "positive_label": 0
+}

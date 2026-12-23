@@ -1,0 +1,14 @@
+{
+  "folds": 5,
+  "models": [
+    "fine-tune",
+    "frozen",
+    "tfidf"
+  ],
+  "rows": 3549,
+  "unique_ids_per_model": 1183,
+  "positive_label": 0,
+  "threshold": 0.5,
+  "sd_ddof": 1,
+  "config_sha256": "02572b76ba2f6fdd6bec1929d3744208226a6325e77f285afed7bd2c0210a942"
+}

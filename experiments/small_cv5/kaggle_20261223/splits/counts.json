@@ -1,0 +1,42 @@
+[
+  {
+    "fold": "fold-1",
+    "train": 828,
+    "val": 118,
+    "test": 237,
+    "test_0": 130,
+    "test_1": 107
+  },
+  {
+    "fold": "fold-2",
+    "train": 828,
+    "val": 118,
+    "test": 237,
+    "test_0": 130,
+    "test_1": 107
+  },
+  {
+    "fold": "fold-3",
+    "train": 829,
+    "val": 118,
+    "test": 236,
+    "test_0": 129,
+    "test_1": 107
+  },
+  {
+    "fold": "fold-4",
+    "train": 829,
+    "val": 118,
+    "test": 236,
+    "test_0": 129,
+    "test_1": 107
+  },
+  {
+    "fold": "fold-5",
+    "train": 828,
+    "val": 118,
+    "test": 237,
+    "test_0": 130,
+    "test_1": 107
+  }
+]
