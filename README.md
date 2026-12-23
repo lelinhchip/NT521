@@ -4,6 +4,12 @@ APPT so sánh mã trước và sau sửa để phát hiện bản vá **Overfitt
 
 **[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo 5-fold (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [Phân tích 12 mẫu sai](experiments/finetune_fix/error_analysis/README.md)
 
+## APPT Large công khai · Baseline CPU
+
+Tệp Large trên GitHub và Google Drive của tác giả có **9.939 mẫu**. Bảng 2 của bài báo ghi 49.694 mẫu. [Đối chiếu nguồn và cách chia](experiments/large/README.md) · [Danh sách ID](experiments/large/fold0.csv) · [Dự đoán](experiments/large/results/baseline_predictions.csv)
+
+TF-IDF + Logistic Regression học trên 6.957 mẫu. Với ngưỡng 0,5, mô hình đạt accuracy **92,22%** trên 1.491 mẫu validation và **92,89%** trên 1.491 mẫu test. F1 cho Overfitting trên test là **93,01%**. Kết quả áp dụng cho một bộ chia theo nhóm mã nguồn, seed 42.
+
 ## Small · 5-fold theo nhóm · 23/12/2026
 
 1.183 bản vá thuộc 846 nhóm. Mỗi mẫu vào tập test đúng một lần cho mỗi mô hình. Bảng ghi trung bình ± độ lệch chuẩn mẫu theo %, với **Overfitting (0)** là lớp dương.

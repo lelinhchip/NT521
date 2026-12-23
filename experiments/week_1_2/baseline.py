@@ -1,4 +1,4 @@
-"""Chạy mô hình đối chứng TF-IDF + hồi quy logistic L2 bằng NumPy trên bộ chia APPT Small đã khóa."""
+"""Chạy TF-IDF + hồi quy logistic L2 bằng NumPy trên bộ chia APPT đã khóa."""
 
 import argparse
 import csv
@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import MANIFEST, SEED, SOURCE, SOURCE_SHA256, load_examples, load_split
 from .metrics import evaluate
 
 
@@ -104,12 +103,17 @@ def fit(features, labels):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=("small", "large"), default="small")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     started = time.perf_counter()
 
-    examples = load_examples()
-    splits = load_split(examples)
+    if args.dataset == "large":
+        from experiments.large import data
+    else:
+        from . import data
+    examples = data.load_examples()
+    splits = data.load_split(examples)
     train = [examples[sample_id] for sample_id in splits["train"]]
     fit_started = time.perf_counter()
     train_terms = [terms(example) for example in train]
@@ -118,6 +122,7 @@ def main():
     df = np.array([document_frequencies[term] for term in vocabulary])
     idf = np.log((1 + len(train)) / (1 + df)) + 1
     train_matrix = transform(train_terms, vocabulary, idf)
+    del train_terms, document_frequencies
     labels = np.asarray([example.label for example in train])
     coefficients, iterations, gradient_norm = fit(train_matrix, labels)
     fit_seconds = time.perf_counter() - fit_started
@@ -146,11 +151,11 @@ def main():
         "model": "tfidf_logistic_regression_numpy",
         "python": platform.python_version(),
         "numpy": np.__version__,
-        "dataset": SOURCE.as_posix(),
-        "source_sha256": SOURCE_SHA256,
-        "fold": "small-grouped-seed42-v1",
-        "split_manifest_sha256": hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
-        "seed": SEED,
+        "dataset": data.SOURCE.as_posix(),
+        "source_sha256": data.SOURCE_SHA256,
+        "fold": f"{args.dataset}-grouped-seed{data.SEED}-v1",
+        "split_manifest_sha256": hashlib.sha256(data.MANIFEST.read_bytes()).hexdigest(),
+        "seed": data.SEED,
         "train_n": len(train),
         "vocabulary_size": len(vocabulary),
         "token_pattern": TOKEN_PATTERN.pattern,
@@ -175,7 +180,9 @@ def main():
         "elapsed_seconds": round(time.perf_counter() - started, 3),
         "metrics": metrics,
     }
-    (args.output_dir / "baseline_metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (args.output_dir / "baseline_metrics.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n",
+    )
     print(json.dumps(report, indent=2))
 
 

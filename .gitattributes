@@ -1,4 +1,7 @@
 /experiments/week_1_2/split.json text eol=lf
+/dataset/Large/*.pkl binary
+/experiments/large/**/*.json text eol=lf
+/experiments/large/**/*.csv text eol=lf
 *.py text eol=lf
 *.ipynb text eol=lf
 /experiments/finetune_fix/source_manifest.json text eol=lf

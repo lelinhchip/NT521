@@ -1,0 +1,45 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "train": 7951,
+      "test": 1988,
+      "train_plus_test_matches_source": true,
+      "shared_exact_pairs": 57,
+      "shared_normalized_snippets": 166
+    },
+    {
+      "fold": 1,
+      "train": 7951,
+      "test": 1988,
+      "train_plus_test_matches_source": true,
+      "shared_exact_pairs": 76,
+      "shared_normalized_snippets": 212
+    },
+    {
+      "fold": 2,
+      "train": 7951,
+      "test": 1988,
+      "train_plus_test_matches_source": true,
+      "shared_exact_pairs": 70,
+      "shared_normalized_snippets": 196
+    },
+    {
+      "fold": 3,
+      "train": 7951,
+      "test": 1988,
+      "train_plus_test_matches_source": true,
+      "shared_exact_pairs": 63,
+      "shared_normalized_snippets": 174
+    },
+    {
+      "fold": 4,
+      "train": 7952,
+      "test": 1987,
+      "train_plus_test_matches_source": true,
+      "shared_exact_pairs": 67,
+      "shared_normalized_snippets": 187
+    }
+  ],
+  "combined_tests_match_source": true
+}
