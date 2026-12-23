@@ -2,7 +2,7 @@
 
 APPT so sánh mã trước và sau sửa để phát hiện bản vá **Overfitting** — bản vá vượt qua kiểm thử nhưng vẫn chưa sửa đúng lỗi.
 
-**[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo 5-fold (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [Phân tích 12 mẫu sai](experiments/finetune_fix/error_analysis/README.md)
+**[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo 5-fold (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [152 lỗi chung và EDA](experiments/error_analysis_cv5/README.md)
 
 ## APPT Large công khai · Baseline CPU
 
@@ -24,6 +24,12 @@ TF-IDF dự đoán đúng 821 mẫu, Frozen đúng 817. Frozen phát hiện thê
 
 [Phương pháp và kiểm tra](experiments/small_cv5/README.md) · [Điểm từng fold](experiments/small_cv5/kaggle_20261223/per_fold.csv) · [3.549 dự đoán](experiments/small_cv5/kaggle_20261223/oof_predictions.csv)
 
+## 152 lỗi chung và EDA Small – Large
+
+Trên Small 5-fold, cả ba mô hình cùng sai **152/1.183 mẫu** (12,85%). Nhóm ghi nhận 94 bản vá đúng bị báo nhầm và 58 bản vá Overfitting bị bỏ sót. [12 mẫu chuyên sâu](experiments/error_analysis_cv5/README.md#12-mẫu-chuyên-sâu) thuộc 12 nhóm, có 22 phép thử Java rút gọn.
+
+Chỉ xét mã sau có ngắn hơn mã trước, quy tắc học trên train đạt **63,82%** trên Small (gộp 5 fold) và **83,23%** trên Large (1.491 mẫu test). Hai bộ có xu hướng ngược chiều. [Xem phân tích](experiments/error_analysis_cv5/README.md) · [PDF](experiments/error_analysis_cv5/NT521_Phan_tich_152_loi_va_EDA.pdf) · [CSV 152 mẫu](experiments/error_analysis_cv5/NT521_152.csv) · [Tải gói kiểm chứng](experiments/error_analysis_cv5/NT521_Du_lieu_va_kiem_chung.zip)
+
 ## Small · Một lần chia · 17/12/2026
 
 Bộ chia cũ có 829 mẫu train, 177 validation và 177 test. Demo trực tiếp vẫn dùng checkpoint của lần này. Hai thí nghiệm dùng tập đánh giá khác nhau, nên chênh lệch điểm không đo trực tiếp mức cải thiện của mô hình.
@@ -34,13 +40,13 @@ Bộ chia cũ có 829 mẫu train, 177 validation và 177 test. Demo trực ti�
 | Frozen · epoch 10 | 97 | 54,80% | 59,34% | 55,67% | 57,45% | **0,6372** |
 | TF-IDF + Logistic Regression | 105 | 59,32% | 65,06% | 55,67% | 60,00% | 0,6121 |
 
-[Báo cáo 17/12](experiments/finetune_fix/RESULTS_20261217.md) · [Bảng gốc](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/comparison.csv) · [Ma trận nhầm lẫn và ROC](experiments/finetune_fix/results/kaggle_20261217_074726_791595/charts) · [115 mẫu có ít nhất một dự đoán sai](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/error_cases.csv)
+[12 mẫu của lần chia 17/12](experiments/finetune_fix/error_analysis/README.md) · [Báo cáo 17/12](experiments/finetune_fix/RESULTS_20261217.md) · [Bảng gốc](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/comparison.csv) · [Ma trận nhầm lẫn và ROC](experiments/finetune_fix/results/kaggle_20261217_074726_791595/charts) · [115 mẫu có ít nhất một dự đoán sai](experiments/finetune_fix/results/kaggle_20261217_074726_791595/full/comparison/error_cases.csv)
 
 ## Chạy demo
 
 Trên Windows đã cài môi trường, mở [Run_APPT.cmd](Run_APPT.cmd) để chạy [demo Streamlit](demo_streamlit/README.md).
 
-- **Kết quả nghiên cứu** cho phép xem 5-fold, bộ 177 mẫu hoặc đối chiếu hai lần đánh giá.
+- **Kết quả nghiên cứu** gồm 5-fold, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu.
 - **Duyệt bản vá** chạy trên CPU với checkpoint ngoài Git. Chọn mẫu A rồi bấm **Phân tích**.
 
 ## Tài liệu

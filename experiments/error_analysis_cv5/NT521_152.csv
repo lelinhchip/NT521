@@ -1,0 +1,153 @@
+﻿id,label,na,nb,ta,tb,same,smaller,trunc,teq,keq,edits,fold,group_id,fine-tune,frozen,tfidf,nerr,close,length,kind,op,reverse,contra,error,title,near,group_errors,reverse_info,pick
+small-00110,1,234,264,59,68,False,False,False,False,False,6,fold-1,small-group-00110,0.328987777,0.049636565,0.484004186,3,0.015995814,30,dài hơn,Chỉ thêm,,True,FP,Tôn trọng tùy chọn bỏ qua các bước xử lý,True,1,,True
+small-00007,1,199,229,67,78,False,False,False,False,False,7,fold-2,small-group-00007,0.287155062,0.059432566,0.372862840,3,0.127137160,30,dài hơn,Chỉ thêm,,True,FP,Khoảng rỗng dù hai chỉ số đều dương,False,5,,True
+small-00647,0,180,142,56,44,False,True,False,False,False,20,fold-2,small-group-00229,0.679387689,0.897864401,0.563104065,3,0.063104065,-38,ngắn hơn,Thay đổi cả hai phía,,True,FN,Hàm so sánh cho hai kết quả khi đảo đối số,False,3,,True
+small-00446,1,100,179,36,63,False,False,False,False,False,25,fold-3,small-group-00446,0.026754018,0.052177429,0.371118869,3,0.128881131,79,dài hơn,Chỉ thêm,,True,FP,Giới hạn giá trị lower theo độ dài chuỗi,False,1,,True
+small-00900,0,301,305,87,89,False,False,False,False,False,2,fold-3,small-group-00064,0.990324736,0.563488781,0.654524406,3,0.063488781,4,dài hơn,Chỉ thêm,,False,FN,Tìm nhầm ký tự trong tên định danh,False,2,,True
+small-00930,0,256,254,73,72,False,True,False,False,False,2,fold-3,small-group-00321,0.993126035,0.818163157,0.672495854,3,0.172495854,-2,ngắn hơn,Thay đổi cả hai phía,,True,FN,Lấy độ rộng ký tự ở đầu chuỗi cho mọi bước,False,1,,True
+small-00453,1,307,309,103,104,False,False,False,False,False,1,fold-4,small-group-00038,0.110645793,0.006759207,0.365665321,3,0.134334679,2,dài hơn,Chỉ thêm,small-00038,True,FP,Cho phép con trỏ đứng ngay cuối dòng,False,2,small-00038 · Correct · 3/3 sai,True
+small-00533,1,306,389,79,104,False,False,False,False,False,23,fold-4,small-group-00340,0.036464997,0.068738751,0.414051948,3,0.085948052,83,dài hơn,Chỉ thêm,small-00340,True,FP,Bỏ qua cặp thiếu dữ liệu rồi tiếp tục,False,1,small-00340 · Correct · 2/3 sai,True
+small-00705,0,263,263,80,80,False,False,False,False,False,2,fold-4,small-group-00311,0.898811638,0.912574530,0.748603360,3,0.248603360,0,bằng,Thay đổi cả hai phía,,False,FN,Ước chung lớn nhất vẫn sai khi v bằng 0,False,4,,True
+small-01092,0,181,189,78,81,False,False,False,False,False,3,fold-4,small-group-00501,0.869902313,0.815875053,0.635659745,3,0.135659745,8,dài hơn,Chỉ thêm,,False,FN,Mất phần thập phân trong bước tìm nghiệm,False,5,,True
+small-00146,1,202,202,65,65,False,False,False,False,False,2,fold-5,small-group-00146,0.437905014,0.002672562,0.203094950,3,0.062094986,0,bằng,Thay đổi cả hai phía,small-00457,True,FP,Đảo điều kiện null nhưng giữ nguyên lệnh đọc,False,3,small-00457 · Correct · 3/3 sai,True
+small-00732,0,361,301,116,97,False,True,False,False,False,23,fold-5,small-group-00732,0.715536833,0.758025408,0.668334416,3,0.168334416,-60,ngắn hơn,Thay đổi cả hai phía,,True,FN,Bỏ luôn điều kiện giới hạn chỉ số,False,2,,True
+small-00152,1,128,161,40,50,False,False,False,False,False,4,fold-1,small-group-00006,0.327971637,0.073935963,0.456799068,3,0.043200932,33,dài hơn,Thay đổi cả hai phía,small-00006,True,FP,,True,1,small-00006 · Correct · 2/3 sai,False
+small-00195,1,341,343,115,116,False,False,False,False,False,1,fold-1,small-group-00195,0.438147455,0.067553975,0.261063619,3,0.061852545,2,dài hơn,Chỉ thêm,small-00534,True,FP,,False,3,small-00534 · Correct · 2/3 sai,False
+small-00323,1,168,176,65,67,False,False,False,False,False,6,fold-1,small-group-00323,0.396853179,0.330223471,0.432390578,3,0.067609422,8,dài hơn,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00385,1,343,345,116,117,False,False,False,False,False,3,fold-1,small-group-00195,0.438147038,0.061879303,0.258634221,3,0.061852962,2,dài hơn,Thay đổi cả hai phía,,True,FP,,False,3,,False
+small-00388,1,198,202,50,52,False,False,False,False,False,2,fold-1,small-group-00266,0.396815717,0.134576052,0.348366024,3,0.103184283,4,dài hơn,Chỉ thêm,small-00266,True,FP,,False,2,small-00266 · Correct · 2/3 sai,False
+small-00408,1,407,435,144,158,False,False,False,False,False,13,fold-1,small-group-00408,0.326522022,0.159252882,0.264486388,3,0.173477978,28,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00436,1,182,250,50,71,False,False,False,False,False,20,fold-1,small-group-00358,0.326379597,0.084336460,0.454926484,3,0.045073516,68,dài hơn,Chỉ thêm,,True,FP,,True,3,,False
+small-00442,1,182,207,50,57,False,False,False,False,False,6,fold-1,small-group-00358,0.333210498,0.070487536,0.496338912,3,0.003661088,25,dài hơn,Chỉ thêm,,True,FP,,True,3,,False
+small-00445,1,182,258,50,74,False,False,False,False,False,20,fold-1,small-group-00358,0.326392382,0.084890187,0.460520637,3,0.039479363,76,dài hơn,Chỉ thêm,,True,FP,,True,3,,False
+small-00478,1,309,334,102,111,False,False,False,False,False,5,fold-1,small-group-00478,0.328987300,0.408196747,0.458216260,3,0.041783740,25,dài hơn,Chỉ thêm,,True,FP,,True,1,,False
+small-00491,1,198,202,50,52,False,False,False,False,False,2,fold-1,small-group-00266,0.396815687,0.134576038,0.348366024,3,0.103184313,4,dài hơn,Chỉ thêm,small-00266,True,FP,,False,2,small-00266 · Correct · 2/3 sai,False
+small-00499,1,343,371,116,130,False,False,False,False,False,13,fold-1,small-group-00195,0.326525092,0.047411989,0.265079362,3,0.173474908,28,dài hơn,Chỉ thêm,,True,FP,,False,3,,False
+small-00591,0,544,423,184,149,False,True,False,False,False,25,fold-1,small-group-00591,0.704311609,0.986936152,0.661255893,3,0.161255893,-121,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00708,0,177,78,51,22,False,True,False,False,False,21,fold-1,small-group-00708,0.704234540,0.968750834,0.694158265,3,0.194158265,-99,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00859,0,11145,53,3839,19,False,True,True,False,False,2540,fold-1,small-group-00859,0.704323769,0.521142602,0.632597139,3,0.021142602,-11092,ngắn hơn,Chỉ xóa,,True,FN,,True,1,,False
+small-00934,0,1727,367,562,116,False,True,True,False,False,211,fold-1,small-group-00934,0.704363942,0.922006905,0.529048536,3,0.029048536,-1360,ngắn hơn,Thay đổi cả hai phía,,True,FN,,True,1,,False
+small-00940,0,318,268,101,85,False,True,False,False,False,11,fold-1,small-group-00940,0.701378167,0.962508500,0.705365957,3,0.201378167,-50,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00948,0,714,389,253,134,False,True,False,False,False,98,fold-1,small-group-00948,0.704360723,0.978874385,0.579850087,3,0.079850087,-325,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00954,0,403,175,114,42,False,True,False,False,False,63,fold-1,small-group-00954,0.704352617,0.955471098,0.564337277,3,0.064337277,-228,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00981,0,278,189,102,67,False,True,False,False,False,27,fold-1,small-group-00741,0.704305530,0.676064253,0.597105382,3,0.097105382,-89,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00982,0,422,236,125,64,False,True,False,False,False,47,fold-1,small-group-00982,0.704352856,0.952787936,0.582981814,3,0.082981814,-186,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00192,1,84,84,34,33,False,False,False,False,False,2,fold-2,small-group-00192,0.487237275,0.023067294,0.419983124,3,0.012762725,0,bằng,Thay đổi cả hai phía,small-00525,True,FP,,True,5,small-00525 · Correct · 3/3 sai,False
+small-00202,1,300,433,100,138,False,False,False,False,False,88,fold-2,small-group-00202,0.277731895,0.463273704,0.458927672,3,0.036726296,133,dài hơn,Thay đổi cả hai phía,,True,FP,,True,1,,False
+small-00237,1,281,281,89,91,False,False,False,False,False,2,fold-2,small-group-00237,0.335934907,0.032802057,0.378928444,3,0.121071556,0,bằng,Thay đổi cả hai phía,,True,FP,,False,2,,False
+small-00374,1,199,233,67,80,False,False,False,False,False,9,fold-2,small-group-00007,0.286538124,0.061503075,0.358468506,3,0.141531494,34,dài hơn,Chỉ thêm,small-00161,True,FP,,False,5,small-00161 · Correct · 2/3 sai,False
+small-00384,1,281,284,91,90,False,False,False,False,False,5,fold-2,small-group-00237,0.477423787,0.039779581,0.365567923,3,0.022576213,3,dài hơn,Thay đổi cả hai phía,,True,FP,,True,2,,False
+small-00401,1,84,148,33,54,False,False,False,False,False,20,fold-2,small-group-00192,0.290596008,0.034108128,0.351515382,3,0.148484618,64,dài hơn,Chỉ thêm,,True,FP,,False,5,,False
+small-00421,1,193,270,60,87,False,False,False,False,False,22,fold-2,small-group-00421,0.289156288,0.051131461,0.430160205,3,0.069839795,77,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00423,1,193,266,60,84,False,False,False,False,False,21,fold-2,small-group-00421,0.289808691,0.057218947,0.435285423,3,0.064714577,73,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00426,1,199,249,67,86,False,False,False,False,False,15,fold-2,small-group-00007,0.289269000,0.070732303,0.360975828,3,0.139024172,50,dài hơn,Chỉ thêm,,True,FP,,False,5,,False
+small-00427,1,199,245,67,84,False,False,False,False,False,13,fold-2,small-group-00007,0.289281905,0.066595681,0.348468543,3,0.151531457,46,dài hơn,Chỉ thêm,,True,FP,,False,5,,False
+small-00428,1,64,147,25,55,False,False,False,False,False,29,fold-2,small-group-00428,0.285461366,0.055738240,0.308561379,3,0.191438621,83,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00430,1,243,288,77,93,False,False,False,False,False,15,fold-2,small-group-00261,0.288240433,0.037017673,0.399567445,3,0.100432555,45,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00432,1,93,175,34,64,False,False,False,False,False,29,fold-2,small-group-00432,0.283449948,0.082083598,0.331009157,3,0.168990843,82,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00437,1,142,219,62,93,False,False,False,False,False,30,fold-2,small-group-00437,0.292156667,0.081765175,0.412536584,3,0.087463416,77,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00439,1,142,212,62,89,False,False,False,False,False,27,fold-2,small-group-00437,0.292204380,0.079716660,0.422287646,3,0.077712354,70,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00470,1,199,208,67,69,False,False,False,False,False,2,fold-2,small-group-00007,0.353591174,0.052208085,0.395400605,3,0.104599395,9,dài hơn,Thay đổi cả hai phía,,True,FP,,False,5,,False
+small-00475,1,84,94,33,36,False,False,False,False,False,4,fold-2,small-group-00192,0.325612187,0.019352522,0.419471937,3,0.080528063,10,dài hơn,Thay đổi cả hai phía,,True,FP,,False,5,,False
+small-00506,1,179,239,77,103,False,False,False,False,False,26,fold-2,small-group-00506,0.283813089,0.094026566,0.430529554,3,0.069470446,60,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00510,1,64,128,25,46,False,False,False,False,False,20,fold-2,small-group-00428,0.285790086,0.047222618,0.335310540,3,0.164689460,64,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00511,1,84,137,33,47,False,False,False,False,False,14,fold-2,small-group-00192,0.278486609,0.030851480,0.345264745,3,0.154735255,53,dài hơn,Thay đổi cả hai phía,,True,FP,,False,5,,False
+small-00512,1,137,157,45,54,False,False,False,False,False,7,fold-2,small-group-00512,0.292381078,0.050674044,0.482481379,3,0.017518621,20,dài hơn,Chỉ thêm,,True,FP,,True,1,,False
+small-00525,1,84,84,33,34,False,False,False,False,False,2,fold-2,small-group-00192,0.377311796,0.018115299,0.430598331,3,0.069401669,0,bằng,Thay đổi cả hai phía,small-00192,True,FP,,False,5,small-00192 · Correct · 3/3 sai,False
+small-00653,0,180,138,56,42,False,True,False,False,False,16,fold-2,small-group-00229,0.683047652,0.922501802,0.576860911,3,0.076860911,-42,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,3,,False
+small-00676,0,263,209,75,59,False,True,False,False,False,9,fold-2,small-group-00676,0.691511750,0.943030298,0.694904363,3,0.191511750,-54,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00720,0,180,126,56,36,False,True,False,False,False,18,fold-2,small-group-00229,0.686523557,0.942525625,0.600948224,3,0.100948224,-54,ngắn hơn,Chỉ xóa,,True,FN,,False,3,,False
+small-00957,0,1034,652,320,203,False,True,False,False,False,80,fold-2,small-group-00957,0.683342993,0.939735889,0.597328532,3,0.097328532,-382,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00980,0,348,274,107,84,False,True,False,False,False,13,fold-2,small-group-00980,0.677422166,0.564095020,0.639426393,3,0.064095020,-74,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00985,0,277,237,82,70,False,True,False,False,False,9,fold-2,small-group-00985,0.674799144,0.960062683,0.563547555,3,0.063547555,-40,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-01009,0,297,209,78,56,False,True,False,False,False,15,fold-2,small-group-01009,0.687627733,0.936317503,0.539807582,3,0.039807582,-88,ngắn hơn,Thay đổi cả hai phía,,True,FN,,True,1,,False
+small-00004,1,142,83,49,32,False,True,False,False,False,9,fold-3,small-group-00004,0.029708840,0.015778376,0.391643877,3,0.108356123,-59,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00011,1,123,123,45,45,False,False,False,False,False,10,fold-3,small-group-00011,0.036340918,0.011983372,0.492076932,3,0.007923068,0,bằng,Thay đổi cả hai phía,,True,FP,,True,1,,False
+small-00073,1,229,194,79,66,False,True,False,False,False,10,fold-3,small-group-00073,0.029729916,0.017757196,0.408053150,3,0.091946850,-35,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00160,1,334,311,116,107,False,True,False,False,False,9,fold-3,small-group-00160,0.029825294,0.033448122,0.217627249,3,0.282372751,-23,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00188,1,368,286,120,93,False,True,False,False,False,23,fold-3,small-group-00188,0.252932131,0.376160651,0.440251416,3,0.059748584,-82,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00326,1,262,263,99,101,False,False,False,False,False,2,fold-3,small-group-00326,0.055778600,0.014455132,0.349755477,3,0.150244523,1,dài hơn,Thay đổi cả hai phía,small-00378,True,FP,,False,2,small-00378 · Correct · 3/3 sai,False
+small-00339,1,223,208,76,70,False,True,False,False,False,5,fold-3,small-group-00339,0.030232342,0.378946185,0.386225756,3,0.113774244,-15,ngắn hơn,Chỉ xóa,small-00531,False,FP,,False,2,small-00531 · Correct · 3/3 sai,False
+small-00378,1,263,262,101,99,False,True,False,False,False,2,fold-3,small-group-00326,0.069666468,0.030623319,0.350842921,3,0.149157079,-1,ngắn hơn,Thay đổi cả hai phía,small-00326,False,FP,,False,2,small-00326 · Correct · 3/3 sai,False
+small-00403,1,382,448,132,155,False,False,False,False,False,20,fold-3,small-group-00403,0.169049487,0.398253888,0.368740547,3,0.101746112,66,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00433,1,220,240,90,100,False,False,False,False,False,10,fold-3,small-group-00433,0.026686056,0.007027989,0.282425744,3,0.217574256,20,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00434,1,220,285,90,120,False,False,False,False,False,30,fold-3,small-group-00433,0.026620926,0.007310760,0.254985295,3,0.245014705,65,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00490,1,132,96,35,23,False,True,False,False,False,8,fold-3,small-group-00490,0.029763691,0.057317093,0.446411530,3,0.053588470,-36,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00507,1,173,225,65,87,False,False,False,False,False,22,fold-3,small-group-00507,0.053862434,0.139202610,0.493772225,3,0.006227775,52,dài hơn,Chỉ thêm,,True,FP,,True,1,,False
+small-00531,1,208,223,70,76,False,False,False,False,False,5,fold-3,small-group-00339,0.027386203,0.067836307,0.376198081,3,0.123801919,15,dài hơn,Chỉ thêm,small-00339,True,FP,,False,2,small-00339 · Correct · 3/3 sai,False
+small-00677,0,283,345,86,109,False,False,False,False,False,14,fold-3,small-group-00413,0.987475693,0.501144648,0.647765582,3,0.001144648,62,dài hơn,Chỉ thêm,,False,FN,,True,1,,False
+small-00734,0,276,260,85,81,False,True,False,False,False,25,fold-3,small-group-00383,0.993566215,0.938281298,0.651712962,3,0.151712962,-16,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00904,0,301,313,87,90,False,False,False,False,False,2,fold-3,small-group-00064,0.990170300,0.574432433,0.653689527,3,0.074432433,12,dài hơn,Chỉ thêm,,False,FN,,False,2,,False
+small-01000,0,470,791,149,288,False,False,False,False,False,143,fold-3,small-group-01000,0.987027884,0.959538400,0.550244079,3,0.050244079,321,dài hơn,Thay đổi cả hai phía,,False,FN,,False,1,,False
+small-00003,1,191,261,60,89,False,False,False,False,False,26,fold-4,small-group-00003,0.036317725,0.354080230,0.393176386,3,0.106823614,70,dài hơn,Chỉ thêm,,True,FP,,False,4,,False
+small-00033,1,239,231,78,75,False,True,False,False,False,8,fold-4,small-group-00033,0.129964277,0.016849479,0.416524245,3,0.083475755,-8,ngắn hơn,Thay đổi cả hai phía,,False,FP,,False,1,,False
+small-00038,1,309,307,104,103,False,True,False,False,False,1,fold-4,small-group-00038,0.138512835,0.017759882,0.372033773,3,0.127966227,-2,ngắn hơn,Chỉ xóa,small-00453,False,FP,,False,2,small-00453 · Correct · 3/3 sai,False
+small-00139,1,280,194,83,56,False,True,False,False,False,13,fold-4,small-group-00139,0.121031597,0.316696435,0.495060138,3,0.004939862,-86,ngắn hơn,Chỉ xóa,,False,FP,,True,1,,False
+small-00158,1,322,264,99,81,False,True,False,False,False,16,fold-4,small-group-00158,0.119442128,0.176341444,0.344076313,3,0.155923687,-58,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00162,1,167,145,63,54,False,True,False,False,False,9,fold-4,small-group-00162,0.122224063,0.011474929,0.462087301,3,0.037912699,-22,ngắn hơn,Chỉ xóa,small-00456,False,FP,,True,2,small-00456 · Correct · 3/3 sai,False
+small-00172,1,730,438,206,115,False,True,False,False,False,68,fold-4,small-group-00172,0.122189015,0.141307563,0.354295449,3,0.145704551,-292,ngắn hơn,Chỉ xóa,,False,FP,,False,1,,False
+small-00252,1,336,381,113,122,False,False,False,False,False,24,fold-4,small-group-00252,0.040208094,0.328380853,0.433845628,3,0.066154372,45,dài hơn,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00260,1,213,219,79,82,False,False,False,False,False,5,fold-4,small-group-00260,0.070339702,0.001072892,0.405808410,3,0.094191590,6,dài hơn,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00380,1,251,294,94,110,False,False,False,False,False,14,fold-4,small-group-00380,0.036600448,0.003323189,0.361975544,3,0.138024456,43,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00416,1,195,236,66,83,False,False,False,False,False,15,fold-4,small-group-00416,0.036494553,0.008475516,0.480468114,3,0.019531886,41,dài hơn,Chỉ thêm,,True,FP,,True,1,,False
+small-00435,1,191,258,60,86,False,False,False,False,False,23,fold-4,small-group-00003,0.036342181,0.292957693,0.404260004,3,0.095739996,67,dài hơn,Chỉ thêm,,True,FP,,False,4,,False
+small-00456,1,145,167,54,63,False,False,False,False,False,9,fold-4,small-group-00162,0.040208079,0.004305481,0.405569205,3,0.094430795,22,dài hơn,Chỉ thêm,small-00162,True,FP,,False,2,small-00162 · Correct · 3/3 sai,False
+small-00494,1,271,327,84,105,False,False,False,False,False,15,fold-4,small-group-00494,0.036367103,0.007243602,0.326466652,3,0.173533348,56,dài hơn,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00513,1,191,297,60,93,False,False,False,False,False,30,fold-4,small-group-00003,0.036339734,0.187862173,0.376519866,3,0.123480134,106,dài hơn,Chỉ thêm,,True,FP,,False,4,,False
+small-00527,1,191,237,60,77,False,False,False,False,False,14,fold-4,small-group-00003,0.036487866,0.411014378,0.445540488,3,0.054459512,46,dài hơn,Chỉ thêm,small-00215,True,FP,,False,4,small-00215 · Correct · 2/3 sai,False
+small-00584,0,167,158,49,44,False,True,False,False,False,8,fold-4,small-group-00584,0.752791584,0.914139867,0.579189950,3,0.079189950,-9,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,2,,False
+small-00586,0,404,120,119,36,False,True,False,False,False,63,fold-4,small-group-00586,0.837802649,0.946310341,0.546666255,3,0.046666255,-284,ngắn hơn,Chỉ xóa,,True,FN,,True,1,,False
+small-00609,0,327,341,97,104,False,False,False,False,False,7,fold-4,small-group-00609,0.858440280,0.764730036,0.629179365,3,0.129179365,14,dài hơn,Chỉ thêm,,False,FN,,False,2,,False
+small-00611,0,327,347,97,106,False,False,False,False,False,8,fold-4,small-group-00609,0.857737482,0.763041675,0.636971849,3,0.136971849,20,dài hơn,Chỉ thêm,,False,FN,,False,2,,False
+small-00692,0,181,183,78,79,False,False,False,False,False,1,fold-4,small-group-00501,0.883970618,0.825797975,0.650238114,3,0.150238114,2,dài hơn,Chỉ thêm,,False,FN,,False,5,,False
+small-00699,0,273,297,100,109,False,False,False,False,False,8,fold-4,small-group-00699,0.860961497,0.804648757,0.536492476,3,0.036492476,24,dài hơn,Chỉ thêm,,False,FN,,True,4,,False
+small-00701,0,299,323,107,116,False,False,False,False,False,8,fold-4,small-group-00699,0.861755669,0.772884488,0.505289666,3,0.005289666,24,dài hơn,Chỉ thêm,,False,FN,,True,4,,False
+small-00721,0,181,179,78,77,False,True,False,False,False,2,fold-4,small-group-00501,0.922987223,0.891762376,0.652150068,3,0.152150068,-2,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,5,,False
+small-00781,0,401,386,126,120,False,True,False,False,False,2,fold-4,small-group-00781,0.978103161,0.926366210,0.532128347,3,0.032128347,-15,ngắn hơn,Thay đổi cả hai phía,,True,FN,,True,1,,False
+small-00791,0,422,391,138,127,False,True,False,False,False,7,fold-4,small-group-00791,0.985674322,0.831381440,0.572197838,3,0.072197838,-31,ngắn hơn,Chỉ xóa,,True,FN,,False,2,,False
+small-00799,0,251,251,93,93,False,False,False,False,False,4,fold-4,small-group-00799,0.898217618,0.976282954,0.545531094,3,0.045531094,0,bằng,Thay đổi cả hai phía,,False,FN,,True,1,,False
+small-00823,0,181,224,78,99,False,False,False,False,False,18,fold-4,small-group-00501,0.858904481,0.979335606,0.582890486,3,0.082890486,43,dài hơn,Chỉ thêm,,False,FN,,False,5,,False
+small-00866,0,422,419,138,137,False,True,False,False,False,2,fold-4,small-group-00791,0.923390567,0.666561961,0.566024405,3,0.066024405,-3,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,2,,False
+small-00867,0,181,181,78,78,False,False,False,False,False,2,fold-4,small-group-00501,0.898128986,0.825431824,0.653455983,3,0.153455983,0,bằng,Thay đổi cả hai phía,,False,FN,,False,5,,False
+small-00879,0,263,236,80,69,False,True,False,False,False,11,fold-4,small-group-00311,0.985720634,0.991816580,0.766684933,3,0.266684933,-27,ngắn hơn,Chỉ xóa,,True,FN,,False,4,,False
+small-00889,0,317,322,96,94,False,False,False,False,False,12,fold-4,small-group-00121,0.935738325,0.814906597,0.639420395,3,0.139420395,5,dài hơn,Thay đổi cả hai phía,,False,FN,,False,1,,False
+small-00943,0,167,136,49,39,False,True,False,False,False,4,fold-4,small-group-00584,0.737914264,0.907251000,0.580931169,3,0.080931169,-31,ngắn hơn,Chỉ xóa,,True,FN,,False,2,,False
+small-00959,0,879,495,275,149,False,True,False,False,False,127,fold-4,small-group-00959,0.987597048,0.988776982,0.586554553,3,0.086554553,-384,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-01050,0,273,176,100,62,False,True,False,False,False,34,fold-4,small-group-00699,0.987357974,0.982004344,0.584484028,3,0.084484028,-97,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,4,,False
+small-01061,0,299,176,107,62,False,True,False,False,False,41,fold-4,small-group-00699,0.987466514,0.983872950,0.578193102,3,0.078193102,-123,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,4,,False
+small-01091,0,406,544,132,172,False,False,False,False,False,30,fold-4,small-group-01091,0.861943007,0.959988594,0.596136749,3,0.096136749,138,dài hơn,Chỉ thêm,,False,FN,,False,1,,False
+small-01127,0,263,219,80,61,False,True,False,False,False,21,fold-4,small-group-00311,0.986490488,0.992744088,0.764827621,3,0.264827621,-44,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,4,,False
+small-01136,0,189,174,64,58,False,True,False,False,False,6,fold-4,small-group-01136,0.976899445,0.882060051,0.527208887,3,0.027208887,-15,ngắn hơn,Thay đổi cả hai phía,,True,FN,,True,1,,False
+small-01183,0,263,263,80,80,False,False,False,False,False,4,fold-4,small-group-00311,0.899032414,0.940450609,0.748477513,3,0.248477513,0,bằng,Thay đổi cả hai phía,,False,FN,,False,4,,False
+small-00019,1,293,292,98,98,False,True,False,False,False,2,fold-5,small-group-00019,0.437905490,0.049783688,0.374788599,3,0.062094510,-1,ngắn hơn,Thay đổi cả hai phía,small-00417,False,FP,,False,2,small-00417 · Correct · 3/3 sai,False
+small-00061,1,175,682,52,228,False,False,False,False,False,100,fold-5,small-group-00061,0.308262587,0.222861528,0.256431231,3,0.191737413,507,dài hơn,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00067,1,257,258,85,85,False,False,False,False,False,2,fold-5,small-group-00067,0.437905192,0.035729509,0.342903201,3,0.062094808,1,dài hơn,Thay đổi cả hai phía,small-01130,True,FP,,False,1,small-01130 · Overfitting · 0/3 sai,False
+small-00117,1,156,728,57,232,False,False,False,False,False,111,fold-5,small-group-00117,0.308262557,0.022748679,0.297864977,3,0.191737443,572,dài hơn,Chỉ thêm,small-00452,True,FP,,False,1,small-00452 · Correct · 2/3 sai,False
+small-00183,1,362,364,123,124,False,False,False,False,False,1,fold-5,small-group-00183,0.400528491,0.333275646,0.331027588,3,0.099471509,2,dài hơn,Chỉ thêm,small-00535,True,FP,,False,4,small-00535 · Correct · 3/3 sai,False
+small-00200,1,188,199,66,69,False,False,False,False,False,7,fold-5,small-group-00200,0.352249801,0.004198796,0.494902927,3,0.005097073,11,dài hơn,Thay đổi cả hai phía,,True,FP,,True,1,,False
+small-00238,1,291,287,110,108,False,True,False,False,False,2,fold-5,small-group-00238,0.459650666,0.003125602,0.291322887,3,0.040349334,-4,ngắn hơn,Chỉ xóa,small-00386,False,FP,,True,2,small-00386 · Correct · 3/3 sai,False
+small-00300,1,402,402,124,124,False,False,False,False,False,4,fold-5,small-group-00300,0.437905550,0.043959115,0.439934725,3,0.060065275,0,bằng,Thay đổi cả hai phía,,True,FP,,False,1,,False
+small-00364,1,137,154,63,69,False,False,False,False,False,6,fold-5,small-group-00364,0.314841241,0.003148026,0.295373304,3,0.185158759,17,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00381,1,312,338,97,106,False,False,False,False,False,9,fold-5,small-group-00159,0.306260020,0.269506276,0.409267367,3,0.090732633,26,dài hơn,Chỉ thêm,small-00159,True,FP,,False,1,small-00159 · Correct · 1/3 sai,False
+small-00386,1,287,291,108,110,False,False,False,False,False,2,fold-5,small-group-00238,0.372783154,0.002034688,0.287151421,3,0.127216846,4,dài hơn,Chỉ thêm,small-00238,True,FP,,False,2,small-00238 · Correct · 3/3 sai,False
+small-00414,1,181,178,78,74,False,True,False,False,False,5,fold-5,small-group-00414,0.472356528,0.014772223,0.417021739,3,0.027643472,-3,ngắn hơn,Thay đổi cả hai phía,,False,FP,,True,2,,False
+small-00417,1,292,293,98,98,False,False,False,False,False,2,fold-5,small-group-00019,0.437905550,0.052142009,0.373407992,3,0.062094450,1,dài hơn,Thay đổi cả hai phía,small-00019,True,FP,,False,2,small-00019 · Correct · 3/3 sai,False
+small-00429,1,181,207,78,90,False,False,False,False,False,11,fold-5,small-group-00414,0.305601090,0.003988853,0.361975921,3,0.138024079,26,dài hơn,Chỉ thêm,,True,FP,,False,2,,False
+small-00441,1,238,308,109,136,False,False,False,False,False,27,fold-5,small-group-00441,0.308090717,0.045206226,0.320631193,3,0.179368807,70,dài hơn,Chỉ thêm,,True,FP,,False,3,,False
+small-00444,1,238,291,109,128,False,False,False,False,False,19,fold-5,small-group-00441,0.307218224,0.034374040,0.327625134,3,0.172374866,53,dài hơn,Chỉ thêm,,True,FP,,False,3,,False
+small-00448,1,238,315,109,140,False,False,False,False,False,30,fold-5,small-group-00441,0.308195442,0.053657118,0.316088008,3,0.183911992,77,dài hơn,Chỉ thêm,,True,FP,,False,3,,False
+small-00457,1,202,202,65,65,False,False,False,False,False,2,fold-5,small-group-00146,0.437904954,0.002671965,0.205331555,3,0.062095046,0,bằng,Thay đổi cả hai phía,small-00146,True,FP,,False,3,small-00146 · Correct · 3/3 sai,False
+small-00471,1,202,206,65,67,False,False,False,False,False,4,fold-5,small-group-00146,0.372781307,0.002216131,0.193037073,3,0.127218693,4,dài hơn,Thay đổi cả hai phía,,True,FP,,False,3,,False
+small-00472,1,364,366,124,125,False,False,False,False,False,3,fold-5,small-group-00183,0.400528461,0.310409367,0.322077134,3,0.099471539,2,dài hơn,Thay đổi cả hai phía,,True,FP,,False,4,,False
+small-00474,1,364,368,124,126,False,False,False,False,False,4,fold-5,small-group-00183,0.372782707,0.258499652,0.316168196,3,0.127217293,4,dài hơn,Thay đổi cả hai phía,,True,FP,,False,4,,False
+small-00486,1,195,233,78,93,False,False,False,False,False,15,fold-5,small-group-00486,0.306308001,0.006129020,0.227658436,3,0.193691999,38,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00526,1,185,354,56,117,False,False,False,False,False,51,fold-5,small-group-00526,0.308260351,0.029708410,0.348163125,3,0.151836875,169,dài hơn,Chỉ thêm,,True,FP,,False,1,,False
+small-00535,1,364,362,124,123,False,True,False,False,False,1,fold-5,small-group-00183,0.450714022,0.473094463,0.333848808,3,0.026905537,-2,ngắn hơn,Chỉ xóa,small-00183,False,FP,,True,4,small-00183 · Correct · 3/3 sai,False
+small-00698,0,230,136,82,50,False,True,False,False,False,26,fold-5,small-group-00698,0.751958489,0.835893571,0.592988419,3,0.092988419,-94,ngắn hơn,Chỉ xóa,,True,FN,,False,2,,False
+small-00750,0,270,93,106,26,False,True,False,False,False,77,fold-5,small-group-00750,0.758601725,0.975464463,0.646066396,3,0.146066396,-177,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00801,0,230,150,82,56,False,True,False,False,False,25,fold-5,small-group-00698,0.746418357,0.735258222,0.587318750,3,0.087318750,-80,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,2,,False
+small-00880,0,362,4,104,4,False,True,False,False,False,69,fold-5,small-group-00880,0.757311642,0.681453407,0.616600517,3,0.116600517,-358,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-00952,0,536,229,210,84,False,True,False,False,False,87,fold-5,small-group-00952,0.758614540,0.984398961,0.606042687,3,0.106042687,-307,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-00977,0,482,281,168,100,False,True,False,False,False,58,fold-5,small-group-00343,0.758515358,0.994805038,0.598436681,3,0.098436681,-201,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,1,,False
+small-01005,0,318,228,98,68,False,True,False,False,False,25,fold-5,small-group-01005,0.750102758,0.983582795,0.629023714,3,0.129023714,-90,ngắn hơn,Chỉ xóa,,True,FN,,False,1,,False
+small-01113,0,361,283,116,91,False,True,False,False,False,22,fold-5,small-group-00732,0.744130135,0.751483500,0.667324006,3,0.167324006,-78,ngắn hơn,Thay đổi cả hai phía,,True,FN,,False,2,,False

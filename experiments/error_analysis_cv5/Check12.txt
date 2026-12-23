@@ -1,0 +1,23 @@
+small-00732 | abc,4 | -1 -> StringIndexOutOfBoundsException | PASS
+small-00453 | abc,3 | -1 -> 3 | PASS
+small-00453 | abc,4 | -1 -> -1 | PASS
+small-00705 | 6,0 | 1 -> 1 | PASS
+small-00705 | 0,6 | 1 -> continue | PASS
+small-00007 | 5,3 | false -> true | PASS
+small-00007 | 3,3 | false -> false | PASS
+small-00647 | 0,7 | false -> true | PASS
+small-00647 | 7,0 | false -> false | PASS
+small-00647 | NaN,NaN | true -> false | PASS
+small-00146 | null | return -> NullPointerException | PASS
+small-00146 | 2 rows | rows=2 -> return | PASS
+small-00900 | org.demo | 3 -> -1 | PASS
+small-00110 | skip=true | true -> false | PASS
+small-00110 | skip=false | true -> true | PASS
+small-00930 | A+U+1F600+B,pos=1 | 3 -> 2 | PASS
+small-00930 | ABCD,pos=1 | 2 -> 2 | PASS
+small-00446 | abc,5 | 5 -> 3 | PASS
+small-00446 | abc,2 | 2 -> 2 | PASS
+small-01092 | 0.8,1.2,0,0.1 | 0.95 -> 0.5499999999999999 | PASS
+small-00533 | null in search | NullPointerException -> 6 | PASS
+small-00533 | null in replacement | NullPointerException -> 0 | PASS
+22 local checks passed for 12 samples.

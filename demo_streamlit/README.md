@@ -29,6 +29,8 @@ Trình khởi động ưu tiên `APPT_DEMO_PYTHON`, sau đó tìm `.venv` trong 
 ## Kết quả nghiên cứu
 
 - **5-fold · 23/12** hiển thị trung bình ± độ lệch chuẩn, biểu đồ từng fold và số lỗi gộp trên 1.183 mẫu. Chọn chỉ số, mở phần tra cứu để lọc theo mô hình, fold, loại lỗi hoặc ID. Nút tải CSV xuất toàn bộ 3.549 dự đoán.
+- **152 lỗi chung** cho phép lọc theo fold, hướng sai, kiểu sửa, đặc điểm và ID. Chọn **12 mẫu chuyên sâu** hoặc tìm `00732` rồi `00453` để đối chiếu hai cách xử lý vị trí cuối dòng. Mở mã gốc và xem kết quả kiểm thử Java rút gọn ngay dưới điểm của ba mô hình.
+- **EDA Small – Large** so sánh số mẫu, nhãn, token và tỷ lệ mã ngắn đi. Đổi đại lượng trên biểu đồ. Xem đối chứng độ dài và tải các ID test Large để phân tích sau khi chốt mô hình. [Phương pháp và dữ liệu](../experiments/error_analysis_cv5/README.md).
 - **177 mẫu · 17/12** giữ bảng điểm cũ, ma trận nhầm lẫn, ROC và bộ lọc dự đoán.
 - **Đối chiếu** đặt Accuracy, Recall và F1 của hai thí nghiệm cạnh nhau. Các bộ chia khác nhau nên không dùng chênh lệch này làm mức tăng chất lượng.
 
@@ -47,7 +49,7 @@ Có thể chọn bất kỳ ID test nào hoặc nhập hai đoạn Java. Ứng d
 
 ## Kiểm tra
 
-Dùng Python của môi trường demo từ thư mục gốc. Bài kiểm tra CPU so sánh 5 mẫu cho mỗi mô hình với Kaggle, sai số cho phép là 0,0001. Bài kiểm tra giao diện cần máy chủ đang chạy và Microsoft Edge.
+Dùng Python của môi trường demo từ thư mục gốc. Chạy `python demo_streamlit/test_error_views.py` để kiểm tra hai mục mới và chuyển lại kết quả cũ mà không cần checkpoint. Bài kiểm tra CPU so sánh 5 mẫu cho mỗi mô hình với Kaggle, sai số cho phép là 0,0001. Bài kiểm tra giao diện cần máy chủ đang chạy và Microsoft Edge.
 
 ```powershell
 .\.venv\Scripts\python.exe demo_streamlit/verify_demo.py

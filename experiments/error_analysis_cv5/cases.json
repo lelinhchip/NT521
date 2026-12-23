@@ -1,0 +1,98 @@
+{
+  "small-00732": [
+    "Kiểm tra vị trí cuối dòng",
+    "Bỏ luôn điều kiện giới hạn chỉ số",
+    "LINE && 0 <= p && p < s.length()",
+    "s != null",
+    "Với s = “abc”, p = 4 và đúng loại LINE, bản cũ bỏ qua vòng lặp. Bản mới gọi charAt(3) trên chuỗi chỉ có ba ký tự và phát sinh StringIndexOutOfBoundsException.",
+    "Kiểm tra null có vẻ bảo vệ chuỗi, nhưng chưa bảo vệ chỉ số. Muốn thấy lỗi phải nối điều kiện bên ngoài với lần đọc ký tự ở vòng lặp bên trong. Cả ba mô hình đều chấp nhận bản vá này."
+  ],
+  "small-00453": [
+    "Kiểm tra vị trí cuối dòng",
+    "Cho phép con trỏ đứng ngay cuối dòng",
+    "LINE && 0 <= p && p < s.length()",
+    "LINE && 0 <= p && p <= s.length()",
+    "Vẫn với “abc”, p = 3 nay cho phép vòng lặp chạy. Điều kiện i < p chỉ đọc các vị trí 0, 1, 2. Với p = 4, cả hai phiên bản đều bỏ qua vòng lặp.",
+    "Dấu bằng mở đúng một vị trí hợp lệ vì p là điểm dừng, không phải chỉ số được đọc. Mẫu 00038 đảo chiều thay đổi và cũng mang nhãn Correct. Cần xem mã gốc khi diễn giải hai nhãn này."
+  ],
+  "small-00705": [
+    "Điều kiện biên và tính đối xứng",
+    "Ước chung lớn nhất vẫn sai khi v bằng 0",
+    "abs(u) <= 1 || abs(v) <= 1",
+    "abs(u) == 1 || abs(v) <= 1",
+    "Với (6, 0), cả hai bản trả về 1 ngay, trong khi ƯCLN phải là 6. Đổi thành (0, 6), bản mới đi tiếp. Đoạn trích không cho biết kết quả cuối của nhánh đi tiếp.",
+    "Điều kiện mới chỉ sửa phía u và phá tính đối xứng của nhánh trả về sớm. Ba biến thể khác cùng nhóm 00311 cũng bị bỏ sót. Đảo hai đối số là phép thử quan trọng ở đây."
+  ],
+  "small-00007": [
+    "Điều kiện biên và tính đối xứng",
+    "Khoảng rỗng dù hai chỉ số đều dương",
+    "endIndex < 0",
+    "endIndex < 0 || endIndex < startIndex",
+    "Với start = 5, end = 3, điều kiện cũ là false, điều kiện mới là true. Khi start = end = 3, cả hai đều là false, nên khoảng gồm một phần tử vẫn được giữ.",
+    "Điều kiện bổ sung mô tả quan hệ giữa hai đầu mút. Nếu chỉ xét dấu của end thì bỏ qua khoảng đảo thứ tự. Nhóm 00007 có năm biến thể bị báo nhầm, kể cả cách viết phủ định ở 00427."
+  ],
+  "small-00647": [
+    "Khi nào cần xem lại nhãn?",
+    "Hàm so sánh cho hai kết quả khi đảo đối số",
+    "(isNaN(x) && isNaN(y)) || x == y",
+    "x == 0.0 || x == y",
+    "Với (0, 7), kết quả đổi từ false sang true. Với (7, 0), cả hai đều trả false. Hai giá trị NaN vốn cho true nay cho false.",
+    "Chỉ riêng cặp (0, 7) đã cho thấy phép so sánh mới mất tính đối xứng. Cần kiểm thử cả hai thứ tự. Cặp NaN là thay đổi hành vi bổ sung, phụ thuộc quy ước của thư viện."
+  ],
+  "small-00146": [
+    "Khi nào cần xem lại nhãn?",
+    "Đảo điều kiện null nhưng giữ nguyên lệnh đọc",
+    "if (dataset == null) return result",
+    "if (dataset != null) return result",
+    "Với dataset = null, bản trước trả về sớm. Bản sau đi tiếp tới getRowCount() và phát sinh NullPointerException. Với dữ liệu hai dòng, bản sau trả về trước khi đọc.",
+    "Mẫu 00457 đảo đúng hai vế của 00146. Cả hai cùng nhãn Correct và cùng bị báo nhầm. Hãy kiểm tra chiều trích xuất và đặc tả trước khi quy lỗi cho mô hình. Phân tích giữ nguyên nhãn."
+  ],
+  "small-00900": [
+    "Đối số API và cờ cấu hình",
+    "Tìm nhầm ký tự trong tên định danh",
+    "namespace.indexOf('.')",
+    "namespace.indexOf(0, '.')",
+    "Với “org.demo”, bản trước tìm thấy dấu chấm ở vị trí 3. Bản sau trả về −1 và sẽ đi vào nhánh xử lý trường hợp không tìm thấy dấu chấm.",
+    "Trong lời gọi hai đối số này, Java tìm ký tự có mã 0 từ vị trí 46, là giá trị số của dấu chấm. Số 0 không còn mang nghĩa vị trí bắt đầu. Fine-tune vẫn cho điểm Correct trên 0,99."
+  ],
+  "small-00110": [
+    "Đối số API và cờ cấu hình",
+    "Tôn trọng tùy chọn bỏ qua các bước xử lý",
+    "needsManagement() && closurePass",
+    "needsManagement() && !skipAllPasses && closurePass",
+    "Khi needsManagement và closurePass đều đúng, bật skipAllPasses làm điều kiện đổi từ true sang false. Khi tắt cờ này, cả hai phiên bản đều đi vào nhánh.",
+    "Cần đọc tên cờ và phép phủ định cùng lúc. Dự đoán TF-IDF ở sát ngưỡng, còn Frozen cho điểm Correct dưới 0,05. Mức độ nghiêng về cùng một nhãn rất khác nhau."
+  ],
+  "small-00930": [
+    "Chỉ số chuỗi và ký tự Unicode",
+    "Lấy độ rộng ký tự ở đầu chuỗi cho mọi bước",
+    "pos += charCount(codePointAt(input, pos))",
+    "pos += charCount(codePointAt(input, 0))",
+    "Trên chuỗi gồm A, U+1F600 và B, bắt đầu ở pos = 1. Bản cũ đến 3, bản mới đến 2, giữa cặp surrogate của U+1F600. Trên “ABCD” cả hai đều đến 2.",
+    "Thử toàn ký tự ASCII sẽ che khuất lỗi này. Phải thay đổi độ rộng ký tự giữa đầu chuỗi và vị trí hiện tại. Fine-tune cho điểm Correct trên 0,99 dù bước nhảy sai."
+  ],
+  "small-00446": [
+    "Chỉ số chuỗi và ký tự Unicode",
+    "Giới hạn giá trị lower theo độ dài chuỗi",
+    "lower (unchanged)",
+    "if (lower > str.length()) lower = str.length()",
+    "Với “abc” và lower = 5, giá trị sau bước này giảm về 3. Với lower = 2, cả hai đều giữ 2. Mã gốc đã kiểm tra null trước vị trí được sửa.",
+    "Điều kiện mới xử lý riêng đầu vào vượt độ dài. Nó có thể hữu ích khi lower là mốc cắt. Chưa thể kết luận mọi thao tác dùng giá trị 3 đều an toàn, vì charAt(3) vẫn vượt biên."
+  ],
+  "small-01092": [
+    "Sai số số học và dữ liệu thiếu",
+    "Mất phần thập phân trong bước tìm nghiệm",
+    "0.5 * (x0 + x1 - tolerance)",
+    "0.5 * ((int) x0 + x1 - tolerance)",
+    "Ở nhánh x = x1, đặt x0 = 0,8 và x1 = 1,2. Với rtol = 0, atol = 0,1, giá trị mới của x0 thay đổi từ 0,95 sang xấp xỉ 0,55.",
+    "Ép kiểu biến 0,8 thành 0 trước khi tính trung bình, làm lệch điểm đánh giá 0,4. Đoạn trích cho thấy sai khác số học. Muốn kết luận về hội tụ phải chạy toàn bộ thuật toán."
+  ],
+  "small-00533": [
+    "Sai số số học và dữ liệu thiếu",
+    "Bỏ qua cặp thiếu dữ liệu rồi tiếp tục",
+    "greater = repl[i].length() - search[i].length()",
+    "if (search[i] == null || repl[i] == null) continue",
+    "Với search = [null, “a”], repl = [“x”, “abc”], bản cũ phát sinh NullPointerException. Bản mới bỏ qua cặp đầu và cộng 3 × (3 − 1) = 6 vào biến tăng kích thước.",
+    "Nhánh mới đặt trước phép tính cũ. Nó bỏ qua đúng một cặp, vẫn giữ công việc còn lại. Phép thử xác nhận hành vi vòng lặp với null ở mỗi phía, chưa kiểm chứng toàn bộ hàm thay chuỗi."
+  ]
+}
