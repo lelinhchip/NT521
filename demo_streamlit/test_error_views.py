@@ -18,7 +18,13 @@ def main():
             assert value in output, value
 
     def switch(name):
-        app.radio(key="research_view").set_value(name).run()
+        if name in ("177 mẫu · 17/12", "Large · 23/12"):
+            app.radio(key="history_view").set_value(name).run()
+        elif name in ("EDA Small – Large", "Đối chiếu"):
+            app.radio(key="research_view").set_value("EDA và đối chiếu").run()
+            app.radio(key="eda_view").set_value(name).run()
+        else:
+            app.radio(key="research_view").set_value(name).run()
         check()
 
     def size(n):

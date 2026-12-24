@@ -67,8 +67,9 @@ Bộ chia cũ có 829 mẫu train, 177 validation và 177 test. Demo trực ti�
 
 Trên Windows đã cài môi trường, mở [Run_APPT.cmd](Run_APPT.cmd) để chạy [demo Streamlit](demo_streamlit/README.md).
 
-- **Kết quả nghiên cứu** gồm Small 5-fold, Learning rate, Large, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu với APPT.
-- **Duyệt bản vá** chạy trên CPU với checkpoint ngoài Git. Chọn mẫu A rồi bấm **Phân tích**.
+- **Duyệt bản vá** cho phép tìm theo ID trong 1.183 mẫu Small hoặc 9.939 mẫu Large. Bốn thẻ hiển thị dự đoán 5-fold đã lưu. Bật **Mở nhãn thật** để xem mô hình nào đúng.
+- **Small · CPU trực tiếp** và **Nhập mã Java** dùng checkpoint ngày 17/12 ngoài Git. Sau khi bấm **Phân tích**, mở **Bên trong mô hình** để xem quá trình suy luận.
+- **Kết quả nghiên cứu** gồm Small và Large 5-fold, Learning rate, 152 lỗi chung, EDA và đối chiếu với APPT. Hai lần chia tập cố định nằm trong **Lịch sử thực nghiệm**.
 
 ## Tài liệu
 
