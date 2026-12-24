@@ -1,0 +1,55 @@
+{
+  "mode": "full",
+  "protocol": "NT521-Large-Public-9939-grouped-70-10-20-v1",
+  "model_commit": "dd048f3e0cf618c29a652326b9d16631bac2e464",
+  "n": 9939,
+  "seed": 42,
+  "epochs": 10,
+  "batch": 4,
+  "max_length": 512,
+  "amp": true,
+  "encoder": "google-bert/bert-base-uncased",
+  "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "weights": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+  "head": {
+    "splicingMethod": "cat",
+    "no_pretrain": false,
+    "freeze_bert": false,
+    "no_lstm": false,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "num_classes": 1,
+    "sequence_pooling": "packed_last"
+  },
+  "bert_lr": 1e-05,
+  "head_lr": 5e-05,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "positive_class": 0,
+  "threshold": 0.5,
+  "selection": "max val macro-F1, min val BCE, earliest",
+  "packages": [
+    "transformers==4.55.4",
+    "tokenizers==0.21.4",
+    "huggingface-hub==0.34.4",
+    "safetensors==0.6.2"
+  ],
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "data_sha256": "416c4e80052411bf7dd3c10d67ee35df816d1305c8b1fd54cf1c819610240a8b",
+  "fold_sha": {
+    "1": "22da7ac59276803980d3f660ae16f98fb4598351a469f1ab2c3c93678c747e6c",
+    "2": "6c892df9693711ba312fc00450faf20af0e65dd09a896fa92042b6f664cbcae9",
+    "3": "fef8337d4aa838008158c21d9718a9b3238ee83a4c87af5e6356ce32edbd0096",
+    "4": "d08d656f01abdcaeabfed0be0c7d84ed6787971937ff16c2e3f6944d2ed3182a",
+    "5": "ad73de3b097eb892fb928fd2a645ade9cfc94c2c19f2b88d98a84a4b156c6cd4"
+  },
+  "sources": {
+    "Model.py": "0146a2069025604737058d35da3f62083b33441634f9ada25e82715189b8f453",
+    "encode.py": "7ad52035752cb816121befea1ea7e4a7e37592210aaf44c02a751ec53ee2989b",
+    "metrics.py": "95deee8a567094d0aa3369030a27a18f55e322359c7b35877c9e0be20857de9a",
+    "worker.py": "aa94321ae7085bf4f032104e28a347c67f016abe1d73ba1d00c45f685b15d48e"
+  }
+}

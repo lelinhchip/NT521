@@ -1,0 +1,16 @@
+﻿dataset,source,model,protocol,accuracy_pct,precision_pct,recall_pct,f1_pct,roc_auc_pct
+Small,APPT VII,no-fine-tuning,5-fold,69.63,67.67,81.35,71.54,71.77
+Small,NT521,frozen,grouped-5-fold,69.06,70.20,76.23,72.87,74.71
+Small,APPT VII,APPT,5-fold,79.72,80.84,83.17,81.76,82.55
+Small,NT521,fine-tune,grouped-5-fold,65.01,67.91,69.14,68.33,68.68
+Small,NT521,fine-tune-bert1e-5,grouped-5-fold,70.08,70.95,76.85,73.75,76.32
+Small,NT521,tfidf,grouped-5-fold,69.40,71.77,72.68,72.17,75.42
+Large,APPT VII,no-fine-tuning,5-fold,98.29,98.72,97.74,98.23,99.74
+Large,NT521,frozen,grouped-holdout,98.73,98.75,98.62,98.69,99.79
+Large,APPT VII,APPT,5-fold,99.13,99.09,99.13,99.11,99.86
+Large,NT521,fine-tune,grouped-holdout,95.31,99.54,90.73,94.93,99.14
+Large,NT521,tfidf-cpu,grouped-holdout,92.89,88.90,97.51,93.01,98.20
+Large,NT521 CV5,tfidf,grouped-5-fold,93.02,89.21,97.41,93.12,98.45
+Large,NT521 CV5,frozen,grouped-5-fold,98.42,98.81,97.93,98.36,99.80
+Large,NT521 CV5,fine-tune,grouped-5-fold,97.24,97.79,96.56,97.13,99.46
+Large,NT521 CV5,fine-tune-bert1e-5,grouped-5-fold,98.90,99.01,98.73,98.87,99.88

@@ -180,7 +180,7 @@ with review:
 with inside:
     inspect_model(results)
 with report:
-    view = st.radio("Bộ kết quả", ["Small · 5-fold", "Learning rate", "Large · 23/12", "152 lỗi chung", "EDA Small – Large",
+    view = st.radio("Bộ kết quả", ["Small · 5-fold", "Learning rate", "Large · 5-fold", "Large · 23/12", "152 lỗi chung", "EDA Small – Large",
                                   "177 mẫu · 17/12", "Đối chiếu"],
                     horizontal=True, key="research_view", label_visibility="collapsed")
     try:
@@ -189,6 +189,9 @@ with report:
         elif view == "Learning rate":
             from cv5_ui import learning_rate_view
             learning_rate_view()
+        elif view == "Large · 5-fold":
+            from large_cv5_ui import large_cv5
+            large_cv5()
         elif view == "Large · 23/12":
             from large_ui import large_view
             large_view()

@@ -1,0 +1,14 @@
+{
+  "member": "data_code_large.pkl",
+  "sha256": "8b2c92f2822f886d00e41930d93dbeef757ad0b1cef5bce514251bbe58242d5e",
+  "origin": "https://raw.githubusercontent.com/lelinhchip/NT521/main/dataset/Large/data_code_large.pkl",
+  "dataset": "Large Public 9939",
+  "n": 9939,
+  "counts": {
+    "1": 5118,
+    "0": 4821
+  },
+  "unique_pairs": 9629,
+  "conflicting_pairs": 0,
+  "data_sha256": "416c4e80052411bf7dd3c10d67ee35df816d1305c8b1fd54cf1c819610240a8b"
+}

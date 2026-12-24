@@ -41,7 +41,7 @@ def comparison(holdout):
         rows.append([name, *pairs])
     compact_table(["Mô hình", "Acc · 177", "Acc · 5-fold", "Recall · 177", "Recall · 5-fold",
                    "F1 · 177", "F1 · 5-fold"], rows)
-    st.caption("Fine-tune 1e-5 chỉ chạy trên Small 5-fold. Demo trực tiếp dùng checkpoint 17/12. "
+    st.caption("Fine-tune 1e-5 đã chạy 5-fold trên Small và Large Public. Demo trực tiếp dùng checkpoint 17/12. "
                "Các tập test khác nhau nên không dùng chênh lệch giữa hai cột để đo mức cải thiện.")
 
 
@@ -163,18 +163,23 @@ def paper_view():
     dataset = st.radio("Bộ dữ liệu APPT", ["Small", "Large"], key="paper_set", horizontal=True)
     names = {**CV_NAMES, "tfidf-cpu": "TF-IDF + LR", "no-fine-tuning": "Bỏ fine-tuning", "APPT": "APPT"}
     table = []
-    for r in read_csv(PAPER):
+    from large_cv5_ui import DATA
+    paper = DATA / "paper_comparison.csv"
+    for r in read_csv(paper):
         if r["dataset"] == dataset:
             values = [r[k+"_pct"].replace(".", ",")+"%" for k in HEADERS if k != "macro_f1"]
-            table.append([r["source"]+" · "+names[r["model"]], *values])
+            title = names[r["model"]]
+            if dataset == "Large" and r["protocol"] == "grouped-holdout" and r["model"] == "fine-tune":
+                title = "Fine-tune ngày 23/12"
+            table.append([r["source"]+" · "+title, *values])
     compact_table(["Nguồn · mô hình", "Accuracy", "Precision", "Recall", "F1", "ROC-AUC"],
-                  table, "NT521 · Fine-tune 1e-5" if dataset == "Small" else None)
+                  table, "NT521 · Fine-tune 1e-5" if dataset == "Small" else "NT521 CV5 · Fine-tune 1e-5")
     if dataset == "Small":
         st.write("Fine-tune 1e-5 thấp hơn APPT đầy đủ 9,64 điểm Accuracy và 8,01 điểm F1. "
                  "Hai bên cùng dùng 1.183 mẫu và 5 fold. Chưa xác nhận các ID trong từng fold trùng nhau.")
     else:
-        st.write("Bài báo dùng 49.694 mẫu và 5 fold. Nhóm dùng 9.939 mẫu công khai, "
-                 "chấm trên 1.491 mẫu test cố định. Large chưa có lượt BERT 1e-5.")
+        st.write("Bài báo dùng 49.694 mẫu. Nhóm có 9.939 mẫu Large Public. NT521 là lần chia cố định 1.491 mẫu test, "
+                 "NT521 CV5 là trung bình 5 fold. Fine-tune 1e-5 đạt Accuracy 98,90%. Hai tập dữ liệu khác nhau nên chỉ đối chiếu mô tả.")
     st.caption("Bỏ fine-tuning là biến thể gần nhất với Frozen. Bảng chỉ dùng để tham khảo giữa các quy trình khác nhau. "
                "[Bảng VII của Zhang và cộng sự](https://wssun.github.io/papers/2024-TSE-APPT.pdf#page=13)")
-    st.download_button("Tải bảng đối chiếu APPT", PAPER.read_bytes(), PAPER.name, "text/csv", on_click="ignore")
+    st.download_button("Tải bảng đối chiếu APPT", paper.read_bytes(), paper.name, "text/csv", on_click="ignore")
