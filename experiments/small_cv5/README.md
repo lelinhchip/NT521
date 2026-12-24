@@ -2,7 +2,13 @@
 
 [Trang chính](../../README.md) · [Báo cáo PDF](NT521_APPT_Small_5Fold_Kaggle.pdf) · [Kết quả cũ trên 177 mẫu](../finetune_fix/RESULTS_20261217.md)
 
-## Dữ liệu và cách đánh giá
+## Bổ sung ngày 24/12 · Fine-tune BERT 1e-5
+
+[Phân tích learning rate](lr_20261224_e35a3b2c/README.md) · [Notebook](lr_20261224_e35a3b2c/NT521_Small_5Fold_FineTune_BERT1e-5_Head5e-5_T4x2.ipynb) · [So sánh 4 cấu hình](lr_20261224_e35a3b2c/mean_std_percent.csv) · [Đối chiếu APPT](lr_20261224_e35a3b2c/paper_comparison.csv)
+
+Giảm tốc độ học riêng của BERT xuống 1e-5, giữ BiLSTM và lớp tuyến tính ở 5e-5. Accuracy đạt 70,08%, F1 đạt 73,75%. Bản mới đúng 829 mẫu, bỏ sót 150 và báo nhầm 204. Dùng `python -m experiments.small_cv5.learning_rate` để kiểm tra. Các bảng dưới đây giữ nguyên ba mô hình ngày 23/12.
+
+## Dữ liệu và cách đánh giá ngày 23/12
 
 Ngày 23/12/2026, nhóm chạy TF-IDF + Logistic Regression, APPT Frozen và APPT Fine-tune trên cùng [5 bộ chia](kaggle_20261223/splits) của Small. Có 648 mẫu Overfitting và 535 mẫu Correct. Các đoạn mã trùng nhau sau chuẩn hóa khoảng trắng, kể cả trùng giữa trước và sau sửa, được nối thành 846 nhóm. Mỗi nhóm nằm trọn trong một tập ở từng fold. Cách chia này không đảm bảo tách theo dự án.
 

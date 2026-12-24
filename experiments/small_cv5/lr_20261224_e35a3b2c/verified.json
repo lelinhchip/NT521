@@ -1,0 +1,16 @@
+{
+  "new_model": "fine-tune-bert1e-5",
+  "existing": [
+    "fine-tune",
+    "frozen",
+    "tfidf"
+  ],
+  "folds": 5,
+  "new_oof": 1183,
+  "fixed": 199,
+  "regressed": 139,
+  "config_sha256": "afbad12b46632639555ff3f27eb5e556cd8ebef43cafda4fa2d6cecb73ddcad4",
+  "positive_label": 0,
+  "threshold": 0.5,
+  "sd_ddof": 1
+}

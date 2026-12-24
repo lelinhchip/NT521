@@ -42,8 +42,8 @@ def compare_datasets():
         small = evaluate([int(r["label"]) for r in batch],
                          [r["p_correct"] for r in batch], positive_label=0)
         table.append([name, *[pct(d[k]) for k in ("accuracy", "recall", "f1") for d in (small, large[m])]])
-    st.markdown("#### Small và Large · cùng ba mô hình")
-    st.caption("Small gộp 1.183 dự đoán ngoài tập huấn luyện của 5 fold cho mỗi mô hình. "
+    st.markdown("#### Small và Large · ba cấu hình gốc")
+    st.caption("Fine-tune ở đây dùng BERT 5e-5. Small gộp 1.183 dự đoán ngoài tập huấn luyện của 5 fold cho mỗi mô hình. "
                "Large dùng 1.491 mẫu test cố định. Chênh lệch điểm còn phụ thuộc nguồn và cách chia dữ liệu.")
     compact_table(["Mô hình", "Acc · Small", "Acc · Large", "Recall · Small", "Recall · Large",
                    "F1 · Small", "F1 · Large"], table)

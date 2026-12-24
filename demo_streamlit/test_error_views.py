@@ -25,8 +25,22 @@ def main():
         check()
         assert len(app.dataframe[-1].value) == n, n
 
-    check("69,40 ± 2,36")
+    check("69,40 ± 2,36", "70,08 ± 2,02", "73,75 ± 2,14", "829")
+    for model, n in [("fine-tune-bert1e-5", 150), ("fine-tune", 200), ("frozen", 154), ("tfidf", 177)]:
+        app.selectbox(key="cv_model").set_value(model)
+        app.selectbox(key="cv_kind").set_value("Bỏ sót").run()
+        size(n)
+    switch("Learning rate")
+    check("+12,66", "-1,27", "0,267", "273")
+    app.selectbox(key="lr_metric").set_value("f1").run()
+    check("+15,05")
+    for k in ("val_bce", "train_bce"):
+        app.radio(key="lr_hist").set_value(k).run()
+        check()
     switch("152 lỗi chung")
+    for flag, n in [("1e-5 sửa đúng", 13), ("1e-5 vẫn sai", 139), ("Tất cả", 152)]:
+        app.selectbox(key="err_flag").set_value(flag).run()
+        size(n)
     size(152)
     check("58 / 648", "94 / 535", "0,6683")
     for name, n in [("Có cặp đảo chiều", 28), ("Vượt 512 token", 2),
@@ -78,9 +92,12 @@ def main():
     check("61,02%", "58  ·  TP")
     switch("Đối chiếu")
     check("69,40%", "61,02%", "98,73%", "95,31%", "65,00%")
-    switch("5-fold · 23/12")
+    check("79,72%", "70,08%", "73,75%")
+    app.radio(key="paper_set").set_value("Large").run()
+    check("99,13%", "98,29%")
+    switch("Small · 5-fold")
     check("69,40 ± 2,36")
-    print("PASS: 152 shared errors, 12 Java examples, EDA, Large, holdout and CV5")
+    print("PASS: 4-way CV5, LR, 13/139, 12 Java examples, EDA, Large, holdout and APPT")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,45 @@
+{
+  "protocol": "nt521-small-cv5-bert1e-5-head5e-5-v1",
+  "model": "fine-tune",
+  "original_commit": "dd048f3e0cf618c29a652326b9d16631bac2e464",
+  "reference_commit": "b3c2cbd867d0c2d2b33ab8f8a94f024288cc1a6b",
+  "reference_path": "experiments/small_cv5/kaggle_20261223",
+  "payload_sha256": "234a456e5425e10e20ffdabc6c165a28adc10e01b322a6f05102ad5f30309c72",
+  "splits": {
+    "fold-1": "490d06d3f626ac7ddf374453838732c2ef0780237812904d42b3115aadf2a355",
+    "fold-2": "4e93066376aa0b777f48adaefea9420bf60e90b5b38e95fb066fe66bc43144f4",
+    "fold-3": "26f0cd39d9f42341e5387a8c0456c0b422a1a4e0622ded22632483704f1a9b74",
+    "fold-4": "c38049711638f60c3449b1ab3573ce71dd13d70465e80695135b0791f45b24a9",
+    "fold-5": "d32ccf41dcb361edc362ff989853573376e6b65f881d70205e510c8165c809e3"
+  },
+  "seed": 42,
+  "smoke": false,
+  "epochs": 10,
+  "batch": 4,
+  "length": 512,
+  "optimizer": "AdamW",
+  "lr_bert": 1e-05,
+  "lr_head": 5e-05,
+  "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "bert_files": {
+    "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "selection": "max validation macro-F1, min BCE, earliest",
+  "threshold": 0.5,
+  "positive_label": 0,
+  "code_sha256": {
+    "code/Model.py": "0146a2069025604737058d35da3f62083b33441634f9ada25e82715189b8f453",
+    "experiments/week_1_2/data.py": "58a361e6df91aefd99cb4c23441f3a8f67d9462fae156498ec81fc1f795f371f",
+    "experiments/week_1_2/metrics.py": "95deee8a567094d0aa3369030a27a18f55e322359c7b35877c9e0be20857de9a",
+    "experiments/week_1_2/pilot.py": "01c2c2a2c97c7cddfa2d387c7482282fd2a33293a0bd29a0fd8840a79425d6bb",
+    "launch.py": "ef5b5d36a182b21cd717cc91d00304b93c199383deec467046d1898ff4a0bd4a",
+    "report.py": "45d9755298271231e9f5d6e683d571f1edb0036d901e4a7431e9e542a8e69986",
+    "split.py": "028e95bc47d3c9dc3f4677f72fb883f0789c0312f3126645b5c74be308acdf00",
+    "two_rates.py": "67187967ab0d9896942c8065565cd6b78a7b1aa2a46a16e0f71e9ac017277d23",
+    "worker.py": "b763b34021edb531421ed197b221a9dfd6114b28bc8652becd3920982906a0b6"
+  }
+}

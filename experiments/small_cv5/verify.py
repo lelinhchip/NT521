@@ -37,11 +37,11 @@ def compare(values, saved, name):
                 f"Sai {key} trong {name}")
 
 
-def load_report(root=ROOT):
+def load_report(root=ROOT, *, models=MODELS, split_root=None):
     examples = load_examples()
     tests = {}
     for fold in FOLDS:
-        split = json.loads((root / "splits" / (fold + ".json")).read_text(encoding="utf-8"))["splits"]
+        split = json.loads(((split_root or root / "splits") / (fold + ".json")).read_text(encoding="utf-8"))["splits"]
         require(set(split) == {"train", "val", "test"} and
                 Counter(i for part in split.values() for i in part) == Counter(examples.keys()),
                 f"Sai ID bộ chia {fold}")
@@ -57,7 +57,7 @@ def load_report(root=ROOT):
     grouped = defaultdict(list)
     for r in rows:
         i, m, f = r["id"], r["model"], r["fold"]
-        require(m in MODELS and i in tests.get(f, set()), f"Sai mô hình hoặc fold tại {i}")
+        require(m in models and i in tests.get(f, set()), f"Sai mô hình hoặc fold tại {i}")
         pred = int(float(r["p_correct"]) >= 0.5)
         require(int(r["label"]) == examples[i].label and r["group_id"] == examples[i].group_id
                 and int(r["prediction"]) == pred and int(r["correct"]) == int(pred == examples[i].label),
@@ -66,7 +66,7 @@ def load_report(root=ROOT):
 
     folds = read_csv(root / "per_fold.csv")
     require(Counter((r["model"], r["fold"]) for r in folds) ==
-            Counter((m, f) for m in MODELS for f in FOLDS), "Cần đúng 15 lượt")
+            Counter((m, f) for m in models for f in FOLDS), f"Cần đúng {len(models)*len(FOLDS)} lượt")
     for r in folds:
         key = r["model"], r["fold"]
         subset = grouped[key]
@@ -78,7 +78,7 @@ def load_report(root=ROOT):
     means = read_csv(root / "mean_std.csv")
     pooled = read_csv(root / "oof_metrics.csv")
     for table in (means, pooled):
-        require(Counter(r["model"] for r in table) == Counter(MODELS), "Thiếu hoặc trùng mô hình")
+        require(Counter(r["model"] for r in table) == Counter(models), "Thiếu hoặc trùng mô hình")
     for r in means:
         for k in METRICS:
             values = [float(v[k]) for v in folds if v["model"] == r["model"]]

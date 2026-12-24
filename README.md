@@ -2,7 +2,32 @@
 
 APPT so sánh mã trước và sau sửa để phát hiện bản vá **Overfitting** — bản vá vượt qua kiểm thử nhưng vẫn chưa sửa đúng lỗi.
 
-**[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo 5-fold (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [152 lỗi chung và EDA](experiments/error_analysis_cv5/README.md)
+**[Chạy Streamlit](demo_streamlit/README.md)** · [Báo cáo gốc 23/12 (PDF)](experiments/small_cv5/NT521_APPT_Small_5Fold_Kaggle.pdf) · [Dữ liệu và nhãn](experiments/week_1_2/DATA.md) · [152 lỗi chung và EDA](experiments/error_analysis_cv5/README.md)
+
+## Small · 5-fold theo nhóm · 24/12/2026
+
+**Fine-tune 1e-5 dự đoán đúng 829/1.183 bản vá**, tăng 60 mẫu so với Fine-tune 5e-5. Nhóm chỉ giảm tốc độ học BERT. BiLSTM và lớp tuyến tính giữ 5e-5. Cả bốn cấu hình dùng cùng 846 nhóm mã và 5 bộ chia.
+
+| Mô hình | Accuracy | Precision | Recall | F1 | Macro-F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| **Fine-tune 1e-5** | **70,08 ± 2,02** | 70,95 ± 1,51 | **76,85 ± 3,75** | **73,75 ± 2,14** | **69,45 ± 1,97** | **76,32 ± 2,50** |
+| Fine-tune 5e-5 | 65,01 ± 3,83 | 67,91 ± 4,21 | 69,14 ± 6,64 | 68,33 ± 3,91 | 64,45 ± 4,05 | 68,68 ± 4,94 |
+| Frozen | 69,06 ± 2,89 | 70,20 ± 3,41 | 76,23 ± 7,38 | 72,87 ± 3,20 | 68,25 ± 3,00 | 74,71 ± 4,13 |
+| TF-IDF + LR | 69,40 ± 2,36 | **71,77 ± 1,28** | 72,68 ± 4,92 | 72,17 ± 2,82 | 69,06 ± 2,20 | 75,42 ± 3,50 |
+
+Trung bình ± độ lệch chuẩn mẫu theo %, lớp dương Overfitting (0). Bản 1e-5 bỏ sót ít hơn 50 bản vá sai và giảm 10 cảnh báo nhầm so với bản 5e-5. So với Frozen, lợi thế chỉ là 12 mẫu đúng. Số dự đoán sai với điểm từ 0,90 cho lớp được chọn tăng từ 90 lên 273.
+
+[Ảnh hưởng của learning rate](experiments/small_cv5/lr_20261224_e35a3b2c/README.md) · [Notebook T4 × 2](experiments/small_cv5/lr_20261224_e35a3b2c/NT521_Small_5Fold_FineTune_BERT1e-5_Head5e-5_T4x2.ipynb) · [PDF](experiments/small_cv5/lr_20261224_e35a3b2c/NT521_Small_5Fold_Ket_qua_FineTune_1e-5.pdf) · [4.732 dự đoán](experiments/small_cv5/lr_20261224_e35a3b2c/oof_predictions.csv) · [Kết quả gốc 23/12](experiments/small_cv5/README.md)
+
+### Đối chiếu với APPT trên Small
+
+| Small · đối chiếu Bảng VII | Accuracy | F1 |
+|---|---:|---:|
+| APPT bỏ fine-tuning | 69,63% | 71,54% |
+| APPT đầy đủ | 79,72% | 81,76% |
+| NT521 Fine-tune 1e-5 | 70,08% | 73,75% |
+
+Bản 1e-5 thấp hơn APPT đầy đủ 9,64 điểm Accuracy và 8,01 điểm F1. Cách chia và huấn luyện khác nhau. [Bảng VII](https://wssun.github.io/papers/2024-TSE-APPT.pdf#page=13) · [Đối chiếu đầy đủ Small và Large](experiments/small_cv5/lr_20261224_e35a3b2c/paper_comparison.csv)
 
 ## Large công khai · 23/12/2026
 
@@ -18,23 +43,11 @@ Frozen đúng thêm 87 mẫu so với TF-IDF. Fine-tune báo nhầm ít nhất n
 
 [Báo cáo Large và 3 ca sai chung](experiments/large/results/kaggle_20261223_4c78709c/README.md) · [Bảng so sánh](experiments/large/results/kaggle_20261223_4c78709c/comparison.csv) · [Dự đoán theo ID](experiments/large/results/kaggle_20261223_4c78709c/test_by_id.csv) · [Notebook Kaggle](experiments/large/NT521_APPT_Large_Kaggle.ipynb) · [Bộ chia](experiments/large/fold0.csv) · [TF-IDF gốc](experiments/large/results/baseline_predictions.csv)
 
-## Small · 5-fold theo nhóm · 23/12/2026
-
-1.183 bản vá thuộc 846 nhóm. Mỗi mẫu vào tập test đúng một lần cho mỗi mô hình. Bảng ghi trung bình ± độ lệch chuẩn mẫu theo %, với **Overfitting (0)** là lớp dương.
-
-| Mô hình | Accuracy | Precision | Recall | F1 | Macro-F1 | ROC-AUC |
-|---|---:|---:|---:|---:|---:|---:|
-| TF-IDF + LR | **69,40 ± 2,36** | **71,77 ± 1,28** | 72,68 ± 4,92 | 72,17 ± 2,82 | **69,06 ± 2,20** | **75,42 ± 3,50** |
-| APPT Frozen | 69,06 ± 2,89 | 70,20 ± 3,41 | **76,23 ± 7,38** | **72,87 ± 3,20** | 68,25 ± 3,00 | 74,71 ± 4,13 |
-| APPT Fine-tune | 65,01 ± 3,83 | 67,91 ± 4,21 | 69,14 ± 6,64 | 68,33 ± 3,91 | 64,45 ± 4,05 | 68,68 ± 4,94 |
-
-TF-IDF dự đoán đúng 821 mẫu, Frozen đúng 817. Frozen phát hiện thêm 23 bản vá sai nhưng báo nhầm thêm 27 bản vá đúng so với TF-IDF.
-
-[Phương pháp và kiểm tra](experiments/small_cv5/README.md) · [Điểm từng fold](experiments/small_cv5/kaggle_20261223/per_fold.csv) · [3.549 dự đoán](experiments/small_cv5/kaggle_20261223/oof_predictions.csv)
-
 ## 152 lỗi chung và EDA Small – Large
 
-Trên Small 5-fold, cả ba mô hình cùng sai **152/1.183 mẫu** (12,85%). Nhóm ghi nhận 94 bản vá đúng bị báo nhầm và 58 bản vá Overfitting bị bỏ sót. [12 mẫu chuyên sâu](experiments/error_analysis_cv5/README.md#12-mẫu-chuyên-sâu) thuộc 12 nhóm, có 22 phép thử Java rút gọn.
+Trên Small 5-fold ngày 23/12, TF-IDF, Frozen và Fine-tune 5e-5 cùng sai **152/1.183 mẫu** (12,85%). Nhóm ghi nhận 94 bản vá đúng bị báo nhầm và 58 bản vá Overfitting bị bỏ sót. [12 mẫu chuyên sâu](experiments/error_analysis_cv5/README.md#12-mẫu-chuyên-sâu) thuộc 12 nhóm, có 22 phép thử Java rút gọn.
+
+Fine-tune 1e-5 [sửa đúng 13/152 mẫu](experiments/small_cv5/lr_20261224_e35a3b2c/NT521_Small_152_loi_sau_FineTune.csv). Còn 139 mẫu cả bốn cấu hình cùng sai.
 
 Chỉ xét mã sau có ngắn hơn mã trước, quy tắc học trên train đạt **63,82%** trên Small (gộp 5 fold) và **83,23%** trên Large (1.491 mẫu test). Hai bộ có xu hướng ngược chiều. [Xem phân tích](experiments/error_analysis_cv5/README.md) · [PDF](experiments/error_analysis_cv5/NT521_Phan_tich_152_loi_va_EDA.pdf) · [CSV 152 mẫu](experiments/error_analysis_cv5/NT521_152.csv) · [Tải gói kiểm chứng](experiments/error_analysis_cv5/NT521_Du_lieu_va_kiem_chung.zip)
 
@@ -54,7 +67,7 @@ Bộ chia cũ có 829 mẫu train, 177 validation và 177 test. Demo trực ti�
 
 Trên Windows đã cài môi trường, mở [Run_APPT.cmd](Run_APPT.cmd) để chạy [demo Streamlit](demo_streamlit/README.md).
 
-- **Kết quả nghiên cứu** gồm Small 5-fold, Large, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu.
+- **Kết quả nghiên cứu** gồm Small 5-fold, Learning rate, Large, 152 lỗi chung, EDA Small – Large, bộ 177 mẫu và phần đối chiếu với APPT.
 - **Duyệt bản vá** chạy trên CPU với checkpoint ngoài Git. Chọn mẫu A rồi bấm **Phân tích**.
 
 ## Tài liệu

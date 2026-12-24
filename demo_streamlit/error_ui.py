@@ -7,7 +7,8 @@ import pandas as pd
 import streamlit as st
 
 from analysis_ui import compact_table, dec, label, pct
-from cv5_ui import NAMES, verified_report
+from cv5_ui import NAMES, CV_NAMES, NEW, four_models, verified_report
+from experiments.small_cv5.learning_rate import CASES
 from engine import ROOT
 from experiments.small_cv5.verify import FOLDS, require
 
@@ -16,7 +17,7 @@ BUNDLE = BASE / "NT521_Du_lieu_va_kiem_chung.zip"
 PDF = BASE / "NT521_Phan_tich_152_loi_va_EDA.pdf"
 CSV = BASE / "NT521_152.csv"
 ALL = "Tất cả"
-FLAGS = {ALL: None, "12 mẫu chuyên sâu": "pick", "Có cặp đảo chiều": "reverse",
+FLAGS = {ALL: None, "1e-5 sửa đúng": "fixed", "1e-5 vẫn sai": "still_wrong", "12 mẫu chuyên sâu": "pick", "Có cặp đảo chiều": "reverse",
          "Vượt 512 token": "trunc", "Quy tắc độ dài sai": "contra", "Sát ngưỡng": "near"}
 
 
@@ -44,6 +45,11 @@ def load_errors():
     for model in NAMES:
         require((errors[model] - oof.loc[errors.index, model]).abs().max() < 1e-8,
                 f"Điểm {model} không khớp.")
+    new = pd.DataFrame(four_models()[2])
+    errors[NEW] = new[new.model == NEW].set_index("id").p_correct.astype(float)
+    require(errors[NEW].notna().all(), "Thiếu điểm 1e-5")
+    errors["fixed"] = errors[NEW].ge(.5).eq(errors.label)
+    errors["still_wrong"] = ~errors.fixed
     with ZipFile(BUNDLE) as archive:
         small = json.loads(archive.read("sm.json"))
     code = {i: (small[i]["before"], small[i]["after"], small[i]["delta"]) for i in errors.index}
@@ -65,8 +71,10 @@ def downloads():
 def detail(i, r, case, code):
     st.markdown(f"#### {i} · {r.title or r.op}")
     st.caption(f"{r.fold} · {r.group_id} · {r.error} · Nhãn {label(r.label)} "
-               f"· Cả ba dự đoán {label(1 - r.label)}")
-    compact_table(["Điểm", *NAMES.values()], [["P(Correct)", *[dec(r[m]) for m in NAMES]]])
+               f"· Ba cấu hình cũ dự đoán {label(1 - r.label)}")
+    compact_table(["Điểm", *CV_NAMES.values()], [["P(Correct)", *[dec(r[m]) for m in CV_NAMES]]])
+    st.write("Fine-tune 1e-5 dự đoán **" + label(r[NEW] >= .5) + "** · " +
+             ("Đã sửa đúng" if r.fixed else "Vẫn sai"))
     if case:
         topic, _, before, after, test, note = case
         left, right = st.columns(2)
@@ -93,11 +101,15 @@ def detail(i, r, case, code):
 def common_errors():
     errors, cases, code = load_errors()
     st.markdown("#### 152 lỗi chung trên Small · 5-fold")
-    st.caption("TF-IDF, Frozen và Fine-tune cùng sai trên 152/1.183 mẫu (12,85%). "
+    st.caption("TF-IDF, Frozen và Fine-tune 5e-5 cùng sai trên 152/1.183 mẫu (12,85%). "
                "P(Correct) từ 0,5 trở lên được dự đoán là Correct. Điểm này thuộc lần chạy 5-fold.")
     compact_table(["Phạm vi", "Báo nhầm (FP)", "Bỏ sót (FN)", "Nhóm mã", "Vượt 512 token"],
                   [["Toàn bộ 152 lỗi", "94 / 535 Correct", "58 / 648 Overfitting",
                     errors.group_id.nunique(), int(errors.trunc.sum())]])
+    st.write("Trong 152 lỗi gốc, **13 mẫu** được Fine-tune 1e-5 sửa đúng, **139 mẫu** cả bốn cấu hình cùng sai. "
+             "Nếu thay bản 5e-5 bằng 1e-5 trong bộ ba, có 176 lỗi chung, gồm 139 mẫu này và 37 mẫu khác.")
+    st.download_button("Tải đối chiếu 152 mẫu với bản 1e-5", CASES.read_bytes(), CASES.name,
+                       "text/csv", on_click="ignore")
     a, b, c, d = st.columns([1.5, 1.25, 1, 1.4])
     flag = a.selectbox("Đặc điểm", list(FLAGS), key="err_flag")
     kind = b.selectbox("Hướng sai", [ALL, "FP · Báo nhầm", "FN · Bỏ sót"], key="err_kind")
@@ -123,7 +135,7 @@ def common_errors():
                         format_func=lambda k: k + ("  ★  " + cases[k][1] if k in cases else " · " + rows.at[k, "op"]))
         detail(i, rows.loc[i], cases.get(i), code[i])
         with st.expander(f"Bảng đã lọc · {len(rows)} mẫu · {rows.group_id.nunique()} nhóm"):
-            table = rows[["fold", "error", "group_id", "op", *NAMES]].rename(columns=NAMES)
+            table = rows[["fold", "error", "group_id", "op", *CV_NAMES]].rename(columns=CV_NAMES)
             st.dataframe(table.reset_index(), hide_index=True, width="stretch")
     downloads()
 

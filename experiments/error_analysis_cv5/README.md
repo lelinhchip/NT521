@@ -2,6 +2,8 @@
 
 [Trang chính](../../README.md) · [Báo cáo 12 trang](NT521_Phan_tich_152_loi_va_EDA.pdf) · [152 dự đoán sai chung](NT521_152.csv) · [Gói dữ liệu và mã kiểm chứng](NT521_Du_lieu_va_kiem_chung.zip) · [Streamlit](../../demo_streamlit/README.md)
 
+**Cập nhật 24/12.** Trong 152 lỗi của ba cấu hình gốc, Fine-tune 1e-5 [sửa đúng 13 mẫu](../small_cv5/lr_20261224_e35a3b2c/NT521_Small_152_loi_sau_FineTune.csv). Còn 139 mẫu sai ở cả bốn cấu hình. Nếu thay Fine-tune 5e-5 bằng 1e-5 trong bộ ba, 37 mẫu khác cũng trở thành lỗi chung, nâng tổng lên 176. [Phân tích](../small_cv5/lr_20261224_e35a3b2c/README.md). Danh sách 152 mẫu, 12 ca Java và EDA dưới đây vẫn dùng kết quả 23/12.
+
 ## Bản vá nào bị cả ba mô hình đánh giá sai?
 
 Mỗi ID có một dự đoán ngoài tập huấn luyện (OOF) cho từng mô hình. Đối chiếu [3.549 dự đoán](../small_cv5/kaggle_20261223/oof_predictions.csv) của TF-IDF, Frozen và Fine-tune theo ID, fold, nhóm và nhãn. Ngưỡng P(Correct) là 0,5. Overfitting là lớp dương.
