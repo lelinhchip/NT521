@@ -54,3 +54,14 @@ textarea{font-family:Consolas,monospace!important;font-size:14px!important}
 .result{padding:13px 17px}
 .tbl th,.tbl td{padding:8px 11px}
 }
+
+/* Keep the original code panes and result grid. Highlight edits only. */
+.patch-code{height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px;background:#f3f6f8;border-radius:8px;color:var(--ink);font:14px/1.55 Consolas,monospace}
+.patch-code code{font:inherit;background:transparent;color:inherit;white-space:inherit;padding:0}
+.codepair mark,.patch-code mark{font:inherit;font-weight:700;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.removed{color:#922334;background:#ffe0e3;border-bottom:2px solid #cb485c}
+mark.added{color:#005943;background:#cbf5e5;border-bottom:2px solid #138567}
+.codepair mark{padding:1px 4px}
+.review-note{font-size:14px;line-height:1.55;padding:10px 15px;background:#edf5f4;border-left:3px solid var(--brand);border-radius:5px;color:var(--ink)}
+.review-note b{color:#086658}
+.result .numbers span{white-space:nowrap;font-variant-numeric:tabular-nums}

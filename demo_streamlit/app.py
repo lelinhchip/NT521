@@ -4,11 +4,12 @@ from html import escape
 import streamlit as st
 
 st.set_page_config(page_title="APPT · Duyệt bản vá",page_icon=":material/difference:",layout="wide",initial_sidebar_state="collapsed")
-from engine import CASES, MODELS, Reviewer, benchmark, test_data, validate_pair
+from engine import CASES, MAX_CHARS, MODELS, Reviewer, benchmark, test_data, validate_pair
 from analysis_ui import compact_table, dec, inspect_model, label, pct, research
 
 from cv5_ui import comparison, cross_validation
 from review_data import MODEL_NAMES, reviews
+from patch_preview import LARGE_CASES, LARGE_BRIEFS, LARGE_NOTES, compact_pair, highlighted_pair
 
 st.html(Path(__file__).with_name("style.css"))
 st.html("""<div class="brand"><div><h1><span class="appt">APPT</span>Trợ lý duyệt bản vá</h1>
@@ -35,6 +36,7 @@ SOURCES = {"Small": "Small · 1.183 mẫu", "Large": "Large · 9.939 mẫu", LIV
 ALL_FOUR = "So sánh 4 mô hình"
 plans={"compare":"So sánh hai mô hình",**MODELS}
 brief={
+    **LARGE_BRIEFS,
     A:("line && 0 <= p && p < n","line && 0 <= p && p <= n"),
     B:("line && 0 <= p && p < n","(line && 0 <= p && p < n) || (p == n)"),
     C:("catch (ClassNotFoundException ex) {\n    throw new SerializationException(...);\n}",
@@ -44,24 +46,29 @@ brief={
     E:("case REGULA_FALSI:\n    if (x == x1) { … }\n    break;","case REGULA_FALSI:\n    break;")
 }
 comments={
+    **LARGE_NOTES,
     A:"A giữ điều kiện line và cho phép p bằng độ dài dòng. Hãy so sánh với B trên cùng đoạn gốc.",
     B:"B cho phép vế p == n tự làm điều kiện đúng, kể cả khi line sai. Thử đổi line trong phép thử bên dưới.",
     C:"Bản vá trả lại đối tượng ban đầu khi gặp lỗi. Hãy kiểm tra xem bên gọi có yêu cầu một bản sao độc lập không.",
     D:"Điều kiện 3 == 0 luôn sai nên cả hai nhánh vẽ đều không được chạy.",
     E:"Bản vá bỏ nhánh xử lý khi x == x1. Cần đối chiếu đặc tả của thuật toán tìm nghiệm trước khi kết luận."
 }
+
+
 def case_name(k):
-    return f"{CASES[k]}  ·  {k}" if k in CASES else k
+    title = LARGE_CASES.get(k) or CASES.get(k)
+    return f"{title}  ·  {k}" if title else k
 
 def clear():
     S.pop("output",None)
-    S.pop("reveal",None)
-    S.pop("show_truth",None)
+    # Explicit values reset the browser toggle as well as the Python result.
+    S["reveal"] = False
+    S["show_truth"] = False
 
 def go_to(k):
     clear()
     if S["source"] == CUSTOM:
-        S["source"] = LIVE
+        S["source"] = S.get("return_source", LIVE)
     S["case"] = k
 
 def edit_pair(a,b):
@@ -70,19 +77,58 @@ def edit_pair(a,b):
     S["before"]=a
     S["after"]=b
 
+
+def show_code(before, after):
+    highlight = before != after and st.toggle(
+        "Tô màu thay đổi", value=True, key="highlight_code",
+        help="Đỏ là phần bị bỏ, xanh là phần thêm vào. Tắt để sao chép mã gốc.")
+    snippets = highlighted_pair(before, after) if highlight else (before, after)
+    for col, name, src in zip(st.columns(2), ("Trước vá", "Sau vá"), snippets):
+        col.markdown("**" + name + "**")
+        if highlight:
+            with col:
+                st.html(f'<pre class="patch-code" tabindex="0" aria-label="{name}"><code>{src}</code></pre>')
+        else:
+            col.code(src, language="java", wrap_lines=True, height=190)
+
+
 def result_card(name, detail, score, truth=None):
     good = int(score >= .5)
-    action="Tiếp tục duyệt mã và chạy kiểm thử hồi quy." if good else "Ưu tiên kiểm tra điều kiện biên và hành vi bị bỏ qua."
+    status = ""
     if truth is not None:
-        status = "Đúng" if good == truth else ("Sai · Bỏ sót" if truth == 0 else "Sai · Báo nhầm")
-        action = f"{status} · Nhãn thật {label(truth)}"
+        verdict = "Đúng" if good == truth else ("Sai · Bỏ sót" if truth == 0 else "Sai · Báo nhầm")
+        status = f'<div class="explain">{verdict}</div>'
     st.html(f"""<div class="result">
     <div class="flex"><h4>{name} <span class="epoch"> · {detail}</span></h4>
     <span class="flag {'' if good else 'risk'}">{label(good)}</span></div>
-    <div class="flex numbers"><span>P(Correct) &nbsp; <b class="value">{dec(score)}</b></span>
-    <span>1 − P(Correct) &nbsp; {dec(1-score)}</span></div>
+    <div class="flex numbers"><span>P(Correct) &nbsp; <b class="value">{pct(score)}</b></span>
+    <span>P(Overfitting) &nbsp; <b>{pct(1-score)}</b></span></div>
     <div class="meter"><div class="{'' if good else 'low'}" style="width:{100*score:.5f}%"></div></div>
-    <div class="explain">{action}</div></div>""")
+    {status}</div>""")
+
+
+def review_summary(scores, truth=None, comment=None):
+    total = len(scores)
+    flagged = sum(score < .5 for score in scores)
+    if truth is not None:
+        hits = flagged if truth == 0 else total - flagged
+        title = f"Nhãn thật · {label(truth)}"
+        message = f"{hits}/{total} mô hình dự đoán đúng."
+        if comment:
+            message += " " + comment
+    else:
+        title = "Nhận xét chung" if total > 1 else "Gợi ý kiểm tra"
+        if flagged == total:
+            message = "Ưu tiên kiểm tra điều kiện biên và hành vi bị bỏ qua."
+        elif flagged:
+            message = "Các mô hình chưa thống nhất. Hãy kiểm thử trường hợp thay đổi kết quả sau vá."
+        else:
+            message = "Tiếp tục duyệt mã và chạy kiểm thử hồi quy."
+        if total > 1:
+            count, prediction = (flagged, "Overfitting") if flagged else (total, "Correct")
+            message = f"{count}/{total} mô hình dự đoán {prediction}. " + message
+    st.html(f'<div class="review-note"><b>{title}</b> · {escape(message)}</div>')
+
 
 def illustrate():
     if st.toggle("Thử điều kiện biên của A và B",key="compare_boundary"):
@@ -101,6 +147,9 @@ with review:
     source = st.radio("Nguồn bản vá", list(SOURCES), format_func=SOURCES.get, horizontal=True,
                       key="source", label_visibility="collapsed", on_change=clear)
     custom = source == CUSTOM
+    featured = LARGE_CASES if source == "Large" else CASES
+    if not custom:
+        S["return_source"] = source
     archived = source in ("Small", "Large")
     results = {}
     try:
@@ -114,14 +163,14 @@ with review:
         s2, s3 = st.columns([3.65, 1], vertical_alignment="bottom")
     else:
         s1, s2, s3 = st.columns([2.2, 1.45, 1], vertical_alignment="bottom")
-        ids = sorted(data) if source == "Large" else [*CASES, *sorted(data.keys() - CASES.keys())]
+        ids = [*featured, *sorted(data.keys() - featured.keys())]
         case = s1.selectbox("Chọn bản vá", ids, format_func=case_name, key="case", on_change=clear)
     if archived:
         plan = s2.selectbox("Chế độ dự đoán", [ALL_FOUR, *MODEL_NAMES], key="cv_plan")
         reveal = s3.toggle("Mở nhãn thật", key="show_truth")
         item = data[case]
         st.caption(f"{case} · Fold {item.fold}/5 · Dự đoán 5-fold đã lưu khi mẫu này thuộc tập kiểm thử. "
-                   "Ngưỡng P(Correct) là 0,5.")
+                   "Ngưỡng P(Correct) là 50%.")
     else:
         plan = s2.selectbox("Chế độ dự đoán", list(plans), format_func=plans.get, key="plan", on_change=clear)
         run = s3.button("Phân tích", type="primary", icon=":material/play_arrow:", width="stretch")
@@ -133,35 +182,40 @@ with review:
         after=c2.text_area("Sau vá",height=180,key="after",on_change=clear,
                            placeholder="Nhập phiên bản đã sửa…")
         st.caption("Mã chỉ được xử lý như văn bản trên máy này. Dùng hai đoạn có cùng ngữ cảnh. Không có nhãn tham chiếu cho mã tự nhập.")
+        if before.strip() and after.strip() and before != after and max(len(before), len(after)) <= MAX_CHARS:
+            with st.expander("Xem thay đổi trong mã Java"):
+                show_code(before, after)
     else:
         example = item.example if archived else data[case]
         before, after = example.buggy, example.fixed
         if case in brief:
-            old,new=brief[case]
-            st.html(f'<div class="codepair"><div><span>Trước vá</span><pre>{escape(old)}</pre></div><div><span class="now">Sau vá</span><pre>{escape(new)}</pre></div></div>')
-            hint=" Biến line cho biết có đang xử lý dòng, p là vị trí và n là độ dài." if case in (A,B) else ""
-            st.caption("Đã rút gọn phần hiển thị."+hint+" Mô hình nhận nguyên văn hai đoạn trong APPT Small.")
-        if archived and before == after:
-            st.caption("Hai đoạn mã trong dữ liệu gốc giống hệt nhau.")
-        with st.expander("Đoạn mã thực sự đưa vào mô hình",expanded=case not in brief):
-            l,r=st.columns(2)
-            for col,name,src in ((l,"Trước vá",before),(r,"Sau vá",after)):
-                col.markdown("**"+name+"**")
-                col.code(src,language="java",wrap_lines=True,height=190)
+            preview = brief[case]
+            hint = "Đã rút gọn phần hiển thị."
+            if case in (A, B):
+                hint += " Biến line cho biết có đang xử lý dòng, p là vị trí và n là độ dài."
+            elif case == "large-09727":
+                hint += " Biến r là khoảng đang xét, k là giá trị cần tìm."
+        else:
+            preview = compact_pair(before, after, large=source == "Large")
+            hint = ("Hai đoạn mã trong dữ liệu gốc giống hệt nhau." if before == after
+                    else "Trích đoạn quanh thay đổi đầu tiên, đã thu gọn khoảng trắng.")
+        old, new = highlighted_pair(*preview)
+        st.html(f'<div class="codepair"><div><span>Trước vá</span><pre>{old}</pre></div>'
+                f'<div><span class="now">Sau vá</span><pre>{new}</pre></div></div>')
+        dataset = "Large" if source == "Large" else "Small"
+        st.caption(f"{hint} Mô hình nhận hai đoạn gốc trong APPT {dataset}.")
+        with st.expander("Đoạn mã thực sự đưa vào mô hình", expanded=False):
+            show_code(before, after)
             st.button("Sửa bản sao",on_click=edit_pair,args=(before,after),icon=":material/edit:")
     if archived:
         models = MODEL_NAMES if plan == ALL_FOUR else (plan,)
         truth = example.label if reveal else None
-        if reveal:
-            hits = sum(int(item.scores[m] >= .5) == truth for m in models)
-            st.write(f"**Nhãn thật · {label(truth)}**  ·  {hits}/{len(models)} mô hình dự đoán đúng")
         for offset in range(0, len(models), 2):
             pair = models[offset:offset + 2]
             for col, model in zip(st.columns(len(pair)), pair):
                 with col:
                     result_card(model, f"Fold {item.fold}", item.scores[model], truth)
-        if reveal and case in comments:
-            st.write("**Gợi ý của người duyệt.** " + comments[case])
+        review_summary([item.scores[m] for m in models], truth, comments.get(case))
     else:
         identity=(case,plan,before,after)
         if run:
@@ -183,7 +237,8 @@ with review:
             for col,item in zip(st.columns(len(results)),results.values()):
                 with col:
                     result_card(MODELS[item["mode"]], f"Epoch {item['epoch']}", item["score"])
-            st.caption("Suy luận trực tiếp trên CPU · Vạch giữa là ngưỡng 0,5. Điểm dưới ngưỡng sẽ được gắn cờ Overfitting. Điểm cao không bảo đảm bản vá đúng.")
+            review_summary([r["score"] for r in results.values()])
+            st.caption("Suy luận trực tiếp trên CPU · Vạch giữa là ngưỡng 50%. Điểm dưới ngưỡng sẽ được gắn cờ Overfitting. Điểm cao không bảo đảm bản vá đúng.")
             if any(z["raw"]>512 for r in results.values() for z in r["tokens"]):
                 st.warning("Đầu vào dài hơn 512 token. Mô hình giữ 256 token đầu và 256 token cuối của mỗi đoạn quá dài.")
             if not custom and st.toggle("Mở nhãn thật và đối chiếu với Kaggle",key="reveal"):
@@ -207,16 +262,19 @@ with review:
             st.caption("Bấm Phân tích để chạy checkpoint trên CPU. Nhãn thật được ẩn để bạn tự đánh giá trước.")
     if case in (A,B):
         illustrate()
-    if case in CASES:
-        items=list(CASES)
-        left,mid,right=st.columns([1,1,1])
-        if case!=A: left.button("Mẫu trước",on_click=go_to,args=(items[items.index(case)-1],),icon=":material/arrow_back:")
-        mid.button("Nhập mã mới",on_click=edit_pair,args=("",""),icon=":material/code:",width="stretch")
-        if case!=E:
-            nxt=items[items.index(case)+1]
-            right.button("Tiếp theo · "+CASES[nxt][0],on_click=go_to,args=(nxt,),width="stretch")
+    if case in featured:
+        items = list(featured)
+        pos = items.index(case)
+        left, mid, right = st.columns(3)
+        if pos > 0:
+            left.button("Mẫu trước", on_click=go_to, args=(items[pos-1],), icon=":material/arrow_back:")
+        mid.button("Nhập mã mới", on_click=edit_pair, args=("", ""), icon=":material/code:", width="stretch")
+        if pos + 1 < len(items):
+            nxt = items[pos+1]
+            right.button("Tiếp theo · " + featured[nxt][0], on_click=go_to, args=(nxt,), width="stretch")
     elif custom:
-        st.button("Quay về mẫu A",on_click=go_to,args=(A,))
+        first = next(iter(LARGE_CASES)) if S.get("return_source") == "Large" else A
+        st.button("Quay về mẫu A", on_click=go_to, args=(first,))
     else:
         st.button("Nhập mã mới",on_click=edit_pair,args=("",""))
 with inside:
