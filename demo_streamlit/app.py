@@ -10,6 +10,7 @@ from analysis_ui import compact_table, dec, inspect_model, label, pct, research
 from cv5_ui import comparison, cross_validation
 from review_data import MODEL_NAMES, reviews
 from paired_cv import BUDGETS, paired_report, review_scores
+from encoder_cv import ALL_ENCODERS, ENCODER_NAMES, encoder_report, encoder_review_scores
 from patch_preview import LARGE_CASES, LARGE_BRIEFS, LARGE_NOTES, compact_pair, highlighted_pair
 
 st.html(Path(__file__).with_name("style.css"))
@@ -170,22 +171,30 @@ with review:
         ids = [*featured, *sorted(data.keys() - featured.keys())]
         case = s1.selectbox("Chọn bản vá", ids, format_func=case_name, key="case", on_change=clear)
     if archived:
-        plan = s2.selectbox("Chế độ dự đoán", [ALL_FOUR, *MODEL_NAMES], key="cv_plan")
-        version = run_col.selectbox("Kết quả 5-fold", list(BUDGETS), key="review_run", on_change=clear)
+        choices = [ALL_FOUR, *MODEL_NAMES]
+        if source == "Small":
+            choices += [ALL_ENCODERS, *ENCODER_NAMES]
+        plan = s2.selectbox("Chế độ dự đoán", choices, key="cv_plan", on_change=clear)
+        encoder_mode = plan == ALL_ENCODERS or plan in ENCODER_NAMES
+        version = run_col.selectbox("Kết quả 5-fold", ["50 epoch", "10 epoch"] if encoder_mode else list(BUDGETS),
+                                    key="encoder_review_run" if encoder_mode else "review_run", on_change=clear)
         budget = BUDGETS[version]
         reveal = s3.toggle("Mở nhãn thật", key="show_truth")
         item = data[case]
-        scores = item.scores.copy()
-        details = {name: f"Fold {item.fold} · 24/12" for name in MODEL_NAMES}
+        scores = {} if encoder_mode else item.scores.copy()
+        details = {} if encoder_mode else {name: f"Fold {item.fold} · 24/12" for name in MODEL_NAMES}
         if budget:
             try:
-                for name, (score, epoch) in review_scores(source, budget)[case].items():
+                saved = encoder_review_scores(budget) if encoder_mode else review_scores(source, budget)
+                for name, (score, epoch) in saved[case].items():
                     scores[name] = score
                     details[name] = f"Fold {item.fold} · Epoch {epoch}/{budget}"
             except Exception as exc:
                 st.error(f"Không đọc được dự đoán ngày 26/12. {exc}")
                 st.stop()
-        run = f"26/12 · chọn theo validation trong 1–{budget} epoch · TF-IDF giữ từ 24/12" if budget else "24/12"
+        run = (f"RQ2.3 · FT 5e-5 · checkpoint trong 1–{budget} epoch · dự đoán lưu sẵn"
+               if encoder_mode else (f"26/12 · chọn theo validation trong 1–{budget} epoch · TF-IDF giữ từ 24/12"
+                                     if budget else "24/12"))
         st.caption(f"{case} · Fold test {item.fold}/5 · {run} · Ngưỡng P(Correct) là 50%.")
     else:
         plan = s2.selectbox("Chế độ dự đoán", list(plans), format_func=plans.get, key="plan", on_change=clear)
@@ -224,7 +233,7 @@ with review:
             show_code(before, after)
             st.button("Sửa bản sao",on_click=edit_pair,args=(before,after),icon=":material/edit:")
     if archived:
-        models = MODEL_NAMES if plan == ALL_FOUR else (plan,)
+        models = ENCODER_NAMES if plan == ALL_ENCODERS else MODEL_NAMES if plan == ALL_FOUR else (plan,)
         truth = example.label if reveal else None
         for offset in range(0, len(models), 2):
             pair = models[offset:offset + 2]
@@ -308,7 +317,7 @@ def reset_view(key):
 
 
 with report:
-    view = st.radio("Bộ kết quả", ["10 và 50 epoch", "Small · 5-fold", "Large · 5-fold", "Learning rate",
+    view = st.radio("Bộ kết quả", ["10 và 50 epoch", "RQ2.3 · 3 encoder", "Small · 5-fold", "Large · 5-fold", "Learning rate",
                                   "152 lỗi chung", "EDA và đối chiếu"],
                     horizontal=True, key="research_view", label_visibility="collapsed",
                     on_change=reset_view, args=("history_view",))
@@ -316,7 +325,7 @@ with report:
         history = st.radio("Kết quả chia tập cố định", ["177 mẫu · 17/12", "Large · 23/12"],
                            index=None, horizontal=True, key="history_view",
                            on_change=reset_view, args=("research_view",))
-    if view and view != "10 và 50 epoch":
+    if view and view not in ("10 và 50 epoch", "RQ2.3 · 3 encoder"):
         st.caption("Lưu trữ · Các thí nghiệm đến ngày 24/12. Chọn 10 và 50 epoch để xem kết quả ngày 26/12.")
     if view == "EDA và đối chiếu":
         view = st.radio("Nội dung", ["EDA Small – Large", "Đối chiếu"], key="eda_view",
@@ -324,6 +333,8 @@ with report:
     try:
         if view == "10 và 50 epoch":
             paired_report()
+        elif view == "RQ2.3 · 3 encoder":
+            encoder_report()
         elif view == "Small · 5-fold":
             cross_validation()
         elif view == "Large · 5-fold":

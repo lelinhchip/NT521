@@ -91,3 +91,9 @@ Dùng Python của môi trường demo từ thư mục gốc. Chạy `python dem
 ```
 
 Ảnh kiểm tra được lưu trong `experiments/finetune_fix/local_runs/tv1_ui` và được loại khỏi Git.
+
+### RQ2.3 · so sánh 3 encoder (Small)
+
+- **Kết quả nghiên cứu → RQ2.3 · 3 encoder**: kết quả BERT, CodeBERT và GraphCodeBERT ở ngân sách 10/50 epoch; trung bình ± SD qua 5 fold, chênh lệch ghép cặp, lịch sử train/validation, đối chiếu Table IX, checkpoint và tra cứu OOF.
+- **Duyệt bản vá → Small → So sánh 3 encoder (RQ2.3)**: hiển thị ba dự đoán OOF, chọn 10 hoặc 50 epoch, có thể mở nhãn thật hoặc chọn riêng từng encoder. Không cần trọng số để xem kết quả đã lưu.
+- Nguồn: `experiments/rq23_encoders/results.zip` từ `NT521_RQ23_small_ft5_10vs50_c2a49e.zip`, gồm 15 lượt train × 50 epoch, 30 điểm test và 7.098 dự đoán. Cùng fold, batch 4, encoder/head LR 5e-5; GraphCodeBERT là encoder không dựng DFG tường minh. So sánh nội bộ RQ2.3 riêng; phiên bản mã huấn luyện khác thí nghiệm LR trước đó. Không đổi mô hình CPU trực tiếp (checkpoint cũ). Không đưa file trọng số lên GitHub.
