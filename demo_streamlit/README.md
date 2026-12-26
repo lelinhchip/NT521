@@ -28,14 +28,30 @@ Trình khởi động ưu tiên `APPT_DEMO_PYTHON`, sau đó tìm `.venv` trong 
 
 ## Duyệt bản vá
 
-1. Chọn **Small** (1.183 bản vá) hoặc **Large** (9.939 bản vá). Gõ ID vào ô **Chọn bản vá**. Thử `small-00750` để xem một ca chỉ Fine-tune 1e-5 dự đoán đúng hoặc `large-00041` để xem một ca cả bốn cùng sai.
+1. Chọn **Small** (1.183 bản vá) hoặc **Large** (9.939 bản vá). Gõ ID vào ô **Chọn bản vá**. Thử `small-00750` ở mốc 50 epoch để xem một ca chỉ Fine-tune 1e-5 dự đoán đúng. Với `large-00041`, so sánh dự đoán Fine-tune 1e-5 ở mốc 10 và 50 epoch.
 2. Giữ **So sánh 4 mô hình** hoặc chọn riêng TF-IDF + LR, Frozen, Fine-tune 5e-5 hay Fine-tune 1e-5. Mỗi thẻ hiển thị điểm P(Correct) đã lưu từ fold kiểm thử của ID này. Điểm dưới 0,5 tương ứng với Overfitting. Ứng dụng xét điểm trước khi làm tròn.
 3. Bật **Mở nhãn thật** để đối chiếu. Bỏ sót là dự đoán Correct cho bản vá Overfitting. Báo nhầm là trường hợp ngược lại. Khi đổi ID, nhãn được ẩn lại.
 4. **Sửa bản sao** đưa hai đoạn gốc vào **Nhập mã Java**. Bấm **Phân tích** để chạy trên CPU với checkpoint Small ngày 17/12. Điểm 5-fold và nhãn thật chỉ áp dụng cho bản gốc.
 
-[Small](../experiments/small_cv5/lr_20261224_e35a3b2c/oof_predictions.csv) và [Large](../experiments/large_cv5/20261224/oof_predictions.csv) có tổng cộng 44.488 dự đoán. Không cần checkpoint để tra cứu. Ứng dụng kiểm tra ID, fold, nhãn, ngưỡng và đủ bốn dự đoán trên mỗi mẫu trước khi hiển thị.
+**Kết quả 5-fold** mặc định dùng ngân sách 50 epoch của lần chạy 26/12. Đổi sang **10 epoch** để xem checkpoint tốt nhất trong 10 epoch đầu. Thẻ `Epoch 36/50` cho biết validation chọn epoch 36 trong ngân sách 50. TF-IDF + LR dùng lại dự đoán ngày 24/12 trên cùng ID, nhãn và fold, không có epoch. Chọn **Bản 24/12** để khôi phục cả bốn thẻ cũ.
 
 ## Kết quả nghiên cứu
+
+### 10 và 50 epoch · 26/12/2026
+
+Chọn Small hoặc Large Public rồi chọn mốc 10 hoặc 50. Cả hai mốc lấy từ cùng 30 lượt huấn luyện (2 bộ dữ liệu × 3 cấu hình × 5 fold). Mỗi fold chọn Macro-F1 validation cao nhất trong khoảng tương ứng, ưu tiên BCE validation thấp hơn rồi epoch sớm hơn nếu hòa. Khi hai mốc chọn cùng checkpoint, kết quả test giống nhau.
+
+| F1 Overfitting · trung bình ± SD (%) | Small · 10 | Small · 50 | Large Public · 10 | Large Public · 50 |
+|---|---:|---:|---:|---:|
+| Frozen | 72,87 ± 3,20 | 73,46 ± 3,20 | 98,36 ± 0,12 | 98,61 ± 0,20 |
+| Fine-tune 5e-5 | 66,40 ± 6,14 | 65,68 ± 5,71 | 97,71 ± 0,45 | 97,71 ± 0,45 |
+| Fine-tune 1e-5 | 69,49 ± 5,19 | 74,25 ± 1,45 | 99,02 ± 0,28 | 99,08 ± 0,16 |
+
+[Tải dữ liệu dùng trong ứng dụng](../experiments/cv5_50e/results.zip). Gói này giữ nguyên ba tệp từ `NT521_FULL_all3_f46bd0.zip` gồm `per_fold.csv` (60 kết quả test), `history.csv` (1.500 dòng lịch sử) và `oof_predictions.csv` (66.732 dự đoán). Streamlit tính trung bình và độ lệch chuẩn mẫu qua năm fold. Bộ lọc theo ID, fold và loại lỗi cho phép tải riêng các hàng đã chọn.
+
+### Các thí nghiệm đến 24/12
+
+Các mục dưới đây giữ kết quả gốc của [Small](../experiments/small_cv5/lr_20261224_e35a3b2c/oof_predictions.csv) và [Large](../experiments/large_cv5/20261224/oof_predictions.csv). Mốc 10 epoch của thí nghiệm mới có thể khác lần chạy riêng trước đây.
 
 - **Small · 5-fold** hiển thị trung bình ± độ lệch chuẩn, biểu đồ từng fold và số lỗi gộp trên 1.183 mẫu. Chọn chỉ số, mở phần tra cứu để lọc theo mô hình, fold, loại lỗi hoặc ID. Có thể tải 4.732 dự đoán hoặc 3.549 dòng của ba cấu hình gốc.
 - **Large · 5-fold** hiển thị bốn cấu hình trên 9.939 mẫu. Có thể lọc theo ID, fold, loại lỗi và tải dự đoán.

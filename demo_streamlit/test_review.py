@@ -36,6 +36,12 @@ def main():
 
     assert len(ui.selectbox(key="case").options) == 1183
     assert ui.selectbox(key="case").value == "small-00453"
+    assert "Epoch 36/50" in cards(4) and "0,02%" in cards(4)
+    ui.toggle(key="show_truth").set_value(True).run()
+    ui.selectbox(key="review_run").set_value("10 epoch").run()
+    assert "Epoch 4/10" in cards(4) and "3,62%" in cards(4)
+    assert not ui.toggle(key="show_truth").value
+    ui.selectbox(key="review_run").set_value("Bản 24/12").run()
     assert "36,57%" in cards(4)
     brief = markup('<div class="codepair">')[0]
     assert '<mark class="removed">&lt;</mark>' in brief
@@ -54,6 +60,9 @@ def main():
         assert model in cards(1)
     ui.selectbox(key="cv_plan").set_value("So sánh 4 mô hình").run()
     source("Large")
+    ui.selectbox(key="review_run").set_value("50 epoch").run()
+    assert "Epoch 11/50" in cards(4)
+    ui.selectbox(key="review_run").set_value("Bản 24/12").run()
     assert len(ui.selectbox(key="case").options) == 9939
     assert "Nhãn thật" not in cards(4)
     assert ui.selectbox(key="case").value == "large-09727"

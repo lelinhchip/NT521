@@ -9,6 +9,7 @@ from analysis_ui import compact_table, dec, inspect_model, label, pct, research
 
 from cv5_ui import comparison, cross_validation
 from review_data import MODEL_NAMES, reviews
+from paired_cv import BUDGETS, paired_report, review_scores
 from patch_preview import LARGE_CASES, LARGE_BRIEFS, LARGE_NOTES, compact_pair, highlighted_pair
 
 st.html(Path(__file__).with_name("style.css"))
@@ -162,15 +163,30 @@ with review:
         case = CUSTOM
         s2, s3 = st.columns([3.65, 1], vertical_alignment="bottom")
     else:
-        s1, s2, s3 = st.columns([2.2, 1.45, 1], vertical_alignment="bottom")
+        if archived:
+            s1, s2, run_col, s3 = st.columns([2.2, 1.55, 1.1, 1], vertical_alignment="bottom")
+        else:
+            s1, s2, s3 = st.columns([2.2, 1.45, 1], vertical_alignment="bottom")
         ids = [*featured, *sorted(data.keys() - featured.keys())]
         case = s1.selectbox("Chọn bản vá", ids, format_func=case_name, key="case", on_change=clear)
     if archived:
         plan = s2.selectbox("Chế độ dự đoán", [ALL_FOUR, *MODEL_NAMES], key="cv_plan")
+        version = run_col.selectbox("Kết quả 5-fold", list(BUDGETS), key="review_run", on_change=clear)
+        budget = BUDGETS[version]
         reveal = s3.toggle("Mở nhãn thật", key="show_truth")
         item = data[case]
-        st.caption(f"{case} · Fold {item.fold}/5 · Dự đoán 5-fold đã lưu khi mẫu này thuộc tập kiểm thử. "
-                   "Ngưỡng P(Correct) là 50%.")
+        scores = item.scores.copy()
+        details = {name: f"Fold {item.fold} · 24/12" for name in MODEL_NAMES}
+        if budget:
+            try:
+                for name, (score, epoch) in review_scores(source, budget)[case].items():
+                    scores[name] = score
+                    details[name] = f"Fold {item.fold} · Epoch {epoch}/{budget}"
+            except Exception as exc:
+                st.error(f"Không đọc được dự đoán ngày 26/12. {exc}")
+                st.stop()
+        run = f"26/12 · chọn theo validation trong 1–{budget} epoch · TF-IDF giữ từ 24/12" if budget else "24/12"
+        st.caption(f"{case} · Fold test {item.fold}/5 · {run} · Ngưỡng P(Correct) là 50%.")
     else:
         plan = s2.selectbox("Chế độ dự đoán", list(plans), format_func=plans.get, key="plan", on_change=clear)
         run = s3.button("Phân tích", type="primary", icon=":material/play_arrow:", width="stretch")
@@ -214,8 +230,8 @@ with review:
             pair = models[offset:offset + 2]
             for col, model in zip(st.columns(len(pair)), pair):
                 with col:
-                    result_card(model, f"Fold {item.fold}", item.scores[model], truth)
-        review_summary([item.scores[m] for m in models], truth, comments.get(case))
+                    result_card(model, details[model], scores[model], truth)
+        review_summary([scores[m] for m in models], truth, comments.get(case))
     else:
         identity=(case,plan,before,after)
         if run:
@@ -292,7 +308,7 @@ def reset_view(key):
 
 
 with report:
-    view = st.radio("Bộ kết quả", ["Small · 5-fold", "Large · 5-fold", "Learning rate",
+    view = st.radio("Bộ kết quả", ["10 và 50 epoch", "Small · 5-fold", "Large · 5-fold", "Learning rate",
                                   "152 lỗi chung", "EDA và đối chiếu"],
                     horizontal=True, key="research_view", label_visibility="collapsed",
                     on_change=reset_view, args=("history_view",))
@@ -300,11 +316,15 @@ with report:
         history = st.radio("Kết quả chia tập cố định", ["177 mẫu · 17/12", "Large · 23/12"],
                            index=None, horizontal=True, key="history_view",
                            on_change=reset_view, args=("research_view",))
+    if view and view != "10 và 50 epoch":
+        st.caption("Lưu trữ · Các thí nghiệm đến ngày 24/12. Chọn 10 và 50 epoch để xem kết quả ngày 26/12.")
     if view == "EDA và đối chiếu":
         view = st.radio("Nội dung", ["EDA Small – Large", "Đối chiếu"], key="eda_view",
                         horizontal=True, label_visibility="collapsed")
     try:
-        if view == "Small · 5-fold":
+        if view == "10 và 50 epoch":
+            paired_report()
+        elif view == "Small · 5-fold":
             cross_validation()
         elif view == "Large · 5-fold":
             from large_cv5_ui import large_cv5

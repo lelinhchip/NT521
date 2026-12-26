@@ -31,6 +31,19 @@ def main():
         check()
         assert len(app.dataframe[-1].value) == n, n
 
+    check("74,25 ± 1,45", "65,68 ± 5,71", "73,46 ± 3,20", "+4,76")
+    app.selectbox(key="paired_kind").set_value("Bỏ sót").run()
+    size(147)
+    app.radio(key="paired_budget").set_value(10).run()
+    check("69,49 ± 5,19")
+    size(204)
+    app.radio(key="paired_data").set_value("large").run()
+    check("99,02 ± 0,28")
+    size(34)
+    app.radio(key="paired_budget").set_value(50).run()
+    check("99,08 ± 0,16", "97,71 ± 0,45")
+    size(43)
+    switch("Small · 5-fold")
     check("69,40 ± 2,36", "70,08 ± 2,02", "73,75 ± 2,14", "829")
     for model, n in [("fine-tune-bert1e-5", 150), ("fine-tune", 200), ("frozen", 154), ("tfidf", 177)]:
         app.selectbox(key="cv_model").set_value(model)
